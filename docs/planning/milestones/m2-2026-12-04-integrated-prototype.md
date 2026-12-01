@@ -2,7 +2,7 @@
 
 - Deadline: 2026-12-04 23:59
 - Tag: `v0.3.0`
-- Status: closing package sent for review 2026-11-25 (gates and evidence in the [v0.3.0 notes](../../releases/v0.3.0.md)); **accepted by the supervisor on 2026-12-01** ([feedback](../supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)); tag `v0.3.0` by 2026-12-04, after the screenshots in [docs/design/ui/](../../design/ui/README.md)
+- Status: closing package sent for review 2026-11-25 (gates and evidence in the [v0.3.0 notes](../../releases/v0.3.0.md)); **accepted by the supervisor on 2026-12-01** ([feedback](../supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)); **done**: tag `v0.3.0` set on 2026-12-01 on the merge of #46, after the screenshots in [docs/design/ui/](../../design/ui/README.md)
 - Internal target: 2026-11-25, moved from 2026-11-27 by the author on 2026-11-24 (package sent to the supervisor that day; day plan in the [M2 closing schedule](../m2-closing-schedule.md))
 
 ## Expected result (course)
@@ -38,4 +38,4 @@ The core flows committed for the semester work together, with proper data handli
 - [x] HTTP layer on FastAPI with an OpenAPI schema (ADR 0006 step 1, 2026-11-07).
 - [x] Storage on SQLAlchemy, Alembic and PostgreSQL with Docker Compose (ADR 0006 step 2, Nov 16–22, time-boxed; done early on 2026-11-12).
 - [x] Docs updated (API reference, security status, client setup in the guides). (2026-11-25: API reference checked against `web/openapi.json`, every path listed; overview status, the security audit-trail row and the getting-started guide (PostgreSQL test run, optional LLM key) updated.)
-- [ ] Release notes, tag `v0.3.0`, e-mail. (2026-11-25: [release notes](../../releases/v0.3.0.md) and the [closing-package e-mail](../../releases/status-emails/2026-11-25-m2-zarocsomag-elozetes.md) drafted; the e-mail sent by the author on 2026-11-25 with the merge commit of #43; open: final notes and the tag on 2026-12-04. 2026-12-01: the supervisor asked for screenshots of W1–W8 (desktop and mobile) and the Android app before the tag; web and Android screenshots done, [ui/](../../design/ui/README.md).)
+- [x] Release notes, tag `v0.3.0`, e-mail. (2026-11-25: [release notes](../../releases/v0.3.0.md) and the [closing-package e-mail](../../releases/status-emails/2026-11-25-m2-zarocsomag-elozetes.md) drafted; the e-mail sent by the author on 2026-11-25 with the merge commit of #43; 2026-12-01: final notes in #46 and the tag `v0.3.0` on its merge; the supervisor asked for screenshots of W1–W8 (desktop and mobile) and the Android app before the tag; web and Android screenshots done, [ui/](../../design/ui/README.md).)
