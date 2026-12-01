@@ -316,7 +316,7 @@ export interface paths {
         put?: never;
         /**
          * Create Token
-         * @description Issue an API token for the Android app or the Sheets script; it is shown only in this answer.
+         * @description Issue an API token for the Android app or a test client; it is shown only in this answer.
          *     Web session cookie only; an API token gets 403.
          */
         post: operations["create_token_v1_tokens_post"];

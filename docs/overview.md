@@ -41,9 +41,9 @@ Status on 2026-11-25 (M2 closing package, [v0.3.0 notes](releases/v0.3.0.md)). T
 
 ### Planned — not yet implemented
 
-* **Google Sheets script:** only if time allows (lowest priority of the M2 buffer).
 * **Android:** the token is still kept in plain app preferences; the split of the setup and status screens (A1/A2) is a later cleanup.
 * **Security and privacy evaluation:** access-control boundaries, input validation, data minimisation, written up for the thesis.
+* **Not planned:** the optional Google Sheets script, dropped on the supervisor's advice on 2026-12-01; spreadsheet data comes in through the file import (W7).
 * **Thesis manuscript** and the M3 preliminary package ([M3](planning/milestones/m3-2027-01-15-preliminary-package.md)).
 
 The [roadmap](planning/roadmap.md) holds the order and dates, and the [M2 milestone](planning/milestones/m2-2026-12-04-integrated-prototype.md) what is still open.

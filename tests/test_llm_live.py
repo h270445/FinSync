@@ -207,7 +207,7 @@ class LiveLlmTest(unittest.TestCase):
             self.service.suggest_category_now("anna", "group-1", salary)
         self.assertEqual(self.service.run_due_llm(self._later()), 0)
         self.assertEqual(self.client.calls, 0)
-        self.assertEqual(self.service.overview("anna", "group-1").totals[0].uncertain_count, 0)
+        self.assertEqual(self.service.overview("anna", "group-1", "2026-11").totals[0].uncertain_count, 0)
 
     def test_over_http(self) -> None:
         event_id = self._manual()

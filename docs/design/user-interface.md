@@ -1,6 +1,6 @@
 # User interface
 
-- Status: **In progress**: W3, W4 and W5 are built in [`web/`](../../web/README.md) (2026-11-08), W1 and W7 (2026-11-12) and W6 (2026-11-14); the other screens are placeholders
+- Status: **Built for M2**: all eight web screens W1–W8 are in [`web/`](../../web/README.md) (W3–W5 2026-11-08, W1 and W7 2026-11-12, W6 2026-11-14, W2 and W8 2026-11-19, category correction 2026-11-24); screenshots on the demo data in [ui/](ui/README.md) (2026-12-01)
 - Date: 2026-10-09
 - Decision record: [ADR 0005](../architecture/decisions/0005-web-client-first.md)
 - Figma prompts: [figma-prompts.md](figma-prompts.md)
@@ -14,7 +14,7 @@ FinSync has three clients with different jobs. Only one of them is a full user i
 | --- | --- | --- |
 | **Web app** (desktop browser first, usable on a phone) | Everything a member looks at or decides: events, match review, corrections, manual entry, file import, tokens | Full UI, built first |
 | **Android app** | Reads supported banking notifications in the background and sends them to the ingest endpoint | Two screens: setup and status |
-| **Google Sheets script** | Sends new sheet rows to the bulk endpoint | No own UI; the sheet is the UI (a menu item at most) |
+| **Google Sheets script** (dropped 2026-12-01) | Would have sent new sheet rows to the bulk endpoint; dropped on the supervisor's advice, spreadsheet data comes in through W7 | – |
 
 The web app is built first because the review and correction flow (roadmap item 2) needs a screen, it is the easiest client to test and demonstrate, and reviewers can open it without installing anything. Android is not a UI problem: its risk is notification access on a real device, which the October spike covers.
 
@@ -53,7 +53,7 @@ Two levels. A member changes their own settings; group settings are changed only
 | Daily question limit | None (no limit); optional maximum, questions over it go to the "uncertain categories" filter | ⭐ |
 | Amount below which no question is asked | 2 000 Ft | ⭐ |
 | Quiet hours for questions (for example 22:00–07:00; questions wait until morning) | Off | |
-| API tokens for the Android app and the Sheets script: create (shown once), revoke, last used | – | ⭐ |
+| API tokens for the Android app: create (shown once), revoke, last used | – | ⭐ |
 | Language and date format | Hungarian | |
 
 **Group:**

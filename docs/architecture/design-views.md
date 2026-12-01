@@ -1,22 +1,22 @@
 # Design views
 
-- Status: **Checked against the code on 2026-11-24**, waiting for the author's and the supervisor's review before M2 (2026-12-04). Views 3–6 were first drawn on 2026-11-14, views 1–2 on 2026-11-19 from the built W1–W8 screens. On 2026-11-24 all six were brought in step with the category correction (source and uncertainty, confirm or change, mixed flag, category lines, transfer marking, change log) and the LLM layer in the live flow ([ADR 0013](decisions/0013-llm-in-the-live-flow.md)). The supervisor judged views 3–6 accurate and consistent with the code ([feedback, 2026-11-16](../planning/supervisor-feedback.md#2026-11-16--reply-to-the-weekly-report-of-nov-915)).
+- Status: **Accepted by the supervisor on 2026-12-01** with the M2 closing package ([feedback](../planning/supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)); checked against the code on 2026-11-24. Views 3–6 were first drawn on 2026-11-14, views 1–2 on 2026-11-19 from the built W1–W8 screens. On 2026-11-24 all six were brought in step with the category correction (source and uncertainty, confirm or change, mixed flag, category lines, transfer marking, change log) and the LLM layer in the live flow ([ADR 0013](decisions/0013-llm-in-the-live-flow.md)). On 2026-12-01 view 6's least-privilege box got `PUT /v1/llm-settings` next to tokens and roles, as the supervisor asked, so the box and the text under it say the same.
 - Supervisor, [2026-11-23](../planning/supervisor-feedback.md#2026-11-23--reply-to-the-weekly-report-of-nov-1622): once the LLM layer is in the live flow, views 5 and 6 show the optional outbound model call as a trust boundary with its data-minimization rule. Done on 2026-11-24 (views 1, 3, 4, 5 and 6 show it).
 - Asked for by the supervisor: six design views that form one coherent frame ([feedback, action D2](../planning/supervisor-feedback.md#2026-11-11--reply-to-the-m1-e-mail)).
 - Notation: [Mermaid](https://mermaid.js.org/), which GitHub renders, so each view is versioned and reviewed like code. Names (states, routes, packages, screen ids) are the ones used in the code, so the views can be checked against it.
 
 | # | View | State |
 | --- | --- | --- |
-| 1 | [Use cases](#1-use-cases) | Checked 2026-11-24 |
-| 2 | [Page flow: W1–W8 and Android A1–A2](#2-page-flow-w1w8-and-android-a1a2) | Checked 2026-11-24 |
-| 3 | [Ingest, match, store or review](#3-ingest-match-store-or-review) | Checked 2026-11-24 |
-| 4 | [Event and decision states](#4-event-and-decision-states) | Checked 2026-11-24 |
-| 5 | [Layered architecture](#5-layered-architecture) | Checked 2026-11-24 |
-| 6 | [Security: authentication and group isolation](#6-security-authentication-and-group-isolation) | Checked 2026-11-24 |
+| 1 | [Use cases](#1-use-cases) | Accepted 2026-12-01 |
+| 2 | [Page flow: W1–W8 and Android A1–A2](#2-page-flow-w1w8-and-android-a1a2) | Accepted 2026-12-01 |
+| 3 | [Ingest, match, store or review](#3-ingest-match-store-or-review) | Accepted 2026-12-01 |
+| 4 | [Event and decision states](#4-event-and-decision-states) | Accepted 2026-12-01 |
+| 5 | [Layered architecture](#5-layered-architecture) | Accepted 2026-12-01 |
+| 6 | [Security: authentication and group isolation](#6-security-authentication-and-group-isolation) | Accepted 2026-12-01 |
 
 ## 1. Use cases
 
-Mermaid has no use-case diagram, so this is a flowchart in UML use-case style: actors outside the system boundary, use cases as rounded boxes labelled with the screen or command that serves them. An **admin** can do everything a **member** can, plus change the group settings (author's decision, 2026-11-19); the group always keeps at least one admin. Dashed boxes are planned but not built yet. The language model is an outside system that FinSync may call; it is off until an admin turns it on ([ADR 0013](decisions/0013-llm-in-the-live-flow.md)).
+Mermaid has no use-case diagram, so this is a flowchart in UML use-case style: actors outside the system boundary, use cases as rounded boxes labelled with the screen or command that serves them. An **admin** can do everything a **member** can, plus change the group settings (author's decision, 2026-11-19); the group always keeps at least one admin. Every use case shown is built; the planned "send Google Sheets rows" use case was removed on 2026-12-01, when the script was dropped. The language model is an outside system that FinSync may call; it is off until an admin turns it on ([ADR 0013](decisions/0013-llm-in-the-live-flow.md)).
 
 ```mermaid
 flowchart LR
@@ -50,15 +50,13 @@ flowchart LR
         UC19(["Ask for a category<br/>suggestion now — W4"])
         UC20(["Set when the model is asked<br/>and the monthly budget — W8"])
         SUG(["Suggest a category for<br/>an uncertain event"])
-        UC18(["Send Google Sheets rows<br/>POST /v1/transactions/bulk"])
     end
 
     MEM --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10 & UC14 & UC17 & UC19
     ADM --- UC11 & UC12 & UC13 & UC20
     PHONE --- UC15
     OPS --- UC16
-    MEM --- UC18
-    UC7 & UC8 & UC15 & UC18 -. "«include»" .-> INC
+    UC7 & UC8 & UC15 -. "«include»" .-> INC
     UC12 & UC13 -. "applied by" .-> INC
     UC17 -. "may create a<br/>merchant rule" .-> UC12
     UC19 -. "«include»" .-> SUG
@@ -68,7 +66,6 @@ flowchart LR
     classDef actor fill:none,stroke:none
     classDef planned stroke-dasharray: 5 5
     class MEM,ADM,PHONE,OPS,LLM actor
-    class UC18 planned
 ```
 
 | Actor | Who or what | Signs in with |
@@ -296,7 +293,7 @@ sequenceDiagram
     end
     D-->>A: member and group of the token or session
     Note over A: identity never comes from the body,<br/>the query or X-User-Id / X-Group-Id headers
-    opt action that widens access: /v1/tokens, PUT /v1/members/{id}/role
+    opt action that widens access: /v1/tokens, PUT /v1/members/{id}/role, PUT /v1/llm-settings
         A-->>C: 403 if the caller used an API token (web session only, even for an admin)
     end
     A->>K: use case with (member, group)

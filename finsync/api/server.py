@@ -775,7 +775,7 @@ def create_app(storage: FinSyncStorage, llm: LlmCategorizer | None = None) -> Fa
 
     @app.post("/v1/tokens", status_code=201)
     def create_token(body: TokenIn, caller: Caller) -> CreatedTokenOut:
-        """Issue an API token for the Android app or the Sheets script; it is shown only in this answer.
+        """Issue an API token for the Android app or a test client; it is shown only in this answer.
         Web session cookie only; an API token gets 403."""
         service.ensure_authorized(caller.user_id, caller.group_id)
         secret, record = tokens.create_own(caller, body.name)
