@@ -47,6 +47,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-24 | 14:41–14:53, 14:59–15:15, 15:20–15:26, 15:35–15:50, 16:08–16:35 | 76 | Demo run on the Android emulator on the author's computer through Remote Control (stopped for free memory until the author closed programs; all guide steps as expected, left running for the author, then stopped); income made never uncertain after the author's choice, with tests; ADR 0013 accepted, demo, measurement report and the five defaults recorded as reviewed; skill recommendation for the methods chapter; skill review since the last skill change: new milestone-package and supervisor-feedback-intake skills, five skill updates; sample thesis read for the manuscript skill; the two skills of the methods chapter chosen; thesis-manuscript skill and Word skeleton of the thesis. Two parallel sessions (this thread and Remote Control); the overlapping 14:41–14:50 counted once | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
 | 2026-11-24 | 16:47–16:55 | 8 | M2 closing package moved from Fri Nov 27 to Wed Nov 25 at the author's request: schedule, roadmap, M2 milestone and milestone index updated, buffer Nov 26 – Dec 2 | Project messages and commits |
 | 2026-11-25 | 09:54–10:16, 10:35–10:45 | 32 | M2 closing package: Python suite on SQLite and PostgreSQL 16, web lint, tests and build, docs checker, OpenAPI diff, both result files reproduced (the hybrid one from the cache, no new calls); M2 criteria ticked with evidence; overview, security audit trail, getting-started and ADR index updated; v0.3.0 release notes; Hungarian closing-package e-mail draft; supervisor actions, roadmap, schedule; a row of Nov 24 that sat below the weekly totals moved into the log; PR #43; whether to build the Google Sheets script now (advised against before the freeze); the e-mail recorded as sent | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
+| 2026-12-01 | 22:28–23:50 | 82 | Supervisor reply to the M2 closing package (M2 accepted): summary and December follow-ups in the plan, view 6 least-privilege box, ADRs 0005 and 0009 accepted, Google Sheets script dropped, `web/README.md` status, web screenshots W1–W8 (desktop and mobile) with a capture script, Android screenshots on the emulator through Remote Control (the author freed memory and approved the push), a date-dependent test fixed | Project messages and commits |
 
 ## Weekly totals
 
@@ -61,4 +62,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-09 – 11-15 | 380 | 6.3 |
 | 2026-11-16 – 11-22 | 166 | 2.8 |
 | 2026-11-23 – 11-29 | 218 | 3.6 |
-| **Total** | **1618** | **27.0** |
+| 2026-11-30 – 12-06 | 82 | 1.4 |
+| **Total** | **1700** | **28.3** |

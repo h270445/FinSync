@@ -29,7 +29,11 @@ Files in [screenshots/](screenshots/README.md). Taken on `main` after `v0.3.0`'s
 | W7 File import, preview | [desktop](screenshots/w7-import-preview-desktop.png) | [mobile](screenshots/w7-import-preview-mobile.png) | `demo-bank-export.csv` mapped and checked, nothing stored yet |
 | W7 File import, result | [desktop](screenshots/w7-import-result-desktop.png) | – | 3 rows imported: 1 linked automatically, 2 new events |
 | W8 Settings | [desktop](screenshots/w8-settings-desktop.png) | [mobile](screenshots/w8-settings-mobile.png) | Members and roles, the demo phone's token (prefix only), rules, own accounts, the LLM setting (off, monthly budget) |
-| A1/A2 Android app | ANDROID_ROWS | | |
+| A1/A2 Android app, main screen | – | [phone](screenshots/a1-a2-android-main-top.png) | The one screen of today's app (A1 setup and A2 status together, [view 2](../../architecture/design-views.md#2-page-flow-w1w8-and-android-a1a2)): notification access, server and masked token, Save / Send now, "Waiting: 0, sent: 1, refused by server: 0", "Last: … sent (201)", watched bank apps, the first captured record |
+| A1/A2 Android app, capture log | – | [phone](screenshots/a1-a2-android-main-log.png) | The same screen with the log box scrolled: the simulated record's extras, `transaction_candidate`, `listener_connected` |
+| Android notification shade | – | [phone](screenshots/android-notification-shade.png) | The simulated OTP Bank notification of demo step 1a (posted with adb, so it shows as from "Shell") |
+
+The Android images come from the emulator (AVD `FinSync_API36`, API level 36, 1080 × 2400) in the demo mode of the [android-emulator-e2e skill](../../../.claude/skills/android-emulator-e2e/SKILL.md): demo seed, case A posted as a simulated notification and forwarded (`201`), the PELDABOLT KFT event created. No real phone and no real notification; the token is masked by the app.
 
 The file picker's "Choose File" label is the headless browser's own text, not the app's.
 
