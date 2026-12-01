@@ -29,7 +29,7 @@ The first working version must not slip to January: M3 is reviewed and M4 only f
 
 ## Semester scope
 
-Every capability listed in the [project overview](../overview.md#planned--not-yet-implemented) is committed for **this semester**, the Android and Google Sheets clients in a reduced scope. Szakdolgozat II. is reserved for refinement based on the evaluation results and for writing the thesis.
+Every capability listed in the [project overview](../overview.md#planned--not-yet-implemented) is committed for **this semester**, the Android client in a reduced scope (the optional Google Sheets script was dropped on the supervisor's advice on 2026-12-01). Szakdolgozat II. is reserved for refinement based on the evaluation results and for writing the thesis.
 
 ### Committed for this semester
 
@@ -44,7 +44,7 @@ The professional core of the thesis is **transaction matching across sources**; 
 7. **Web app** (React and TypeScript): event list, event detail, match review and correction, category correction ([design](../design/user-interface.md), [ADR 0005](../architecture/decisions/0005-web-client-first.md)).
 8. **Security and privacy evaluation:** group isolation, input validation, atomicity, traceability and AI-boundary tests, plus a data-minimization review.
 9. **Android integration (reduced scope):** a minimal app that forwards one bank's notification format to the ingest endpoint.
-10. **Spreadsheet input (reduced scope):** file import of spreadsheet exports; a Google Sheets script that posts new rows only if time allows.
+10. **Spreadsheet input (reduced scope):** file import of spreadsheet exports; a Google Sheets script that posts new rows only if time allows (not built; dropped on the supervisor's advice on 2026-12-01).
 11. **Documentation and setup guide** that let someone else run the system and the evaluation from the repository.
 
 ### Priority if time runs short
@@ -100,9 +100,9 @@ Goal: every committed component exists and works together with proper data handl
 
 | Week | Work |
 | --- | --- |
-| Nov 30–Dec 6 | Supervisor feedback on the Nov 25 package fixed by Dec 2, freeze on Dec 3 ([M2 closing schedule](m2-closing-schedule.md)). Threshold tuning on the development split, report on the test split. M2 submitted from `main` (tag `v0.3.0`). |
-| Dec 7–13 | LLM vs rule categorization measurement; security and privacy evaluation (tests and data-minimization review). If time allows, a small local OpenAI-compatible model measured with the same runner after the paid baseline (privacy–accuracy–cost comparison, [ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md)); otherwise at the start of Szakdolgozat II. |
-| Dec 14–18 | Fix gaps found in evaluation; documentation matches the implementation; setup guide tested on a clean machine. Skeleton of chapters 1–3 of the Hungarian thesis manuscript (SZTE format) started from `docs/` and the [thesis map](../thesis-map.md). **Feature freeze (Dec 18).** |
+| Nov 30–Dec 6 | Supervisor feedback on the Nov 25 package fixed by Dec 2, freeze on Dec 3 ([M2 closing schedule](m2-closing-schedule.md)). Threshold tuning on the development split, report on the test split. The supervisor accepted M2 on Dec 1 ([feedback](supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)); before the tag: view 6's least-privilege box with the LLM setting, ADRs 0005 and 0009 accepted, `web/README.md` status, Google Sheets script dropped (all done Dec 1), screenshots of W1–W8 (desktop and mobile) and the Android app in [docs/design/ui/](../design/ui/README.md). Then M2 submitted from `main` (tag `v0.3.0`) with the closing note, by Dec 4. |
+| Dec 7–13 | Security and data side (supervisor, Dec 1): failed sign-in limit ([ADR 0012](../architecture/decisions/0012-no-multi-factor-authentication.md)), the Android API token in Keystore-encrypted storage, and a decision on masking sole-trader names before the outbound model call; security and privacy evaluation (tests and data-minimization review). Measurement: a small local OpenAI-compatible model on the same 200-item runner, compared on privacy, accuracy, cost and latency with the paid baseline ([ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md); the supervisor called it an outstanding addition for the thesis); if it runs over, at the start of Szakdolgozat II. |
+| Dec 14–18 | Fix gaps found in evaluation; documentation matches the implementation; setup guide tested on a clean machine. A live demo in the browser on the synthetic demo data (supervisor, Dec 1: December or the start of Szakdolgozat II.). Skeleton of chapters 1–3 of the Hungarian thesis manuscript (SZTE format) started from `docs/` and the [thesis map](../thesis-map.md); the full chapter outline ends with the compulsory closing chapter (Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek). **Feature freeze (Dec 18).** |
 | Dec 21–Jan 3 | Buffer (holidays). |
 | Jan 4–8 | Final measurement run, short professional report, known limitations, Szakdolgozat II. plan, AI-usage log completed. **M3 content complete.** |
 | Jan 11–15 | Review own package, small fixes; M3 notes, tag `v0.9.0`, e-mail (can be sent as soon as the package is ready). |
@@ -121,7 +121,7 @@ Goal: every committed component exists and works together with proper data handl
 | Matching rules produce false merges on real-looking data | Core claim fails | Channel rule, review band, measured false-merge rate; thresholds tuned on a separate split |
 | Unknown real notification formats and time zones | Parser or matching off by hours | Decide time-zone default in Phase 1; keep raw payload for re-processing |
 | Android notification access and testing need a real device and real bank apps | Android component slips | Spike on a real device already in October; test with self-sent notifications in the supported formats; never store real personal data |
-| Google Sheets script must reach the API | Integration cannot be demonstrated | Decide the reachability approach in an ADR in October (for example a temporary tunnel for the demo) |
+| Google Sheets script must reach the API (script dropped 2026-12-01) | Integration cannot be demonstrated | Decide the reachability approach in an ADR in October (for example a temporary tunnel for the demo) |
 | LLM API cost, latency and data exposure | Unusable or unsafe comparison | Send only description and merchant; validate output against the category list; measure cost and latency |
 | Labelled datasets too small or biased | Weak evaluation | Generate scenarios per category from the design; document generation rules |
 | Late first working version | No time for review | M1 requires a measured end-to-end flow; internal targets one week before each deadline |
@@ -129,7 +129,7 @@ Goal: every committed component exists and works together with proper data handl
 ## Szakdolgozat II. (outline)
 
 1. Refinement of matching, categorization and the clients based on the M3/M4 evaluation and feedback.
-2. Fuller Android and Google Sheets clients.
+2. A fuller Android client (the Google Sheets script was dropped on 2026-12-01).
 3. Additional measurements where the semester's results leave questions open.
 4. Writing the thesis.
 
@@ -147,10 +147,11 @@ Candidates for Szakdolgozat II. or for the thesis's "Limitations and future work
 
 **Medium term:**
 
+- **Known mixed-assortment chains never settled into one category automatically** (supervisor, 2026-12-01): all five wrongly settled test items were mixed supermarkets, whose card text carries no basket information; the mixed flag and category lines (later perhaps receipt data) are the answer, not a stronger model.
 - **Budgets and alerts** per category and month. Closely tied to the thesis's goal of accurate spending tracking.
 - **Self-hosted LLM** (for example LM Studio), compared with the cloud model on the same frozen dataset; the layer already supports an OpenAI-compatible server ([ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md)). Planned since 2026-11-23 at the supervisor's suggestion, after the paid baseline: in the December refinement if time allows, else at the start of Szakdolgozat II. (see Dec 7–13).
 - **Multi-factor authentication** (TOTP or passkeys) for the web sign-in, required before FinSync holds real households' data outside a test setting ([ADR 0012](../architecture/decisions/0012-no-multi-factor-authentication.md)).
-- **Export** of the group's data (CSV or Google Sheets).
+- **Export** of the group's data (CSV).
 
 **Further out, a mention only:**
 
@@ -190,3 +191,4 @@ Candidates for Szakdolgozat II. or for the thesis's "Limitations and future work
 | 2026-11-24 | Skill review after the demo run, at the author's request: two new skills (milestone-package for the M2, M3 and M4 packages; supervisor-feedback-intake for the weekly replies), endpoint-and-screen-checklist 1.2, dev-test-evaluation 1.1 and android-emulator-e2e 1.2 approved by the author. A thesis-manuscript skill is discussed with the author first, from a sample SZTE thesis the author provided; the manuscript skeleton stays planned for Dec 14–18. |
 | 2026-11-24 | Methods chapter: the author chose endpoint-and-screen-checklist and dev-test-evaluation. Thesis manuscript: Word, Hungarian drafts by Claude Code that the author rewrites, December skeleton of the Bevezetés and chapters 1–3; the thesis-manuscript skill and a Word skeleton (in the project files) prepared on Nov 24. |
 | 2026-11-24 | Author's decision: the M2 closing package moves from Fri Nov 27 to Wed Nov 25 and goes to the supervisor that day, because the work planned for Nov 24–26 was finished on Nov 24; the buffer for his feedback is Nov 26 – Dec 2 ([M2 closing schedule](m2-closing-schedule.md)). |
+| 2026-12-01 | Supervisor replied to the M2 closing package ([feedback](supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)): M2, the six views and the two methods-chapter skills accepted, ADR 0013 approved. Done the same day: view 6's least-privilege box, ADRs 0005 and 0009 accepted, `web/README.md` status table, the Google Sheets script dropped from the scope, screenshots of W1–W8 (desktop and mobile) and the Android app in `docs/design/ui/`. December: live browser demo, failed sign-in limit, Android token storage, sole-trader name masking, local model on the 200-item evaluation, closing chapter in the manuscript outline (Phase 3 weeks). |

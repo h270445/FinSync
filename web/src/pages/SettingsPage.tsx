@@ -32,7 +32,7 @@ const refusal = (error: unknown, fallback: string) => (error instanceof ApiError
 
 /**
  * W8 settings (docs/design/user-interface.md#settings): the group's members, the signed-in member's
- * API tokens for the Android app and the Sheets script, and the group's merchant → category rules,
+ * API tokens for the Android app (or a test client), and the group's merchant → category rules,
  * the first layer of the hybrid categorizer, the own accounts and the LLM setting.
  */
 export function SettingsPage() {
@@ -136,7 +136,7 @@ function TokensCard() {
       <CardHeader>
         <CardTitle>API-tokenek</CardTitle>
         <CardDescription>
-          Az Android-alkalmazás és a táblázat-szkript ezzel küld tételeket a nevedben. A tokent csak létrehozáskor
+          Az Android-alkalmazás ezzel küld tételeket a nevedben. A tokent csak létrehozáskor
           látod; ha elveszett, vond vissza, és hozz létre újat.
         </CardDescription>
       </CardHeader>

@@ -131,6 +131,8 @@ A transfer between members of the same group (for example within a family, throu
 
 **Marking built 2026-11-24** (`PUT /v1/events/{id}/transfer`): marking sets the direction and category of the event and all its records to `transfer` as the member's decision; undoing gives the records the direction of their amount's sign and the category the categorizer gives them, ignoring the own-accounts list the member has just overruled. Both are logged.
 
+**Known mixed chains and the model** (supervisor, [2026-12-01](../planning/supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)): all five items the hybrid categorizer settled wrongly on the test split are mixed-assortment supermarkets (Tesco, Lidl, Spar, Auchan), all settled by the model's five-sample vote ([report](../evaluation/results/2026-11-24-categorization-hybrid.md#6-wrong-and-settled-answers-test-split-chosen-threshold)). The card text has no basket information, so a stronger model would not help; the answer is the mixed flag and category lines (later perhaps receipt data). A further-development option, not built: a merchant on the mixed-assortment list is never settled into one category automatically, whatever the model says ([roadmap, future work](../planning/roadmap.md#future-work-options-beyond-the-committed-scope)).
+
 ## Review in the web app
 
 **UX principles for the category correction, the "mixed" flag and category lines** (supervisor, 2026-11-23; the same principle as the W2 overview, which says openly how much is still waiting for review):

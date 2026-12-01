@@ -32,7 +32,7 @@ Android banking notifications ─┐
                                │
 Manual transaction entry ──────┼──> Backend API (authenticated)
                                │         │
-Spreadsheet / Google Sheets ───┤         ▼
+Spreadsheet export (W7) ───────┤         ▼
                                │
 Web app (browser) ─────────────┘
                                   Input validation
@@ -57,7 +57,7 @@ Web app (browser) ─────────────┘
 
 | Layer | Package | Responsibility | Must not |
 | --- | --- | --- | --- |
-| Sources | separate clients (Android app, Sheets script) | Capture data, send it to the API | Hold their own transaction history |
+| Sources | separate clients (Android app; spreadsheet exports through W7) | Capture data, send it to the API | Hold their own transaction history |
 | Web UI | `web/` (planned) | React app calling the `/v1` API: events, review, corrections, entry, import, tokens ([ADR 0005](decisions/0005-web-client-first.md)) | Call anything but the public API; hold business rules |
 | API | `finsync.api` | Authentication, request parsing, size limits, error mapping, serialization | Contain business rules |
 | Application | `finsync.core` | Use cases, authorization, transaction boundaries | Parse source formats or build SQL |
@@ -82,7 +82,6 @@ migrations/        Alembic migrations                            (planned)
 web/               React + TypeScript frontend                   (planned)
 clients/
   android/         notification collector app (Kotlin)           (planned)
-  google-sheets/   Apps Script sending sheet rows to the API     (planned)
 ```
 
 Each client folder gets its own README with build and setup steps when it is created.
@@ -128,7 +127,7 @@ The direction column is proposed in [ADR 0006](decisions/0006-framework-based-st
 | API | FastAPI on Uvicorn, OpenAPI schema (since 2026-11-07) | FastAPI on Uvicorn, OpenAPI schema |
 | Tests | `unittest` | pytest (existing tests run unchanged), PostgreSQL in tests, labelled datasets under `tests/data/` |
 | Web UI | none | React, TypeScript, Vite, TanStack Query, Tailwind CSS, shadcn/ui ([ADR 0005](decisions/0005-web-client-first.md)) |
-| Clients | none | Android: Kotlin, Jetpack Compose, WorkManager; Sheets: Apps Script with clasp |
+| Clients | none | Android: Kotlin, Jetpack Compose, WorkManager (the Sheets script was dropped on 2026-12-01) |
 | LLM | none | One provider's SDK, only for categorization, output validated |
 | Delivery | Local run (`python -m finsync.api`), or Docker Compose with `db` and `api` (since 2026-11-12) | Docker Compose (db, api, web), GitHub Actions CI |
 

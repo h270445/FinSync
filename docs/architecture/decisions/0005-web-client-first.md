@@ -1,6 +1,6 @@
 # 0005. Web app as the main user interface, built before the Android app
 
-- Status: Proposed
+- Status: Accepted (proposed 2026-10-09; accepted by the supervisor on 2026-12-01 with the M2 closing package, after all eight web screens were built)
 - Date: 2026-10-09
 
 ## Context
@@ -20,3 +20,4 @@ FinSync needs screens for listing events, reviewing uncertain matches, correctin
 - The web app is one more component in the semester scope; it is kept small by a fixed list of screens and ready-made components.
 - The API must serve the web app's needs (event list with records, decision history), which the matching design already plans.
 - The web app signs in with a password and a session cookie; the Android app and the Sheets script use API tokens. Both map to the same user and group checks.
+- Outcome (2026-12-01): all eight planned web screens W1–W8 were built by M2 and the Android app stayed a forwarder with one screen; the supervisor accepted the decision with the M2 closing package. Screenshots: [docs/design/ui/](../../design/ui/README.md).
