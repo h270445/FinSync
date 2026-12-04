@@ -24,6 +24,6 @@ The [technology stack](../technology-stack.md) planned Argon2 for passwords and 
 - The web app holds no secret in JavaScript-readable storage. After a reload it asks `GET /v1/session` whether the cookie is still valid. Any `401` returns the member to the sign-in page.
 - The `Secure` cookie needs HTTPS or `localhost`. The Vite dev server on `localhost` works; opening the dev server by a LAN address over plain HTTP does not.
 - E-mail addresses are new personal data. They are stored only for signing in, and the data-minimisation review (December) covers them. No e-mail is sent yet, so forgotten-password and address verification are future work.
-- No limit on failed sign-in attempts yet. scrypt makes each guess slow, and the prototype runs locally or behind a temporary tunnel ([ADR 0007](0007-how-external-clients-reach-the-api.md)). A per-login attempt limit belongs to the security evaluation.
+- No limit on failed sign-in attempts yet. scrypt makes each guess slow, and the prototype runs locally or behind a temporary tunnel ([ADR 0007](0007-how-external-clients-reach-the-api.md)). A per-login attempt limit belongs to the security evaluation. (Update 2026-12-04: built, [ADR 0014](0014-failed-sign-in-limits.md).)
 - The tests use a cheaper scrypt setting to keep the suite fast, and one test checks that the production setting is stored with each hash.
 - Switching groups means signing out and in again; a group switcher can come with W8.

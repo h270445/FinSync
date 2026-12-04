@@ -176,6 +176,18 @@ class LiveLlmTest(unittest.TestCase):
         with self.assertRaisesRegex(LlmUnavailable, "configured"):
             without.suggest_category_now("balint", "group-1", self._manual("Spar"))
 
+    def test_peoples_names_are_masked_before_the_call(self) -> None:
+        event_id = self._manual(merchant="SumUp *Minta Anna", description="FODRASZAT MINTA JANOS EV")
+        self.service.suggest_category_now("balint", "group-1", event_id)
+        prompt = self.client.prompts[0]
+        self.assertIn("Merchant: SumUp *[NAME]", prompt)
+        self.assertIn("Description: FODRASZAT [NAME] EV", prompt)
+        self.assertNotIn("Minta", prompt)
+        self.assertNotIn("MINTA", prompt)
+        # Only the outgoing text is masked; the stored record keeps what the bank sent.
+        stored = self._event(event_id).transactions[0]
+        self.assertEqual((stored.merchant, stored.description), ("SumUp *Minta Anna", "FODRASZAT MINTA JANOS EV"))
+
     def test_the_monthly_budget_stops_the_calls(self) -> None:
         self.service.set_llm_settings("anna", "group-1", mode="daily", monthly_budget_usd="0")
         event_id = self._manual()

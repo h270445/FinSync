@@ -106,6 +106,7 @@ function describe(error: unknown): string {
   if (!(error instanceof ApiError)) return 'Nem sikerült elérni a szervert. Fut az API (python -m finsync.api)?'
   if (error.status === 401) return 'Hibás e-mail-cím, azonosító vagy jelszó.'
   if (error.status === 403) return 'Nem vagy tagja ennek a csoportnak.'
+  if (error.status === 429) return 'Túl sok sikertelen próbálkozás. Várj legfeljebb 15 percet, aztán próbáld újra.'
   if (error.status === 400 && error.message.includes('group_id'))
     return 'Több csoport tagja vagy: add meg, melyik csoportba lépsz be.'
   return 'A bejelentkezés nem sikerült. Próbáld újra.'

@@ -73,7 +73,7 @@ flowchart LR
 | Member | A person in the group (role `member`) | Web session (W1), [ADR 0010](decisions/0010-web-sign-in.md) |
 | Admin | A member with role `admin`; changes roles, merchant rules, own accounts and the LLM setting | Web session |
 | Android app | Reads supported bank notifications on the member's phone and forwards them | The member's API token, [ADR 0009](decisions/0009-api-tokens.md) |
-| Language model | Anthropic's API (ADR 0011), asked about one uncertain event at a time; gets only the record's merchant, description and amount | `FINSYNC_ANTHROPIC_API_KEY` on the server; without it nothing is sent |
+| Language model | Anthropic's API (ADR 0011), asked about one uncertain event at a time; gets only the record's merchant, description and amount, with people's names masked (ADR 0015) | `FINSYNC_ANTHROPIC_API_KEY` on the server; without it nothing is sent |
 | Operator | Whoever runs the server; adds members (`python -m finsync.api.members`), sets passwords (`finsync.api.passwords`), issues tokens (`finsync.api.tokens`) | Shell access to the server |
 
 Every use case works only inside the caller's own group (view 6). Inviting and removing members stays on the command line this semester (author's decision, 2026-11-19); an API token cannot create tokens, so only the web session (UC9) or the operator (UC16) can. A member's correction (UC17) creates a merchant rule only for a merchant that is not mixed-assortment, and changes an existing rule only when the member is an admin.
@@ -264,7 +264,7 @@ flowchart TB
     EVAL --> MAT & CAT
     SVC --> SCH
     RUN -- "run_due_llm()" --> SVC
-    CAT -. "HTTPS: merchant, description,<br/>amount of one record" .-> LLMAPI
+    CAT -. "HTTPS: merchant, description,<br/>amount of one record, names masked" .-> LLMAPI
 
     classDef outside stroke-dasharray: 5 5
     class OUT outside
@@ -303,7 +303,7 @@ sequenceDiagram
     opt uncertain category, group setting on or a member asks now, budget left
         rect rgba(200, 120, 0, 0.12)
             Note over K,M: trust boundary: data leaves the server
-            K->>M: one record's merchant, description, amount and currency
+            K->>M: one record's merchant, description, amount and currency,<br/>people's names masked as [NAME]
             M-->>K: category from the allowed list or unknown (untrusted, checked)
         end
         K->>D: log the call in llm_calls, write the answer only if no member decided meanwhile
@@ -312,6 +312,6 @@ sequenceDiagram
     A-->>C: 2xx, or 400 / 401 / 403 / 404 / 413 as {"error": "…"}
 ```
 
-Details: [ADR 0009](decisions/0009-api-tokens.md) (API tokens), [ADR 0010](decisions/0010-web-sign-in.md) (web sign-in), [security and privacy](security-and-privacy.md); every endpoint has a cross-group test in `tests/test_auth.py`. Least privilege ([ADR 0012](decisions/0012-no-multi-factor-authentication.md) point 6, 2026-11-23): actions that widen access work only from a web session, so a leaked phone token stays limited to one member's data in one group; `tests/test_tokens_api.py`.
+Details: [ADR 0009](decisions/0009-api-tokens.md) (API tokens), [ADR 0010](decisions/0010-web-sign-in.md) (web sign-in), [security and privacy](security-and-privacy.md); every endpoint has a cross-group test in `tests/test_auth.py`. Least privilege ([ADR 0012](decisions/0012-no-multi-factor-authentication.md) point 6, 2026-11-23): actions that widen access work only from a web session, so a leaked phone token stays limited to one member's data in one group; `tests/test_tokens_api.py`. Failed web sign-ins are limited per login and address, per address and per login, answering `429` before the password is checked ([ADR 0014](decisions/0014-failed-sign-in-limits.md)); the Android app keeps its token encrypted with a key in the Android Keystore.
 
-**The outbound model call** (steps in the orange box): a separate trust boundary with a data-minimization rule. Only one record's merchant, description and amount with currency leave the server, never member ids, e-mail addresses, account numbers, counterparty names or other records; the answer is untrusted input, checked against the category list ([security and privacy](security-and-privacy.md#rules)). Turning it on is an admin action from a web session only (`PUT /v1/llm-settings`, the same least-privilege rule as roles); every call is logged in `llm_calls` with who asked and what it cost ([ADR 0013](decisions/0013-llm-in-the-live-flow.md)).
+**The outbound model call** (steps in the orange box): a separate trust boundary with a data-minimization rule. Only one record's merchant, description and amount with currency leave the server, with people's names (a sole trader's terminal, a transfer's payee) masked as `[NAME]` ([ADR 0015](decisions/0015-mask-names-before-the-llm-call.md)), never member ids, e-mail addresses, account numbers, counterparty names or other records; the answer is untrusted input, checked against the category list ([security and privacy](security-and-privacy.md#rules)). Turning it on is an admin action from a web session only (`PUT /v1/llm-settings`, the same least-privilege rule as roles); every call is logged in `llm_calls` with who asked and what it cost ([ADR 0013](decisions/0013-llm-in-the-live-flow.md)).

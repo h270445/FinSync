@@ -21,6 +21,7 @@ Status: describes the endpoints **implemented** in `finsync/api/server.py`.
 | `404` | Unknown path, or an id that does not exist in the requested group |
 | `409` | A review action that no longer fits, such as answering a decision twice; a file that was already imported; a second merchant rule for the same merchant or a second entry for the same own account; demoting the group's last admin; a category change on a transfer or on an event split into lines; asking the model about a settled category, without a model on the server or over the group's monthly budget |
 | `413` | A body over the size limit |
+| `429` | Too many failed sign-ins (`POST /v1/session` only), with `Retry-After` in seconds ([ADR 0014](../architecture/decisions/0014-failed-sign-in-limits.md)) |
 
 ## Endpoints
 
@@ -76,6 +77,15 @@ Response `200` with the cookie `finsync_session` (`HttpOnly`, `Secure`, `SameSit
 
 ```json
 {"user_id": "anna", "group_id": "lakas", "expires_at": "2026-11-13T09:00:00+00:00", "csrf_token": "3f9c..."}
+```
+
+A wrong login or password answers `401`, the same for every reason. Failed sign-ins are counted per login and client address (5), per client address (20) and per login (30) in a sliding 15-minute window; when one is reached the next attempt, even with the right password, answers `429` before the password is checked ([ADR 0014](../architecture/decisions/0014-failed-sign-in-limits.md)):
+
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 900
+
+{"error": "Too many failed sign-in attempts. Try again later."}
 ```
 
 `401` with one message for an unknown login, a member without a password and a wrong password; `400` without a `group_id` when the member is in several groups; `403` when the member is not in the named group. Passwords are set with `python -m finsync.api.passwords set --user <member> [--email <address>]`.

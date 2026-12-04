@@ -90,20 +90,25 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun ForwardingSection(tick: Int) {
         var url by remember { mutableStateOf(forwarder.serverUrl) }
-        var token by remember { mutableStateOf(forwarder.token) }
+        // The field starts empty: the saved token is never read back into the screen, only its prefix.
+        var token by remember { mutableStateOf("") }
+        var saved by remember { mutableStateOf(forwarder.savedTokenPrefix) }
         Text("Forwarding to FinSync (OTP Bank only)", style = MaterialTheme.typography.titleSmall)
         OutlinedTextField(url, { url = it }, label = { Text("Server, e.g. http://10.0.2.2:8080") }, singleLine = true)
         OutlinedTextField(
             token,
             { token = it },
-            label = { Text("API token (fs_...)") },
+            label = { Text(saved?.let { "New API token (saved: $it)" } ?: "API token (fs_...)") },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = {
                 forwarder.serverUrl = url
-                forwarder.token = token
+                // An empty field keeps the saved token.
+                if (token.isNotBlank()) forwarder.token = token
+                token = ""
+                saved = forwarder.savedTokenPrefix
                 Forwarder.schedule(this@MainActivity)
                 refresh++
             }) { Text("Save") }
