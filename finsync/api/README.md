@@ -22,7 +22,7 @@ Translates HTTP requests into calls on `FinSyncService` and maps results and err
 ## Known limitations
 
 - Matching cost grows with the number of rows in one bulk request (1 000 similar rows took about 100 s on a laptop); a row-count limit is open.
-- No limit on failed sign-in attempts yet (ADR 0010).
+- Failed sign-ins are limited per login and address, per address and per login; `POST /v1/session` then answers `429` with `Retry-After` before the password is checked (`finsync/core/sign_in_limits.py`, ADR 0014).
 
 ## Rules for this folder
 

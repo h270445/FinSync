@@ -20,6 +20,9 @@ export interface paths {
         /**
          * Sign In
          * @description Sign in to the web app with e-mail address or member id and password; sets the HttpOnly session cookie.
+         *
+         *     After repeated failures from the same address or for the same login the answer is `429` with
+         *     `Retry-After`, before the password is checked (ADR 0014).
          */
         post: operations["sign_in_v1_session_post"];
         /**
@@ -1277,6 +1280,15 @@ export interface operations {
             };
             /** @description Content Too Large */
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Too many failed sign-ins; see Retry-After */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

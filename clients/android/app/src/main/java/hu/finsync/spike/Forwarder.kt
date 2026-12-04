@@ -44,9 +44,17 @@ class Forwarder(context: Context) {
         get() = prefs.getString("server_url", "").orEmpty()
         set(value) = prefs.edit().putString("server_url", value.trim().trimEnd('/')).apply()
 
+    // Encrypted with a key in the Android Keystore, never stored in plain text (TokenVault).
+    private val vault = TokenVault(prefs)
+
     var token: String
-        get() = prefs.getString("token", "").orEmpty()
-        set(value) = prefs.edit().putString("token", value.trim()).apply()
+        get() = vault.token
+        set(value) {
+            vault.token = value
+        }
+
+    /** The start of the saved token for the screen, or null when none is saved; the token itself is never shown. */
+    val savedTokenPrefix: String? get() = vault.shownPrefix()
 
     val lastResult: String get() = prefs.getString("last_result", "nothing sent yet").orEmpty()
     val sentCount: Int get() = prefs.getInt("sent", 0)

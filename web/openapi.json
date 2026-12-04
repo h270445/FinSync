@@ -100,7 +100,7 @@
       },
       "post": {
         "summary": "Sign In",
-        "description": "Sign in to the web app with e-mail address or member id and password; sets the HttpOnly session cookie.",
+        "description": "Sign in to the web app with e-mail address or member id and password; sets the HttpOnly session cookie.\n\nAfter repeated failures from the same address or for the same login the answer is `429` with\n`Retry-After`, before the password is checked (ADR 0014).",
         "operationId": "sign_in_v1_session_post",
         "requestBody": {
           "content": {
@@ -185,6 +185,16 @@
           },
           "4XX": {
             "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many failed sign-ins; see Retry-After",
             "content": {
               "application/json": {
                 "schema": {
