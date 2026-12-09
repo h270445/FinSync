@@ -1,6 +1,6 @@
 # 0014. Failed sign-in limits: per login and address, no lockout from one address
 
-- Status: Proposed (2026-12-04; built the same day, waiting for the author's acceptance)
+- Status: Accepted (proposed and built 2026-12-04; option C chosen by the author on 2026-12-09)
 - Date: 2026-12-04
 
 ## Context
