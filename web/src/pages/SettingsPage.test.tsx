@@ -268,3 +268,25 @@ describe('SettingsPage', () => {
     expect(await screen.findByText('Ezen a szerveren nincs beállítva nyelvi modell')).toBeInTheDocument()
   })
 })
+
+describe('SettingsPage on a phone (supervisor, 2026-12-09)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    window.location.hash = ''
+  })
+
+  it('starts with every section closed, and a link to a section opens it', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query }))
+    window.location.hash = '#tokenek'
+    serve()
+    renderPage()
+
+    const sections = document.querySelectorAll('details')
+    expect(sections).toHaveLength(5)
+    const open = Array.from(sections).filter((section) => section.open).map((section) => section.id)
+    expect(open).toEqual(['tokenek'])
+
+    await userEvent.click(screen.getByText('Tagok'))
+    expect(document.getElementById('tagok')).toHaveProperty('open', true)
+  })
+})
