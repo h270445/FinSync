@@ -1,6 +1,6 @@
 # 0015. Mask people's names in the record text before the LLM call
 
-- Status: Proposed (2026-12-04; built the same day, waiting for the author's acceptance)
+- Status: Accepted (proposed and built 2026-12-04; option B, always on, chosen by the author on 2026-12-09)
 - Date: 2026-12-04
 
 ## Context

@@ -108,6 +108,7 @@ Decisions made by the author, as opposed to suggested by an AI tool. Filled in b
 | 2026-11-24 | Hetzner as the EU VPS provider for now; compare the options again before deploying | Claude suggested Hetzner, with OVHcloud, Scaleway and AWS Lightsail (Frankfurt) as alternatives, and noted that post-quantum TLS does not depend on the provider for a VPS | The author has some AWS experience and had considered AWS for its post-quantum protection; open to options |
 | 2026-12-01 | The Android screenshots are pushed from the author's computer to the PR branch | Claude asked on a decision card after the computer's permission check refused the push | The emulator runs only on that computer; the images show only demo data |
 | 2026-12-09 | Failed sign-in limits per login and address, per address and per login, without an account lockout ([ADR 0014](architecture/decisions/0014-failed-sign-in-limits.md), option C) | Claude Code offered three options (this one recommended, an account lockout after 5 failures, a per-address limit only) | Chosen from the options offered |
+| 2026-12-09 | People's names masked before the LLM call by deterministic rules, always on, no group setting ([ADR 0015](architecture/decisions/0015-mask-names-before-the-llm-call.md), option B) | Claude Code offered three options (this one recommended, the same rules switchable per group, an ADR only without code) | Chosen from the options offered |
 
 ## Skill usage
 
