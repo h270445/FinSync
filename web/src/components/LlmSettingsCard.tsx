@@ -4,11 +4,11 @@ import { toast } from 'sonner'
 import { ApiError, type LlmSettings, type LlmSettingsInput } from '@/api/client'
 import { useLlmSettings, useSaveLlmSettings } from '@/api/queries'
 import { NativeSelect } from '@/components/NativeSelect'
+import { SettingsSection } from '@/components/SettingsSection'
 import { ErrorState, LoadingRows } from '@/components/states'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { formatDateTime } from '@/lib/format'
@@ -57,78 +57,78 @@ function formFrom(settings: LlmSettings): LlmSettingsInput {
 export function LlmSettingsCard({ isAdmin }: { isAdmin: boolean }) {
   const settings = useLlmSettings()
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Kategória-javaslat nyelvi modellel</CardTitle>
-        <CardDescription>
+    <SettingsSection
+      id="nyelvi-modell"
+      title="Kategória-javaslat nyelvi modellel"
+      description={
+        <>
           Ha egy tétel kategóriája bizonytalan, egy nyelvi modell javasolhat kategóriát. A modellhez csak a tétel
           leírása, a kereskedő neve és az összeg jut el; név, számlaszám és a csoport más adata nem. Előbb mindig ti
           dönthettek: amit egy tag beállított, azt a modell soha nem írja felül.{' '}
           {isAdmin ? 'Adminként te módosíthatod.' : 'Csak a csoport adminja módosíthatja.'}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {settings.isPending ? (
-          <LoadingRows rows={3} />
-        ) : settings.isError ? (
-          <ErrorState error={settings.error} />
-        ) : (
-          <>
-            {!settings.data.available && (
-              <Alert>
-                <AlertTitle>Ezen a szerveren nincs beállítva nyelvi modell</AlertTitle>
-                <AlertDescription>
-                  A beállítás elmenthető, de amíg nincs modell, senki nem kap javaslatot, és semmi nem hagyja el a
-                  rendszert.
-                </AlertDescription>
-              </Alert>
-            )}
-            {settings.data.budget_exhausted && (
-              <Alert variant="destructive" data-testid="budget-exhausted">
-                <AlertTitle>Elfogyott a havi keret</AlertTitle>
-                <AlertDescription>
-                  Ebben a hónapban {usd(settings.data.spent_this_month_usd)} ment el, a havi keret{' '}
-                  {usd(settings.data.monthly_budget_usd)}. A hónap végéig nem kérdezzük a modellt, a „Kérj
-                  javaslatot most” gomb sem működik. A várakozó tételek a következő hónapban vagy magasabb kerettel
-                  kerülnek sorra.
-                </AlertDescription>
-              </Alert>
-            )}
+        </>
+      }
+    >
+      {settings.isPending ? (
+        <LoadingRows rows={3} />
+      ) : settings.isError ? (
+        <ErrorState error={settings.error} />
+      ) : (
+        <>
+          {!settings.data.available && (
+            <Alert>
+              <AlertTitle>Ezen a szerveren nincs beállítva nyelvi modell</AlertTitle>
+              <AlertDescription>
+                A beállítás elmenthető, de amíg nincs modell, senki nem kap javaslatot, és semmi nem hagyja el a
+                rendszert.
+              </AlertDescription>
+            </Alert>
+          )}
+          {settings.data.budget_exhausted && (
+            <Alert variant="destructive" data-testid="budget-exhausted">
+              <AlertTitle>Elfogyott a havi keret</AlertTitle>
+              <AlertDescription>
+                Ebben a hónapban {usd(settings.data.spent_this_month_usd)} ment el, a havi keret{' '}
+                {usd(settings.data.monthly_budget_usd)}. A hónap végéig nem kérdezzük a modellt, a „Kérj
+                javaslatot most” gomb sem működik. A várakozó tételek a következő hónapban vagy magasabb kerettel
+                kerülnek sorra.
+              </AlertDescription>
+            </Alert>
+          )}
 
-            <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
-              <dt className="text-muted-foreground">Most érvényes</dt>
-              <dd>{scheduleSummary(settings.data)}</dd>
-              <dt className="text-muted-foreground">Ebben a hónapban</dt>
-              <dd>
-                {usd(settings.data.spent_this_month_usd)} elköltve, havi keret: {usd(settings.data.monthly_budget_usd)}
-              </dd>
-              {settings.data.model && (
-                <>
-                  <dt className="text-muted-foreground">Modell</dt>
-                  <dd>
-                    <code className="text-xs">{settings.data.model}</code>
-                  </dd>
-                </>
-              )}
-              {settings.data.updated_by && settings.data.updated_at && (
-                <>
-                  <dt className="text-muted-foreground">Utoljára módosította</dt>
-                  <dd>
-                    {settings.data.updated_by}, {formatDateTime(settings.data.updated_at)}
-                  </dd>
-                </>
-              )}
-            </dl>
-
-            {isAdmin ? (
-              <LlmSettingsForm key={settings.data.updated_at ?? 'default'} saved={settings.data} />
-            ) : (
-              !isAdmin && <Badge variant="outline">{MODE_LABELS[settings.data.mode] ?? settings.data.mode}</Badge>
+          <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
+            <dt className="text-muted-foreground">Most érvényes</dt>
+            <dd>{scheduleSummary(settings.data)}</dd>
+            <dt className="text-muted-foreground">Ebben a hónapban</dt>
+            <dd>
+              {usd(settings.data.spent_this_month_usd)} elköltve, havi keret: {usd(settings.data.monthly_budget_usd)}
+            </dd>
+            {settings.data.model && (
+              <>
+                <dt className="text-muted-foreground">Modell</dt>
+                <dd>
+                  <code className="text-xs">{settings.data.model}</code>
+                </dd>
+              </>
             )}
-          </>
-        )}
-      </CardContent>
-    </Card>
+            {settings.data.updated_by && settings.data.updated_at && (
+              <>
+                <dt className="text-muted-foreground">Utoljára módosította</dt>
+                <dd>
+                  {settings.data.updated_by}, {formatDateTime(settings.data.updated_at)}
+                </dd>
+              </>
+            )}
+          </dl>
+
+          {isAdmin ? (
+            <LlmSettingsForm key={settings.data.updated_at ?? 'default'} saved={settings.data} />
+          ) : (
+            !isAdmin && <Badge variant="outline">{MODE_LABELS[settings.data.mode] ?? settings.data.mode}</Badge>
+          )}
+        </>
+      )}
+    </SettingsSection>
   )
 }
 
