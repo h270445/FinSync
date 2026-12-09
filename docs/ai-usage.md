@@ -107,6 +107,7 @@ Decisions made by the author, as opposed to suggested by an AI tool. Filled in b
 | 2026-11-24 | The family pilot's server is a small VPS in the EU (blocker B1) | Two options offered: the author's home computer with a named tunnel, or an EU VPS | Chosen from the options offered |
 | 2026-11-24 | Hetzner as the EU VPS provider for now; compare the options again before deploying | Claude suggested Hetzner, with OVHcloud, Scaleway and AWS Lightsail (Frankfurt) as alternatives, and noted that post-quantum TLS does not depend on the provider for a VPS | The author has some AWS experience and had considered AWS for its post-quantum protection; open to options |
 | 2026-12-01 | The Android screenshots are pushed from the author's computer to the PR branch | Claude asked on a decision card after the computer's permission check refused the push | The emulator runs only on that computer; the images show only demo data |
+| 2026-12-09 | The Bevezetés of the thesis keeps one sentence saying the topic came from the author's own family, without financial details or the family's daily schedule | Claude asked on a decision card how much of the family background goes into the public thesis (thesis-manuscript checkpoint 2) | Chosen from the options offered |
 
 ## Skill usage
 
