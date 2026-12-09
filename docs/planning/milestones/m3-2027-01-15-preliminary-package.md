@@ -27,5 +27,8 @@ Runnable system, test and measurement results, a short professional report, know
 - [ ] Security and privacy evaluation results.
 - [ ] Edge-case tests (late manual entries, rounded amounts, time zones).
 - [ ] Clean-machine setup test.
+- [ ] Python test suite re-run on PostgreSQL after the December security changes, so both supported engines have fresh evidence (supervisor, 2026-12-09).
+- [ ] Live browser demo on the synthetic data, with clear demo sign-in details and an easily restored starting state; link in the Dec 18 report (supervisor, 2026-12-09).
+- [ ] Local OpenAI-compatible model on the same 200-item categorization runner: privacy, accuracy, cost and latency next to the cloud model (supervisor, 2026-12-01 and 2026-12-09).
 - [ ] Short professional report (`docs/report.md` or PDF linked from `docs/README.md`).
 - [ ] Release notes, tag `v0.9.0`, e-mail.
