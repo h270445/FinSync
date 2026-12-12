@@ -9,6 +9,11 @@ notification sent during the demo and the export row describe the same purchase.
 
 Every name, shop and amount is made up. The seed refuses an existing database file, so it never touches
 real data.
+
+``--live`` is for the public live demo (ADR 0016, ``deploy/demo/``): it replaces an earlier demo database
+(a file that holds the demo group and nothing else is deleted and seeded again; any other file is refused)
+and sends the phone notification right away, because a browser visitor has no phone. Importing the export
+on W7 then shows the automatic link without any other step.
 """
 
 from __future__ import annotations
@@ -103,15 +108,39 @@ def seed(storage: FinSyncStorage, today: date) -> str:
     return token
 
 
+def send_phone_notification(storage: FinSyncStorage, now: datetime) -> int:
+    """Send the demo's phone notification as anna's phone would at `now`; returns the new event's id."""
+    result = FinSyncService(storage).ingest_notification(
+        ADMIN, GROUP, PHONE_NOTIFICATION, posted_at=now.astimezone(BUDAPEST).isoformat(timespec="seconds")
+    )
+    return result.event_id
+
+
+def _only_demo_data(storage: FinSyncStorage) -> bool:
+    """True when the database holds the demo group with exactly its two members and no other group."""
+    members = {user for user, _email, _role in storage.list_group_members(GROUP)}
+    return members == {ADMIN, MEMBER} and storage.list_group_ids() == [GROUP]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m finsync.api.demo", description="Seed the synthetic M2 demo.")
     parser.add_argument("--db", required=True, help="a new SQLite file (must not exist) or an empty database URL")
     parser.add_argument("--export-dir", default=".", help=f"where to write {EXPORT_NAME} (default: here)")
+    parser.add_argument(
+        "--live",
+        action="store_true",
+        help="public live demo: replace an earlier demo database file and send the phone notification now",
+    )
     args = parser.parse_args(argv)
 
     if "://" not in args.db and Path(args.db).exists():
-        print(f"error: {args.db} already exists; the demo seeds only a new database", file=sys.stderr)
-        return 2
+        if not args.live:
+            print(f"error: {args.db} already exists; the demo seeds only a new database", file=sys.stderr)
+            return 2
+        if not _only_demo_data(FinSyncStorage(args.db)):
+            print(f"error: {args.db} holds more than the demo group; refusing to replace it", file=sys.stderr)
+            return 2
+        Path(args.db).unlink()
     storage = FinSyncStorage(args.db)
     if storage.list_group_members(GROUP):
         print(f"error: the database already has the group {GROUP}", file=sys.stderr)
@@ -120,10 +149,14 @@ def main(argv: list[str] | None = None) -> int:
     token = seed(storage, today)
     export = Path(args.export_dir) / EXPORT_NAME
     export.write_text(bank_export(today), encoding="utf-8")
+    if args.live:
+        send_phone_notification(storage, datetime.now(timezone.utc))
 
     print(f"Demo group {GROUP} seeded in {args.db}.")
     print(f"Web sign-in: {ADMIN} (admin) or {MEMBER} (member), password {DEMO_PASSWORD}")
     print(f"Bank export for W7: {export}")
+    if args.live:
+        print("Phone notification sent (PELDABOLT KFT, 4 990 Ft): importing the export links it")
     print(f"API token of the demo phone (shown once): {token}")
     return 0
 

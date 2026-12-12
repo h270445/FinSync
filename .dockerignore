@@ -1,10 +1,11 @@
-# Only the backend goes into the API image.
+# The API image copies only the backend; the live demo image (deploy/demo/Dockerfile) also builds web/.
 .git
 .venv
 .claude
 **/__pycache__
 *.db
-web
+web/node_modules
+web/dist
 clients
 docs
 tests

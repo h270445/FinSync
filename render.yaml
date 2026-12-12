@@ -1,0 +1,25 @@
+# Render Blueprint for the public live demo (ADR 0016, docs/guides/live-demo.md). Synthetic data only:
+# the free instance has no disk, and deploy/demo/start.sh seeds the demo again at every start and every night.
+services:
+  - type: web
+    name: finsync-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./deploy/demo/Dockerfile
+    dockerContext: .
+    healthCheckPath: /robots.txt
+    # Redeploy only when the app or the demo image changes, not on every docs commit.
+    buildFilter:
+      paths:
+        - finsync/**
+        - web/**
+        - deploy/demo/**
+        - requirements.txt
+    envVars:
+      # Render's proxy puts the visitor's address first in X-Forwarded-For; trusting it keeps the failed
+      # sign-in limit per visitor (ADR 0014) instead of one shared address for everyone.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      # No FINSYNC_ANTHROPIC_API_KEY: the model is off in the demo, nothing is sent to a provider.
