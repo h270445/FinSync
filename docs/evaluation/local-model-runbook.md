@@ -52,6 +52,25 @@ Both models are from one family, so the comparison isolates the effect of size; 
 
 Both are run and both reports are published; neither is chosen on test. With the author's 8 GB RAM only `gemma4:e2b` is run, and its report says so; `gemma4:e4b` stays a candidate for a machine with 16 GB RAM.
 
+### Further candidates (comparison and plan B, 2026-12-12)
+
+All fit the 6 GB GPU and the author's 8 GB RAM; sizes from the Ollama library pages (checked 2026-12-12). A model enters the measurement only if it is fixed before any run; each gets its own cache and report.
+
+| Model | Ollama tag | Size | Thinking by default | Hungarian | Licence | Role |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gemma 3 4B | `gemma3:4b` | 3.4 GB | no | 140+ languages | Gemma Terms of Use | comparison and **first plan B**: the previous generation of the primary, larger but still on the GPU |
+| Ministral 3 3B | `ministral-3:3b` | 3.0 GB | no | "dozens" of languages, Hungarian not named | Apache-2.0 | comparison: another vendor (Mistral), strong JSON and system-prompt adherence; needs Ollama 0.13.1 or newer |
+| Llama 3.2 3B | `llama3.2:3b` | 2.0 GB | no | not officially supported (8 languages) | Llama licence | a widely known reference point; expected weaker on Hungarian text |
+| Granite 4.1 3B | `granite4.1:3b` | 2.1 GB | not stated | not supported (12 languages, Czech the nearest) | Apache-2.0 | second plan B if the others fail the schema |
+| Qwen3.5 2B / 4B | `qwen3.5:2b`, `qwen3.5:4b` | about 2.7 / 4.0 GB | **yes** | many languages | Apache-2.0 | only with a runner option that switches thinking off (`reasoning_effort` over the OpenAI-compatible API), not built |
+| Phi-4 Mini | `phi4-mini` | about 2.5 GB | no | weak | MIT | not proposed |
+
+Not fitting: `ministral-3:8b` (6.0 GB) and `gemma4:e4b` would be split between GPU and 8 GB RAM.
+
+Disk: each extra model adds its size above, so the proposed set (`gemma4:e2b`, `gemma3:4b`, `ministral-3:3b`) needs about 13 GB for the models plus 2 GB for Ollama.
+
+Sources: [gemma3](https://ollama.com/library/gemma3), [ministral-3](https://ollama.com/library/ministral-3), [llama3.2](https://ollama.com/library/llama3.2), [granite4.1](https://ollama.com/library/granite4.1), [qwen3.5:4b](https://ollama.com/library/qwen3.5:4b), [models by family, Dec 2026](https://hackernoon.com/qwen-ships-66-of-435-ollama-models-every-local-llm-in-one-list-grouped-by-family).
+
 Not chosen: **Qwen3.5 4B** (`qwen3.5:4b`, about 4 GB, fits the GPU) has a thinking mode on by default, which the runner does not switch off over the OpenAI-compatible API; it would make the latency incomparable and can cut the JSON answer short. It can be a third report later if its thinking is verifiably off in the smoke test. **Phi-4 Mini** is weaker in Hungarian.
 
 ## 5. Install and pull (author, on the Windows machine)
