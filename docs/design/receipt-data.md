@@ -1,6 +1,6 @@
 # Receipt data from Hungarian shop receipts (feasibility note)
 
-**Status:** Assessed 2026-12-12, not planned. A further-development option for the thesis's "Továbbfejlesztési lehetőségek" section and for Szakdolgozat II.; nothing here is built or committed.
+**Status:** Assessed 2026-12-12, not planned; listed as a [future-work item in the roadmap](../planning/roadmap.md#future-work-options-beyond-the-committed-scope) at the author's request. A further-development option for the thesis's "Továbbfejlesztési lehetőségek" section and for Szakdolgozat II.; nothing here is built or committed.
 
 **Question (author, 2026-12-12):** if FinSync scans the code on a Hungarian shop receipt, does it get usable data, is it legal, and is it worth building before the thesis?
 
