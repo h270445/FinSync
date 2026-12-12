@@ -115,6 +115,8 @@ Ollama 0.40.21 (winget), listening on `127.0.0.1:11434` only, `OLLAMA_CONTEXT_LE
 | `ministral-3:3b` | `f04aa1c738f6` | 3.0 GB | 0.15 | READY | `{"category": "groceries"}` in 10.81 s |
 | `gemma4:e2b` | `b37049369adf` | 4.6 GB | 1 | NOT READY | empty: 256 tokens of thinking in 48 s |
 
+Re-run after `--reasoning-effort` was added (commit `4d78261`, models loaded first, `--timeout 180`): all three READY, each answering `{"category": "groceries"}` with 100 % on the GPU: `gemma4:e2b` with `--reasoning-effort none` in 0.81 s (396 tokens in, 8 out), `gemma3:4b` in 0.81 s, `ministral-3:3b` in 0.55 s. The 10–48 s of the first preflights were the cold load and the thinking.
+
 Lessons: on 8 GB RAM the first load of a model can take longer than the 60 s default timeout (`ReadTimeout` in the preflight), so load the model first (`ollama run <tag> ""`) or pass `--timeout 180`; close Steam, Discord and the browser, because the Ollama server stopped once with `cannot allocate memory` at 0.8 GB free RAM. `gemma4:e2b` needs its thinking switched off before it can be measured: `--reasoning-effort none` (added 2026-12-12 at the author's choice; sent only when given, gets its own cache file and is named in the report header). `ministral-3:3b`'s default temperature of 0.15 makes its five samples vary less than the Gemma models' (temperature 1); the report names it, since the protocol keeps each server's default sampling.
 
 ## 7. Run
