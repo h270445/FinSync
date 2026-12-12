@@ -10,6 +10,8 @@ One end-to-end run through FinSync on synthetic data, for the M2 close (supervis
 
 Everything is made up: the group `demo-csalad`, the members `anna` and `balint`, the shops and amounts. The UI is Hungarian; the button names below are quoted as they appear.
 
+The same steps run in the browser on the public live demo, without installing anything: see [live-demo.md](live-demo.md) for what differs there (step 1a is done at seed time, no model).
+
 ## 0. Prepare (5 minutes, once)
 
 From the repository root, with the virtual environment active ([getting started](getting-started.md)):

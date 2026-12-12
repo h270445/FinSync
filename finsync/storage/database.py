@@ -584,6 +584,12 @@ class FinSyncStorage:
             ).fetchone()
         return _row_to_api_token(row) if row else None
 
+    def list_group_ids(self) -> list[str]:
+        """Every group that has a member, sorted (the live demo checks that a database holds only its group)."""
+        with self._session() as connection:
+            rows = connection.execute("SELECT DISTINCT group_id FROM group_memberships ORDER BY group_id").fetchall()
+        return [str(row["group_id"]) for row in rows]
+
     def list_group_members(self, group_id: str) -> list[tuple[str, str | None, str]]:
         """The group's members with their sign-in e-mail address (if they have one) and role."""
         with self._session() as connection:

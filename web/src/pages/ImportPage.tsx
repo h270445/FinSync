@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { DEMO_EXPORT_URL, isDemo } from '@/lib/demo'
 import { formatAmount, formatDate, outcomeLabel } from '@/lib/format'
 import { importMessage, MAX_REQUEST_BYTES, type ReadFile, readImportFile } from '@/lib/importFile'
 
@@ -114,6 +115,16 @@ export function ImportPage() {
           <CardDescription>
             CSV vagy XLSX fájl, soronként egy tétel. Előbb ellenőrizd, utána importáld: a fájl minden sora bekerül,
             vagy egyik sem.
+            {isDemo() && (
+              <>
+                {' '}
+                Demó:{' '}
+                <a className="underline underline-offset-3" href={DEMO_EXPORT_URL} download>
+                  töltsd le a minta banki exportot
+                </a>
+                , és válaszd ki itt.
+              </>
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -2,10 +2,12 @@ import { useState } from 'react'
 
 import { ApiError } from '@/api/client'
 import { useSession } from '@/auth/session'
+import { DemoNotice } from '@/components/DemoNotice'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { isDemo } from '@/lib/demo'
 
 /** W1: sign in with e-mail address or member id and password; the group is asked only when the member has several. */
 export function SignInPage() {
@@ -46,7 +48,16 @@ export function SignInPage() {
           <CardTitle className="text-xl">Bejelentkezés</CardTitle>
           <CardDescription>A FinSync közös költségkövetőjébe e-mail-címmel vagy azonosítóval léphetsz be.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
+          {isDemo() && (
+            <DemoNotice
+              onPick={(demoLogin, demoPassword) => {
+                setLogin(demoLogin)
+                setPassword(demoPassword)
+                setError(null)
+              }}
+            />
+          )}
           <form onSubmit={submit} className="space-y-4" noValidate>
             <div className="space-y-2">
               <Label htmlFor="login">E-mail-cím vagy azonosító</Label>

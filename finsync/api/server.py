@@ -9,11 +9,12 @@ import base64
 import binascii
 import threading
 from decimal import Decimal
+from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import APIKeyCookie, HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, StrictInt, WithJsonSchema
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -552,11 +553,17 @@ def _validation_message(error: RequestValidationError) -> str:
 
 
 def create_app(
-    storage: FinSyncStorage, llm: LlmCategorizer | None = None, limiter: SignInLimiter | None = None
+    storage: FinSyncStorage,
+    llm: LlmCategorizer | None = None,
+    limiter: SignInLimiter | None = None,
+    web_dir: Path | None = None,
+    noindex: bool = False,
 ) -> FastAPI:
     """The /v1 API bound to one database; `llm` is the LLM layer when the server has a model configured.
 
-    `limiter` counts failed sign-ins (ADR 0014); tests pass one with their own clock."""
+    `limiter` counts failed sign-ins (ADR 0014); tests pass one with their own clock. `web_dir` is the built
+    web app (`web/dist`): when given, the same server hands it out, so the browser sees one origin (the live
+    demo, ADR 0016). `noindex` asks search engines not to index any answer (the public demo)."""
     service = FinSyncService(storage, llm)
     tokens = TokenService(storage)
     sessions = SessionService(storage)
@@ -905,7 +912,37 @@ def create_app(
             for d in decisions
         ])
 
+    if noindex:
+        @app.middleware("http")
+        async def no_index(request: Request, call_next: Any) -> Response:
+            response = await call_next(request)
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
+            return response
+
+    if web_dir is not None:
+        _serve_web_app(app, Path(web_dir))
     return app
+
+
+def _serve_web_app(app: FastAPI, web_dir: Path) -> None:
+    """Hand out the built single-page app: a file of `web_dir` when one matches the path, otherwise
+    `index.html`, so a reload on /events/12 still opens the app. Registered after every /v1 route, so it
+    never hides one; an unknown /v1 path stays a JSON 404."""
+    root = web_dir.resolve()
+    index = root / "index.html"
+    if not index.is_file():
+        raise ValueError(f"{web_dir} has no index.html; build the web app first (cd web && npm run build)")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def web_app(path: str) -> Response:
+        if path == "v1" or path.startswith("v1/"):
+            return JSONResponse({"error": "Not Found"}, status_code=404)
+        candidate = (root / path).resolve()
+        if path and candidate.is_relative_to(root) and candidate.is_file():
+            # Vite fingerprints everything under assets/, so those files never change under one name.
+            cache = "public, max-age=31536000, immutable" if path.startswith("assets/") else "no-cache"
+            return FileResponse(candidate, headers={"Cache-Control": cache})
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
 
 def _manual(body: ManualTransactionIn) -> dict[str, Any]:
@@ -1131,7 +1168,13 @@ def start_llm_runner(service: FinSyncService, interval_seconds: float) -> thread
     return stop
 
 
-def run_server(host: str = "127.0.0.1", port: int = 8080, db: str = "finsync.db") -> None:
+def run_server(
+    host: str = "127.0.0.1",
+    port: int = 8080,
+    db: str = "finsync.db",
+    web_dir: Path | None = None,
+    noindex: bool = False,
+) -> None:
     import uvicorn
 
     from finsync.core.llm_schedule import RUN_INTERVAL_SECONDS
@@ -1145,4 +1188,9 @@ def run_server(host: str = "127.0.0.1", port: int = 8080, db: str = "finsync.db"
     else:
         print(f"LLM layer on ({llm.model}): scheduled runs every {RUN_INTERVAL_SECONDS} s, per each group's setting")
         start_llm_runner(FinSyncService(storage, llm), RUN_INTERVAL_SECONDS)
-    uvicorn.run(create_app(storage, llm), host=host, port=port)
+    if web_dir is not None:
+        print(f"Web app served from {web_dir}")
+    # Behind a hosting proxy the client address comes from X-Forwarded-For only for the proxies listed in
+    # the FORWARDED_ALLOW_IPS environment variable (Uvicorn's own setting, default 127.0.0.1); the failed
+    # sign-in limit per address (ADR 0014) depends on it.
+    uvicorn.run(create_app(storage, llm, web_dir=web_dir, noindex=noindex), host=host, port=port)

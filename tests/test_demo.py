@@ -68,5 +68,39 @@ class DemoSeedTest(unittest.TestCase):
         self.assertTrue((Path(self.tempdir.name) / demo.EXPORT_NAME).read_text(encoding="utf-8").startswith("date,"))
 
 
+class LiveDemoTest(unittest.TestCase):
+    """`--live` (the public demo, ADR 0016): reseeds an earlier demo file and sends the phone notification."""
+
+    def setUp(self) -> None:
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tempdir.cleanup)
+        self.dir = Path(self.tempdir.name)
+        self.db = self.dir / "live.db"
+
+    def run_live(self) -> int:
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return demo.main(["--db", str(self.db), "--export-dir", str(self.dir), "--live"])
+
+    def test_a_reseed_restores_the_starting_state_and_the_import_links_the_phone_purchase(self) -> None:
+        self.assertEqual(self.run_live(), 0)
+        storage = FinSyncStorage(str(self.db))
+        service = FinSyncService(storage)
+        service.import_file(demo.ADMIN, demo.GROUP, (self.dir / demo.EXPORT_NAME).read_text(encoding="utf-8"))
+        changed = len(service.list_group_events(demo.ADMIN, demo.GROUP))
+
+        self.assertEqual(self.run_live(), 0)
+        storage = FinSyncStorage(str(self.db))
+        service = FinSyncService(storage)
+        events = service.list_group_events(demo.ADMIN, demo.GROUP)
+        self.assertEqual(len(events), changed - 2)  # the two coffees are gone; PELDABOLT is there from the phone
+        result = service.import_file(demo.ADMIN, demo.GROUP, (self.dir / demo.EXPORT_NAME).read_text(encoding="utf-8"))
+        self.assertEqual([row.match_outcome for row in result.results], ["auto_linked", "separate", "separate"])
+
+    def test_a_file_with_other_data_is_never_replaced(self) -> None:
+        FinSyncStorage(str(self.db)).add_group_membership("someone", "real-family")
+        self.assertEqual(self.run_live(), 2)
+        self.assertEqual(FinSyncStorage(str(self.db)).list_group_ids(), ["real-family"])
+
+
 if __name__ == "__main__":
     unittest.main()

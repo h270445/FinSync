@@ -21,6 +21,7 @@ Each significant, hard-to-reverse decision gets one short record: the context, t
 | [0013](0013-llm-in-the-live-flow.md) | LLM in the live flow: off by default, members first, a monthly budget, only the record text leaves | Accepted |
 | [0014](0014-failed-sign-in-limits.md) | Failed sign-in limits: per login and address, no lockout from one address | Accepted |
 | [0015](0015-mask-names-before-the-llm-call.md) | Mask people's names in the record text before the LLM call | Accepted |
+| [0016](0016-live-demo-hosting.md) | Live demo: one container on a free hosting tier, reset at every start and every night | Proposed |
 
 ## Template
 
