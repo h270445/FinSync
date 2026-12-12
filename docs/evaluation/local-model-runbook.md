@@ -115,7 +115,7 @@ Ollama 0.40.21 (winget), listening on `127.0.0.1:11434` only, `OLLAMA_CONTEXT_LE
 | `ministral-3:3b` | `f04aa1c738f6` | 3.0 GB | 0.15 | READY | `{"category": "groceries"}` in 10.81 s |
 | `gemma4:e2b` | `b37049369adf` | 4.6 GB | 1 | NOT READY | empty: 256 tokens of thinking in 48 s |
 
-Lessons: on 8 GB RAM the first load of a model can take longer than the 60 s default timeout (`ReadTimeout` in the preflight), so load the model first (`ollama run <tag> ""`) or pass `--timeout 180`; close Steam, Discord and the browser, because the Ollama server stopped once with `cannot allocate memory` at 0.8 GB free RAM. `gemma4:e2b` needs its thinking switched off before it can be measured (a runner option, not built yet). `ministral-3:3b`'s default temperature of 0.15 makes its five samples vary less than the Gemma models' (temperature 1); the report names it, since the protocol keeps each server's default sampling.
+Lessons: on 8 GB RAM the first load of a model can take longer than the 60 s default timeout (`ReadTimeout` in the preflight), so load the model first (`ollama run <tag> ""`) or pass `--timeout 180`; close Steam, Discord and the browser, because the Ollama server stopped once with `cannot allocate memory` at 0.8 GB free RAM. `gemma4:e2b` needs its thinking switched off before it can be measured: `--reasoning-effort none` (added 2026-12-12 at the author's choice; sent only when given, gets its own cache file and is named in the report header). `ministral-3:3b`'s default temperature of 0.15 makes its five samples vary less than the Gemma models' (temperature 1); the report names it, since the protocol keeps each server's default sampling.
 
 ## 7. Run
 
@@ -150,7 +150,7 @@ The runner already supported a local server (`--base-url`, `OpenAICompatibleClie
 4. **Warm-up call** (`warm_up()`), uncached and not counted, only when the run makes new calls.
 5. **Local preflight** (`check_local_server()`): model list and one schema answer.
 
-Also `--timeout` for slow machines.
+Also `--timeout` for slow machines, and `--reasoning-effort` (sent as `reasoning_effort` only when given; `none` switches off a default thinking mode, needed for `gemma4:e2b`; its own cache file `categorization-<model>-reasoning-<value>-llm-1.json`).
 
 **Cost of a local model:** the runner prints `n/a` because there is no price per token. The comparison states the marginal API cost as zero and adds an energy estimate: total measured call time × the machine's power draw under load × the electricity price, with the assumed wattage and price written out. The hardware cost is named but not amortised, since the machine already exists.
 

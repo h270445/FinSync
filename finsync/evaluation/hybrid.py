@@ -355,7 +355,7 @@ def make_local_client(args: argparse.Namespace):
     import os
     from finsync.categorization.llm import OpenAICompatibleClient
     return OpenAICompatibleClient(args.base_url, args.model, os.environ.get("FINSYNC_LLM_API_KEY"),
-                                  timeout=args.timeout)
+                                  timeout=args.timeout, reasoning_effort=args.reasoning_effort)
 
 
 def check_local_server(args: argparse.Namespace, client=None) -> list[str]:
@@ -397,8 +397,11 @@ def safe_name(model: str) -> str:
     return re.sub(r'[:/\\<>"|?*\s]+', "-", model)
 
 
-def default_cache(model: str) -> Path:
-    return CACHE_DIR / f"categorization-{safe_name(model)}-{PROMPT_VERSION}.json"
+def default_cache(model: str, reasoning_effort: str | None = None) -> Path:
+    """One cache file per model, prompt version and reasoning setting, so answers given with thinking on
+    and off are never mixed (the request key does not contain the setting)."""
+    setting = f"-reasoning-{safe_name(reasoning_effort)}" if reasoning_effort else ""
+    return CACHE_DIR / f"categorization-{safe_name(model)}{setting}-{PROMPT_VERSION}.json"
 
 
 def reproduce_command(args: argparse.Namespace) -> str:
@@ -412,6 +415,8 @@ def reproduce_command(args: argparse.Namespace) -> str:
         parts.append(f"--model {args.model}")
     if args.samples != DEFAULT_SAMPLES:
         parts.append(f"--samples {args.samples}")
+    if args.reasoning_effort:
+        parts.append(f"--reasoning-effort {args.reasoning_effort}")
     if args.cache:
         parts.append(f"--cache {args.cache.as_posix()}")
     if args.setup:
@@ -426,6 +431,8 @@ def report_header(args: argparse.Namespace) -> list[str]:
         lines.append(f"- Provider: OpenAI-compatible server at `{args.base_url}`; before the first measured call "
                      "of a run with new calls, one uncached warm-up call with a made-up record (not counted), so "
                      "loading the model is not measured as latency")
+    if args.reasoning_effort:
+        lines.append(f"- Reasoning: `reasoning_effort: {args.reasoning_effort}` sent with every call")
     if args.setup:
         lines.append(f"- Setup: {args.setup}")
     return lines
@@ -443,6 +450,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--setup", help="runtime, version, model digest, quantization and hardware, written into "
                         "the report header (for a local server)")
     parser.add_argument("--timeout", type=float, default=60.0, help="seconds per call to a local server")
+    parser.add_argument("--reasoning-effort", help="sent as reasoning_effort to a local server; 'none' switches "
+                        "off the thinking mode of a model that thinks by default (not sent when omitted)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--estimate", action="store_true", help="print missing calls and their cost, call nothing")
     mode.add_argument("--preflight", action="store_true",
@@ -456,7 +465,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     items = read_csv(args.dataset)
-    cache = AnswerCache(args.cache or default_cache(args.model))
+    if args.reasoning_effort and not args.base_url:
+        parser_error = "--reasoning-effort needs --base-url (the Anthropic client uses its own effort setting)"
+        print(parser_error, file=sys.stderr)
+        return 2
+    cache = AnswerCache(args.cache or default_cache(args.model, args.reasoning_effort))
     client: LlmClient | None = None
     if args.call_llm:
         if args.base_url:

@@ -289,6 +289,28 @@ class LocalServerTest(unittest.TestCase):
         thinking, _ = self.local_client(["gemma4:e4b"], "<think>Let me see")
         self.assertIn("not JSON", hybrid.check_local_server(args, thinking)[0])
 
+    def test_reasoning_effort_is_sent_only_when_set_and_gets_its_own_cache(self) -> None:
+        import httpx
+        from finsync.categorization.llm import OpenAICompatibleClient
+        bodies = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            bodies.append(json.loads(request.content))
+            return httpx.Response(200, json={"choices": [{"message": {"content": '{"category": "other"}'}}]})
+
+        for effort in (None, "none"):
+            OpenAICompatibleClient("http://localhost:11434/v1", "gemma4:e2b", reasoning_effort=effort,
+                                   transport=httpx.MockTransport(handler)).complete("s", "u")
+        self.assertNotIn("reasoning_effort", bodies[0])
+        self.assertEqual(bodies[1]["reasoning_effort"], "none")
+        self.assertEqual(hybrid.default_cache("gemma4:e2b", "none").name,
+                         "categorization-gemma4-e2b-reasoning-none-llm-1.json")
+        args = self.args("--base-url", "http://localhost:11434/v1", "--model", "gemma4:e2b",
+                         "--reasoning-effort", "none")
+        self.assertIn("--reasoning-effort none", hybrid.reproduce_command(args))
+        self.assertIn("- Reasoning: `reasoning_effort: none` sent with every call", hybrid.report_header(args))
+        self.assertEqual(hybrid.main(["--reasoning-effort", "none", "--estimate"]), 2)
+
     def test_warm_up_is_not_cached_or_counted(self) -> None:
         client = FakeClient(lambda user, n: '{"category": "groceries"}')
         llm = LlmCategorizer(client, AnswerCache(), samples=2)

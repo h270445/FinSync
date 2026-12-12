@@ -140,14 +140,19 @@ class OpenAICompatibleClient:
 
     The answer is constrained by the same JSON schema where the server supports `response_format`;
     `parse_answer()` checks it either way. A local server keeps the default sampling temperature, so the
-    five samples still vary and the share stays a usable confidence."""
+    five samples still vary and the share stays a usable confidence.
+
+    `reasoning_effort` is sent only when given: `"none"` switches off the thinking mode of a model that
+    thinks by default (for example `gemma4:e2b` on Ollama), which would otherwise spend the token limit on
+    thinking and return an empty answer."""
 
     def __init__(self, base_url: str, model: str, api_key: str | None = None, timeout: float = 60.0,
-                 transport=None) -> None:
+                 transport=None, reasoning_effort: str | None = None) -> None:
         import httpx
 
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self.model = model
+        self.reasoning_effort = reasoning_effort
         self._http = httpx.Client(base_url=base_url.rstrip("/"), headers=headers, timeout=timeout,
                                   transport=transport)
 
@@ -159,13 +164,16 @@ class OpenAICompatibleClient:
 
     def complete(self, system: str, user: str) -> LlmReply:
         started = time.perf_counter()
-        response = self._http.post("/chat/completions", json={
+        body = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "response_format": {"type": "json_schema",
                                 "json_schema": {"name": "category", "strict": True, "schema": ANSWER_SCHEMA}},
             "max_tokens": 256,
-        })
+        }
+        if self.reasoning_effort is not None:
+            body["reasoning_effort"] = self.reasoning_effort
+        response = self._http.post("/chat/completions", json=body)
         response.raise_for_status()
         seconds = time.perf_counter() - started
         data = response.json()
