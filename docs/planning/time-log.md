@@ -58,6 +58,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-12 | 18:25–18:30 | 5 | Emulator test of PR #49 on the author's computer through Remote Control (the author closed programs for memory; Python suite, Android build and unit tests, cases A–G passed); supervisor actions and roadmap updated | Project messages and commits (the run itself 18:14–18:26 overlaps the merge-preparation session above and is counted there) |
 | 2026-12-12 | 18:32–18:55 | 23 | Sign-in limit of PR #49 checked live in the browser on the demo data (401 five times, then 429 with the Hungarian message, another member still signs in); android-emulator-e2e 1.4 at the author's request: case H checks the web app in every run with a Playwright script, tried against a local API with the cases' notifications | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
 | 2026-12-12 | 18:50–19:40 | 45 | Live browser demo (supervisor, Dec 9): what it needs, hosting options with cost (Render free chosen by the author), then the demo image (web app served by the API), reset at every start and every night, the phone notification sent at seed time, demo sign-in notice on W1 and export link on W7, client address behind the proxy, noindex; tests, local Docker and browser run, ADR 0016, live-demo guide; PR; Render deploy settings with the author and PR #54 merged with main | Project messages and commits (end time estimated at the pull request; to be corrected by the author) (18:50–18:55 overlaps the sign-in check session above and is counted there; 50 minutes in all) |
+| 2026-12-12 | 20:31–20:40 | 9 | Manuscript v0.3: questions for the author (length, tone, Tapasztalatok, results, pilot, figures), chapters 1–3 brought up to date with the security round, live demo and test runs, chapter 10 drafted except Tapasztalatok | Project messages and commits (end estimated; to be corrected by the author) |
 
 ## Weekly totals
 
@@ -73,5 +74,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-16 – 11-22 | 166 | 2.8 |
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
-| 2026-12-07 – 12-13 | 202 | 3.4 |
-| **Total** | **1981** | **33.0** |
+| 2026-12-07 – 12-13 | 211 | 3.5 |
+| **Total** | **1990** | **33.2** |
