@@ -147,7 +147,7 @@ Candidates for Szakdolgozat II. or for the thesis's "Limitations and future work
 
 **Medium term:**
 
-- **Known mixed-assortment chains never settled into one category automatically** (supervisor, 2026-12-01): all five wrongly settled test items were mixed supermarkets, whose card text carries no basket information; the mixed flag and category lines (later perhaps receipt data) are the answer, not a stronger model.
+- **Known mixed-assortment chains never settled into one category automatically** (supervisor, 2026-12-01): all five wrongly settled test items were mixed supermarkets, whose card text carries no basket information; the mixed flag and category lines (later perhaps receipt data) are the answer, not a stronger model. Receipt data assessed on 2026-12-12 ([receipt-data note](../design/receipt-data.md)): importing the NAV eNyugta app's export is the lawful route to line items; old online-register receipts carry no standard code.
 - **Budgets and alerts** per category and month. Closely tied to the thesis's goal of accurate spending tracking.
 - **Self-hosted LLM** (for example LM Studio), compared with the cloud model on the same frozen dataset; the layer already supports an OpenAI-compatible server ([ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md)). Planned since 2026-11-23 at the supervisor's suggestion, after the paid baseline: in the December refinement if time allows, else at the start of Szakdolgozat II. (see Dec 7–13).
 - **Multi-factor authentication** (TOTP or passkeys) for the web sign-in, required before FinSync holds real households' data outside a test setting ([ADR 0012](../architecture/decisions/0012-no-multi-factor-authentication.md)).
