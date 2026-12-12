@@ -27,7 +27,7 @@ This repository contains an early backend prototype and is the foundation for a 
 **Implemented today vs planned.**
 
 - *Implemented:* ingestion from bank notifications (OTP Bank via the Android app), manual and bulk entry; transaction matching with review and correction; measured matching results; rule-based categorization; API tokens and web sign-in; the web app's review screens; storage on SQLite or PostgreSQL. Details and links: [project overview](docs/overview.md#current-implementation-status).
-- *Planned:* file import of spreadsheet exports (Google Sheets script if time allows), the remaining web screens, hybrid and LLM categorization, and the security and privacy evaluation.
+- *Planned:* file import of spreadsheet exports (the optional Google Sheets script was dropped on 2026-12-01), the remaining web screens, hybrid and LLM categorization, and the security and privacy evaluation.
 
 **Effort and experience.**
 

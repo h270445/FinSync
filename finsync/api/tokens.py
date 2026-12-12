@@ -1,7 +1,7 @@
 """Manage API tokens from the command line: ``python -m finsync.api.tokens``.
 
-Until the web app's token screen exists, this is how a member gets a token for the Android app,
-the Sheets script or a test client. The token is printed once and only its hash is stored.
+Until the web app's token screen exists, this is how a member gets a token for the Android app
+or a test client. The token is printed once and only its hash is stored.
 """
 
 from __future__ import annotations

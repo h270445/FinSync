@@ -1,6 +1,6 @@
 import { AlertTriangle } from 'lucide-react'
-import { Fragment, useState } from 'react'
-import { Link } from 'react-router'
+import { Fragment } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 
 import type { OverviewBucket } from '@/api/client'
 import { useOverview } from '@/api/queries'
@@ -24,7 +24,9 @@ const income = (amount: string, currency: string) => (Number(amount) === 0 ? '�
  * counted in and flagged, so the member sees how much of a total is not settled yet.
  */
 export function OverviewPage() {
-  const [month, setMonth] = useState<string | null>(null)
+  // The month is in the address (`?honap=2026-11`), so Back from a drill-down returns to the same month.
+  const [params, setParams] = useSearchParams()
+  const month = params.get('honap')
   const overview = useOverview(month)
   const data = overview.data
   const months = data ? [...new Set([data.month, ...data.months])].sort().reverse() : []
@@ -38,7 +40,7 @@ export function OverviewPage() {
             <label htmlFor="o-month" className="block text-sm font-medium">
               Hónap
             </label>
-            <NativeSelect id="o-month" value={data.month} onChange={(change) => setMonth(change.target.value)}>
+            <NativeSelect id="o-month" value={data.month} onChange={(change) => setParams({ honap: change.target.value })}>
               {months.map((item) => (
                 <option key={item} value={item}>
                   {monthName(item)}
@@ -73,18 +75,36 @@ export function OverviewPage() {
             </p>
           )}
 
-          <BucketTable title="Kategóriák szerint" column="Kategória" rows={data!.categories} label={categoryLabel} />
-          <BucketTable title="Tagok szerint" column="Tag" rows={data!.members} label={(key) => key} />
+          <CategoryNotice totals={data!.totals} />
+          <BucketTable
+            title="Kategóriák szerint"
+            column="Kategória"
+            rows={data!.categories}
+            label={categoryLabel}
+            link={(key) => eventsLink(data!.month, { kategoria: key })}
+          />
+          <BucketTable
+            title="Tagok szerint"
+            column="Tag"
+            rows={data!.members}
+            label={(key) => key}
+            link={(key) => eventsLink(data!.month, { tag: key })}
+          />
 
           <p className="text-sm">
-            <Link to="/esemenyek" className="underline underline-offset-4">
-              Az összes esemény
+            <Link to={eventsLink(data!.month, {})} className="underline underline-offset-4">
+              A hónap összes eseménye
             </Link>
           </p>
         </>
       )}
     </section>
   )
+}
+
+/** W3 filtered to the month and to one category or member (drill-down, supervisor 2026-12-09). */
+function eventsLink(month: string, filter: { kategoria?: string; tag?: string }): string {
+  return `/esemenyek?${new URLSearchParams({ honap: month, ...filter })}`
 }
 
 function TotalCard({ total }: { total: OverviewBucket }) {
@@ -101,6 +121,34 @@ function TotalCard({ total }: { total: OverviewBucket }) {
         </p>
       </CardContent>
     </Card>
+  )
+}
+
+/** How much of the category split is only a suggestion or marked mixed (UX principle 1, supervisor 2026-11-23). */
+function CategoryNotice({ totals }: { totals: OverviewBucket[] }) {
+  const parts: string[] = []
+  const uncertain = totals.filter((total) => total.uncertain_count > 0)
+  const mixed = totals.filter((total) => total.mixed_count > 0)
+  if (uncertain.length > 0) {
+    const count = uncertain.reduce((sum, total) => sum + total.uncertain_count, 0)
+    parts.push(
+      `${count} esemény kategóriája csak javaslat (${uncertain.map((t) => money(t.uncertain_amount, t.currency)).join(' + ')})`,
+    )
+  }
+  if (mixed.length > 0) {
+    const count = mixed.reduce((sum, total) => sum + total.mixed_count, 0)
+    parts.push(
+      `${count} vegyes vásárlás felosztás nélkül (${mixed.map((t) => money(t.mixed_amount, t.currency)).join(' + ')})`,
+    )
+  }
+  if (parts.length === 0) return null
+  return (
+    <p className="text-sm text-muted-foreground">
+      A kategóriánkénti bontás pontatlan lehet: {parts.join(', ')}.{' '}
+      <Link to="/esemenyek" className="underline underline-offset-4">
+        Javítás az eseményeknél
+      </Link>
+    </p>
   )
 }
 
@@ -128,12 +176,16 @@ function BucketTable({
   column,
   rows,
   label,
+  link,
 }: {
   title: string
   column: string
   rows: OverviewBucket[]
   label: (key: string) => string
+  /** Where a row leads: the event list filtered to it. */
+  link: (key: string) => string
 }) {
+  const navigate = useNavigate()
   const largest: Record<string, number> = {}
   for (const row of rows) largest[row.currency] = Math.max(largest[row.currency] ?? 0, Number(row.expense))
   // Stable sort: within a currency the API's order (largest spending first) stays.
@@ -164,10 +216,17 @@ function BucketTable({
                     </TableCell>
                   </TableRow>
                 )}
-                <TableRow>
+                <TableRow className="cursor-pointer" onClick={() => navigate(link(row.key))}>
                   <TableCell>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span>{label(row.key)}</span>
+                      <Link
+                        to={link(row.key)}
+                        className="font-medium hover:underline focus-visible:underline focus-visible:outline-none"
+                        title={`${label(row.key)}: a hónap eseményei`}
+                        onClick={(click) => click.stopPropagation()}
+                      >
+                        {label(row.key)}
+                      </Link>
                       {row.review_count > 0 && (
                         <span
                           className="rounded bg-warning px-1.5 text-xs text-warning-foreground"

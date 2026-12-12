@@ -28,4 +28,5 @@ Options considered:
 - No hosting cost or second environment this semester; the demo needs one extra command, documented in the setup guide.
 - If a quick tunnel is used, its URL changes on every start, so the Sheets script and the Android app must be re-pointed; a named tunnel avoids this.
 - While the tunnel runs, the API is on the public internet: token authentication, request size limits and the cross-group tests (M2) are prerequisites, not follow-ups.
-- The Sheets script keeps the push model of the [technology stack](../technology-stack.md#google-sheets-optional-this-semester) (`POST /v1/transactions/bulk` with a token); no Google credentials are stored on the server.
+- The Sheets script keeps the push model of the [technology stack](../technology-stack.md#google-sheets-optional-dropped-2026-12-01) (`POST /v1/transactions/bulk` with a token); no Google credentials are stored on the server.
+- Update (2026-12-01): the Google Sheets script was dropped on the supervisor's advice, so the decision now concerns only the Android app (and a later browser demo); the tunnel reasoning is unchanged.

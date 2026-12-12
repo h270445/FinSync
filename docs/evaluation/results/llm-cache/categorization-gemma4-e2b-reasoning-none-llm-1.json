@@ -1,0 +1,2192 @@
+{
+ "00814a80b492861c5914d425": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.147,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "01358f8a04145f0d378589bb": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "022824411a87c1404c98bc5d": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "02dd7b37a5865f60c4b98dc8": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.124,
+  "text": "{\"category\": \"other\"}"
+ },
+ "04ff36ba783265ddac147f7b": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.145,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "06bcb27b0de0d00f44d19458": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "077b8544c51a59f5a388bc19": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "08df1b9dc0ce96b93b4178f2": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "09a56312f06d02729e725a06": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.107,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "09eaa7cfe9d118321252d4c6": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0a6500a5c0f0a201ad7a725b": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0ab37bdaa9b5f5e709bc6d1c": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "0bd2fd9603d192a24fe42225": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0d823cdecc36ea4a0380e669": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.152,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "0fa115948680f84086f4640d": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.16,
+  "text": "{\"category\": \"other\"}"
+ },
+ "0fe3e272b3b349aef8a97542": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.159,
+  "text": "{\"category\": \"other\"}"
+ },
+ "106ea0946a96925bb37600c0": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"household\"}"
+ },
+ "109b8dc0bc7b445d4b0d19bf": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.109,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "10a374c070e80cb8e0a6a676": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.105,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "129bdd9b9519ae2e9107f2a3": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.108,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "12d6f28b11a8ec6380f54a6b": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"other\"}"
+ },
+ "135082b091ad33b6cf6b4af2": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "135fe8068e8d2b1477258145": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "136101f597c4d0c86b2dc23e": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"household\"}"
+ },
+ "165e75d60423ace32242931a": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "171d49d19d70494897c9fbd0": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.109,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "179d66dedd9f4e6316f1faaf": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"other\"}"
+ },
+ "184b89390ab63bfe850a83c1": {
+  "input_tokens": 416,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "18a0be18758c3f89830ad733": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.147,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1a474f95155c7f496c423794": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1a9a156715c3439611e1e5fa": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.097,
+  "text": "{\"category\": \"other\"}"
+ },
+ "1c01bf4e7655093830c50d87": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "1c1ec7eadef4e010644830bc": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1c2685aecbfc138a5795ae29": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1cc6dac28ca08527e81946fa": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"household\"}"
+ },
+ "1e06edd790706d31c619ee31": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"other\"}"
+ },
+ "1ee5a87db65add6c8b53a977": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "1f301424d65b9499d525a441": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.151,
+  "text": "{\"category\": \"other\"}"
+ },
+ "1f876c6a485332bf38618356": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.144,
+  "text": "{\"category\": \"other\"}"
+ },
+ "1fdd29d321f27372b8570340": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"household\"}"
+ },
+ "1fe4f4e9b121241c7e613d04": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2157766319d5c886c78e3818": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.111,
+  "text": "{\"category\": \"other\"}"
+ },
+ "2185631c78db19b688cd49b2": {
+  "input_tokens": 416,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"other\"}"
+ },
+ "21c7ac59e2ae0294c245725d": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"household\"}"
+ },
+ "2352b753d6326289f3bea38b": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "235fc87e51556f79fad568d3": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "2442ec62c63a7b6433d4f9b8": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.097,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "245789423c3ff856a244d7e1": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "24f576a8603afe41748ef9e3": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 14.329,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "252e7f051c75f1cf0304f185": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.106,
+  "text": "{\"category\": \"other\"}"
+ },
+ "25e8a453a6a383318c7f5278": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"household\"}"
+ },
+ "26687556c8f9a5ead54c24b7": {
+  "input_tokens": 417,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "270acabaca98fc1829291882": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.154,
+  "text": "{\"category\": \"household\"}"
+ },
+ "27d68337152d686b95fdaac6": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "29853a2bcdbd5c2a46036a3e": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "2bc7e88cc897d5aa80e247fa": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2c6536ab9b3e3d81648b254c": {
+  "input_tokens": 416,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2cd69f80c002e3708b3abb95": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.112,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2d8c91ec35102efc872c6a23": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"other\"}"
+ },
+ "2d8cf06259d3cc7d8a22f82d": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"household\"}"
+ },
+ "2db42d348f043bc3bf03c594": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.126,
+  "text": "{\"category\": \"other\"}"
+ },
+ "2dd9f8f84d768f29cdc1c5cb": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"other\"}"
+ },
+ "2f97089a6fac1c4b885728b4": {
+  "input_tokens": 395,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "321e93f9ab39ad7cb3da182a": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.109,
+  "text": "{\"category\": \"household\"}"
+ },
+ "3277fb618cebc959641ecf7d": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "342f2b76950b478c24e99a9b": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "34d3fc99a778d49ca8808852": {
+  "input_tokens": 398,
+  "output_tokens": 9,
+  "seconds": 0.146,
+  "text": "{\"category\": \"housing_utilities\"}"
+ },
+ "35eab454d17ec4104e349743": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.145,
+  "text": "{\"category\": \"household\"}"
+ },
+ "38ac1683d6633f4acacba122": {
+  "input_tokens": 395,
+  "output_tokens": 8,
+  "seconds": 0.099,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "3a31a7cd5bd7e830f6c8b142": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.148,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "3ad64296139ed1a1505bea9a": {
+  "input_tokens": 417,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"other\"}"
+ },
+ "3bb6fd8a846d72a8412fd663": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.147,
+  "text": "{\"category\": \"health\"}"
+ },
+ "3c6b2d1b1ad54a5522e5aadc": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "3d9c162235e536bf49acf58a": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.157,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "3ddd33be3197d50b84580033": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "3fa2dc2deaa088ab73c855a9": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.148,
+  "text": "{\"category\": \"household\"}"
+ },
+ "4008c87765400ddcab3f1b51": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "40a7763a65a3c3c890e926d5": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.124,
+  "text": "{\"category\": \"other\"}"
+ },
+ "4175d51df4c8cfc4d64d3d36": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "42a249503c54198179bc818f": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"health\"}"
+ },
+ "42e89a3dab1cb6e464ac08ab": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.124,
+  "text": "{\"category\": \"other\"}"
+ },
+ "449a865b8b468fc7ca621efe": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.153,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "44c38b5c128b71fd56d9ac96": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "454539a23f75e7724905db5b": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "45f4376314e523b9f0dbcf33": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "462efe09a30926aad8d0e63e": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "467c70d790d935e05e9df98b": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"household\"}"
+ },
+ "46f60b3957b6361b0400ac5f": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "470a2f18a7458fd0a1ca20f9": {
+  "input_tokens": 417,
+  "output_tokens": 8,
+  "seconds": 0.152,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "494ab80c676a982822bb5a7c": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "4a6790c7244c34f5e51048f8": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.106,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "4b8084e1fb3b5bcf7b31cfb9": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "4bde38d3b8d53147446865c8": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"health\"}"
+ },
+ "4c94687383fcb8c418df994d": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "4c9dce86a5369a7fd01c716f": {
+  "input_tokens": 417,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "4d6d877b7c92eb46b1c7ec9c": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4e060dd6948b09749b5b5182": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4f273c7e330d2241eb194e52": {
+  "input_tokens": 398,
+  "output_tokens": 9,
+  "seconds": 0.1,
+  "text": "{\"category\": \"housing_utilities\"}"
+ },
+ "4f92aa542a4f037a9294a569": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "4f968f3a9af0eaf09ff2b0c3": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.109,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "52fb3886d9985a919ec966a9": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "533e7727c0124b64f5dab7ca": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "53c0deaf161e4dc780906684": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "544effd46f2f10adb778329c": {
+  "input_tokens": 417,
+  "output_tokens": 8,
+  "seconds": 0.098,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "5499fa254c2479507386c37b": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.15,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "54d4f67b7b27c5a6a94c509f": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.108,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "54eecd06429a861f0d49acf5": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.144,
+  "text": "{\"category\": \"household\"}"
+ },
+ "55a699fbec1a410ad5314fa3": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.106,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "55eab084a416c385f0d57f21": {
+  "input_tokens": 417,
+  "output_tokens": 8,
+  "seconds": 0.099,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "55f0bb9e8c74d489eaba061f": {
+  "input_tokens": 417,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "566114b9fc2e1514be3211a7": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "58c36a7dfbc82569422a113b": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "59f466d92590fd80d830d471": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "59f56f1f37407749bb5408e8": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"other\"}"
+ },
+ "5a002575401f06d96cf4869d": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "5a32cd60629caf3cfd9dc63e": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.148,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "5a5c15131243904d9d3b372c": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.156,
+  "text": "{\"category\": \"other\"}"
+ },
+ "5ade8f46225639cb8af771f2": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.12,
+  "text": "{\"category\": \"other\"}"
+ },
+ "5b3faa60b174f6a97b2e38a4": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"other\"}"
+ },
+ "5b7adf34fbd86d18a26e1022": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.149,
+  "text": "{\"category\": \"household\"}"
+ },
+ "5e32d82dc244d53c4790ad73": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "5e9aede318affef4895eba7c": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.102,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "5fee5f06630a7c430653b5a0": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"other\"}"
+ },
+ "62b1c1d8543f675b36912566": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"household\"}"
+ },
+ "6359b433cc160ca2c9a04bca": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "63619ab6347e231fabd9728c": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.143,
+  "text": "{\"category\": \"other\"}"
+ },
+ "6421c9368faac98af8b0cc30": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"household\"}"
+ },
+ "65704e2496176df8229369da": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "6586fdc09888198a42c25609": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.144,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6588be748f0b181b3fee6258": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6597c091e1e5ea87c787b660": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.099,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "65ec22f968fb980d7660eafd": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "66ae7b7fa1e42a1d15bcd866": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"household\"}"
+ },
+ "671d38dc0472baf66a77ee70": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.107,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6734fefbff25087b50036a2f": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "67f580dd03640c42a273ca45": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"household\"}"
+ },
+ "6806bb4c4cd34efb1687fc33": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.097,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "68937e2380ec6f5e24196272": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "68ebae6c6e8dcfe8f838bc6e": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "6b2d2f13ee92dc86a6626f67": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "6c223ae43412d1fb5aa43291": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.142,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6c29d9a5c3e1bf8fd0976873": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.149,
+  "text": "{\"category\": \"other\"}"
+ },
+ "6c4e3db896fb3f08690a8782": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.124,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "6c957a67dfd7b41d81951452": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.114,
+  "text": "{\"category\": \"household\"}"
+ },
+ "6d76901d8243e2371eb6e23b": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"household\"}"
+ },
+ "6daf8e9211dd80909613364e": {
+  "input_tokens": 395,
+  "output_tokens": 8,
+  "seconds": 0.152,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "6f7ebdb1e96adcf939d64fcf": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "6f86702543c1eadc262bccf7": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.097,
+  "text": "{\"category\": \"household\"}"
+ },
+ "6f97082b4817a70c1f1fd889": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.124,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "6fff8b819532ecc68522322f": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"household\"}"
+ },
+ "713edbe895b9c79ae9f6ad9f": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7167421fdcb70cf934cb4687": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"other\"}"
+ },
+ "719e4cac7e486932c54b8231": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "72f689b73db945d8e23b132a": {
+  "input_tokens": 398,
+  "output_tokens": 9,
+  "seconds": 0.1,
+  "text": "{\"category\": \"housing_utilities\"}"
+ },
+ "7306ba4c0db34f747faa3b2e": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.111,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7352fe00583e96ba0da8b043": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"other\"}"
+ },
+ "73d1098016ad94635a23d70c": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "7443ab8440b1a7b9ca7e7134": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "749e112aeeb0e2d6c1fca5d7": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.106,
+  "text": "{\"category\": \"other\"}"
+ },
+ "74ba0de2594f5a0475e0a67a": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"other\"}"
+ },
+ "7554c9fce84953236ab411a9": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.113,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "773cb4dca3a20508147f0bb3": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.107,
+  "text": "{\"category\": \"other\"}"
+ },
+ "79c96f71b24268a68826280b": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"household\"}"
+ },
+ "7a14b668e768d6f39ba1de42": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.144,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7bd169f4793bc83a205264f0": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.108,
+  "text": "{\"category\": \"other\"}"
+ },
+ "7c584e87f6bd5264f71656f9": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.148,
+  "text": "{\"category\": \"other\"}"
+ },
+ "7c7d7d10b2abd4c311076a7b": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"household\"}"
+ },
+ "7cb8967e90342083877eb082": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.147,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "7cc11b2c4ee6448643c71ec3": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"household\"}"
+ },
+ "7d1c8f1b0eaf2f54aa7c9769": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "7eccead2652c6f08fe448236": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "7fa9476c01e86a6520a9a2f0": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.149,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "80a5df29adb156bbcc53931c": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.099,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "80ed26b27f04fc5c11bc0562": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "80f1072ae782939aeadead83": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "81a704f79b802ea62afdb0c0": {
+  "input_tokens": 398,
+  "output_tokens": 9,
+  "seconds": 0.107,
+  "text": "{\"category\": \"housing_utilities\"}"
+ },
+ "81e41699495966507869033b": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.15,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "8223eace7905d62cef43ca8d": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "828fa2c0fdd62ee0c4147661": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.119,
+  "text": "{\"category\": \"other\"}"
+ },
+ "8349fd79a0b795f60ecab4e0": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "83537578aded38376dbbc40f": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.149,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "8359fa0cd41b211abeddbc1f": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.145,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "835bcb5517e5c8a8d78e02b7": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8399a90e0dd8dfa3eb3c0311": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8419c67353752da67ed492ee": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"other\"}"
+ },
+ "8573136da0162d9b21ed661b": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"other\"}"
+ },
+ "85d6fb224b886cf2ea0384b7": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.147,
+  "text": "{\"category\": \"other\"}"
+ },
+ "8602cae7bb0de91bae221b5b": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8637ff8271422b0acd534f7e": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.145,
+  "text": "{\"category\": \"other\"}"
+ },
+ "87132edc4335b99d66da2927": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "871a605e3a8067df11738e88": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "8805322189c3c9c0ad4d71aa": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "886510235e1d3896bb381cd3": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "8883a56bf129946ecd81b5d5": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.107,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "89d985f9710c79ed5c0b8fc6": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.125,
+  "text": "{\"category\": \"other\"}"
+ },
+ "8a1f43d3e97fb09b00a0f7b5": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8a8e97fa325c45fa111d986f": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8c0ca0a2ed2f944bb9c7ca2c": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.143,
+  "text": "{\"category\": \"household\"}"
+ },
+ "8c86670aa03b5f2eba4ca152": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8ca18fb7d3f1ff79566992b8": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "8d23a2af1fe78d5014110ed1": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8dde5ba039c599ad072d8cf2": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "9116acd87b06e80fbd969a4a": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.111,
+  "text": "{\"category\": \"other\"}"
+ },
+ "91ee6b4740244b9442152d52": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.123,
+  "text": "{\"category\": \"other\"}"
+ },
+ "9224f870b8879340cab637d4": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "9318a2431554d0fc8dd6dc45": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "931e10a554472336434877e0": {
+  "input_tokens": 395,
+  "output_tokens": 8,
+  "seconds": 0.099,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "94490d75c316462c4052d19a": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "95d2113ba63d72e2c99bb7f1": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.109,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "960c0ac936472ecbcb8c911b": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.107,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "96b526538115baf5dd6e8cbc": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.134,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9708ba74230c1f29708bc3f7": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "975bbc135f0460851f3ec59e": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "97902d9426b7952c75fdbca4": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"household\"}"
+ },
+ "97a6ec9e34c550b5af5049e8": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.107,
+  "text": "{\"category\": \"other\"}"
+ },
+ "9952fc4127bc74ae8abcc587": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "9a7b7288298ec689161dd6b0": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9ae223159f738eecfed062b7": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.108,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "9bff908b8e8a275e3c2280af": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.148,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9d5b057a3a8e101d8fc2957e": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.102,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "9d6816d81003f5b3c0bec453": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"household\"}"
+ },
+ "9d8ccd742e1890bc3fe86da5": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.104,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "9e62627d4a79cbb92481651c": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "9e8300efdfefe76426f631c4": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "9ea2449ba182c71dd5ae50f4": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.145,
+  "text": "{\"category\": \"household\"}"
+ },
+ "9f81c480b977fe35852a6e36": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"household\"}"
+ },
+ "9f90ae2d7f0999addae3635d": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.106,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a0314cada03da2bf7fcbfa8e": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"household\"}"
+ },
+ "a0a74150c3a669b71ab11a70": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a0b3044b087a324455020ba8": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a13b3c288b28201030b3720b": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.127,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a192ef1439f7e2f5a0b0b0a8": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a2a295b9b7d7dad0ab187a0d": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a2db7c295cf061cb7532873f": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a35cbd7c0c9badf06f0da267": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"household\"}"
+ },
+ "a3e74388511dca1dd9ee3b83": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.124,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a4ccab69e3b4e3202d1607fb": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a50f716c30d6048233e23f69": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a5c78682bb4d195a339e9003": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.106,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "a5f31a90c03e00ca579b6a6f": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.106,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a653e138d4f6a167f98fdbe2": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a7968d417d9c5d875f77139f": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.151,
+  "text": "{\"category\": \"other\"}"
+ },
+ "a7add978573109dbfa28173d": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "a85c545d47ee350cb60b01ad": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"health\"}"
+ },
+ "a9c5d54cf80b651c7216cf1b": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"other\"}"
+ },
+ "ab993d4677e73c459bd8fee0": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.102,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "abe7ff1a5bd90a6bebcf0078": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.148,
+  "text": "{\"category\": \"other\"}"
+ },
+ "ac00bbb4f4213e7c1125e800": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.145,
+  "text": "{\"category\": \"household\"}"
+ },
+ "ac39e675b1617ca213140f37": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"household\"}"
+ },
+ "acec6551c9fc898f17cf9296": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"other\"}"
+ },
+ "ad6bc096fb4f7d56613fbfa6": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.147,
+  "text": "{\"category\": \"other\"}"
+ },
+ "add56544da7890f70a70c37f": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.102,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "aeed2a84f056432428534095": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b05a5c56c5c12eb2430b46fe": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.155,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "b05eccb805898a1eb61d007c": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.102,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "b0b2432d78c9520e4f42bd0c": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.099,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "b29c116bee41794acbfd90f5": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b49deba9d274cf8dd03a9930": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.108,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b5048cc5076134ce9ec2c420": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b56e5c8f872e81ff943239c3": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b58ec770b2c93e03142ce43f": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"health\"}"
+ },
+ "b7cd3739f97e1e8490f94486": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.315,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b8595c386abbfa1658c6643d": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.102,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "b88088ffa8a0e6b7a0b43c66": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b8e80b6aa8c8897d3820fbb2": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b92cb78ad0b151bff6320bbe": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.115,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b933f4d789d466da741645f7": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "b9a174e01a455fbdc84ba202": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"other\"}"
+ },
+ "bb10396016fff6a59aed5550": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bbc4d3e2cc430ed500b1f7c8": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"household\"}"
+ },
+ "bbec3a9a30ab4c96df43c974": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"other\"}"
+ },
+ "bc019b438c564e91ac041b06": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.149,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bca9924546f93687b57328a6": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.108,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "bd24368b32277ca8ea63afa2": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bd293eb144cc4d11804edc45": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "bf1d40fbdedf437cbe119da1": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "bfcbda6a95929512dea17166": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.107,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "c002de8791ab3c50a036e22f": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"household\"}"
+ },
+ "c01b399c949f63c39975cc40": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c04afd3123c6f7271cbf7456": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.149,
+  "text": "{\"category\": \"other\"}"
+ },
+ "c0c7241905077bc5ed9f793e": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "c1e4866b231cd9b81ab8d481": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"household\"}"
+ },
+ "c28ec7bddce0c0b66271800d": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"health\"}"
+ },
+ "c29bcf37f76609d58475f47e": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"other\"}"
+ },
+ "c2abc38547a58f435ae46f46": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.104,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "c34dc420c7c2251e680f4514": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"other\"}"
+ },
+ "c4ad87ebefd2eade943846aa": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.12,
+  "text": "{\"category\": \"other\"}"
+ },
+ "c517af36c8bcb582627fef94": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"household\"}"
+ },
+ "c5df192f24df4fc78d86bf0c": {
+  "input_tokens": 417,
+  "output_tokens": 8,
+  "seconds": 0.098,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "c64e2bd51d7cef03d9789e3a": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"household\"}"
+ },
+ "c674b7f6c12521c93cecc712": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "c7ba6da177629e323e3d9d84": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"other\"}"
+ },
+ "c89d0a612dc3bfb5a08852db": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.11,
+  "text": "{\"category\": \"household\"}"
+ },
+ "c91ba7b6f60d44f6a7f356a9": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.147,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "c9bf2dab0af02280c39b7e17": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.155,
+  "text": "{\"category\": \"other\"}"
+ },
+ "cce0164999801030a8557994": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.104,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "cd53a62a1db52a0c55b1388c": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.112,
+  "text": "{\"category\": \"other\"}"
+ },
+ "ce23790598fbfbeec4dd4a70": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.105,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "cfe7d51492f6890ed21edd89": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.147,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d009305947628eacfe8a7498": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.15,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d0cb6ecae65bf0a8a92121be": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d126e6866d8312a39c4ef5ba": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"other\"}"
+ },
+ "d157e70cf1af8d47dd93f1c1": {
+  "input_tokens": 416,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"other\"}"
+ },
+ "d16d0e33d617a9820316b3ee": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d1abb2052fd695607df542be": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.149,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "d30e4ba72a027cf4fde729fd": {
+  "input_tokens": 417,
+  "output_tokens": 7,
+  "seconds": 0.149,
+  "text": "{\"category\": \"other\"}"
+ },
+ "d3af2116ecc5be5f6ae5580a": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"entertainment\"}"
+ },
+ "d4c69d780236d90a1a36ee9d": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.156,
+  "text": "{\"category\": \"household\"}"
+ },
+ "d5b191f7a5c5351ea1c90922": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d5bcbaedf0be9bdcc41b39aa": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.1,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "d6b9917b1f8e0c8fac29d4af": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.153,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d7108ccce1c1864d016ef676": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d7fc99cf5610be81c731fc06": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "db0fdeb56be4836fe7ba08e0": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.144,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "db7556356a9f759769d73eb8": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.096,
+  "text": "{\"category\": \"health\"}"
+ },
+ "db93b1c38272eff08edb5eac": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "dbe30e393cdca3c1052a3989": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "dd58e4ff656a0529c74f2539": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.097,
+  "text": "{\"category\": \"household\"}"
+ },
+ "deb1175eadbd8cfc0b06f44a": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "df50742253a4545cec51e12b": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.11,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e058c9b2100975d2a82ece40": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e136487a578288b94e31fc2f": {
+  "input_tokens": 404,
+  "output_tokens": 8,
+  "seconds": 0.099,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "e1c6f2c56c609e7cb07683c9": {
+  "input_tokens": 416,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e242d0f58fedefe09806ae42": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"other\"}"
+ },
+ "e335a63050ffff8972f2c28a": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e35c8df33625cf23cd535b29": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e5dd018481375bc51641903e": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e68c85a49b7995ad695d684f": {
+  "input_tokens": 398,
+  "output_tokens": 9,
+  "seconds": 0.104,
+  "text": "{\"category\": \"housing_utilities\"}"
+ },
+ "e68f5b16c223a0a331bdc49b": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"household\"}"
+ },
+ "ed0ee6583187b407c4145776": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"other\"}"
+ },
+ "ed607759e1b60ea6fc3a47d6": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "eeb9d93e720d8e12a801983a": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"other\"}"
+ },
+ "efc40672d6e5b0125a14aa69": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "f08098966e7c8d9a625506ba": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.103,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "f0e303b7136b48e71b5588a3": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "f160458e9291e90b244c6801": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f161bf80d518f49572eae980": {
+  "input_tokens": 400,
+  "output_tokens": 8,
+  "seconds": 0.148,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "f1d5287f928c58ddf7e4ff21": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"household\"}"
+ },
+ "f218650d9d61857caac94097": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f23d909c13cbf812c22d020e": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f24ea49bbb2195505dab5caa": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"household\"}"
+ },
+ "f33bf127a03a23066f0da372": {
+  "input_tokens": 407,
+  "output_tokens": 7,
+  "seconds": 0.151,
+  "text": "{\"category\": \"other\"}"
+ },
+ "f45a95f31a3692e0ec427d44": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.146,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f4f58378d7244241dbca87a8": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.127,
+  "text": "{\"category\": \"other\"}"
+ },
+ "f58c45010f32bcfbb9492e20": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.122,
+  "text": "{\"category\": \"other\"}"
+ },
+ "f5a39745659f9aa202b34753": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.1,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f60a929ccc35b5544907ba1f": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f659771cf9f18735285b2850": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f733342978e141e65e073f9d": {
+  "input_tokens": 395,
+  "output_tokens": 8,
+  "seconds": 0.101,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "f7b2b9ecc4392cc3670b2e3d": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"other\"}"
+ },
+ "f840542e4b655939006b70b2": {
+  "input_tokens": 393,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f8e90985b3177201de43f964": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.103,
+  "text": "{\"category\": \"other\"}"
+ },
+ "f9572861de7a502a461be98b": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.102,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f9969010523e50b2ece51d3d": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.099,
+  "text": "{\"category\": \"household\"}"
+ },
+ "fa0094a3337133dbd27be998": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.11,
+  "text": "{\"category\": \"other\"}"
+ },
+ "fc14cbf74f2cb2ec9f61d07e": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.104,
+  "text": "{\"category\": \"other\"}"
+ },
+ "fc177050d1c632ce857c571f": {
+  "input_tokens": 417,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"other\"}"
+ },
+ "fc6a9a57621ba5ca726d91eb": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.098,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fd2cc977768f44a833c0ee8c": {
+  "input_tokens": 399,
+  "output_tokens": 8,
+  "seconds": 0.161,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "fdace4bbf490da4b79376325": {
+  "input_tokens": 394,
+  "output_tokens": 7,
+  "seconds": 0.105,
+  "text": "{\"category\": \"household\"}"
+ },
+ "fe009bceadf8770ef9258410": {
+  "input_tokens": 403,
+  "output_tokens": 7,
+  "seconds": 0.101,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fe2bce18ea3fd62e4b47c820": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.111,
+  "text": "{\"category\": \"groceries\"}"
+ },
+ "ff0b0a61d3c33a280db7928a": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.15,
+  "text": "{\"category\": \"household\"}"
+ },
+ "ff47d2c16fa9c99fe6c0dc79": {
+  "input_tokens": 415,
+  "output_tokens": 7,
+  "seconds": 0.111,
+  "text": "{\"category\": \"other\"}"
+ },
+ "ff8c6ce8f8a4fe0417b0717d": {
+  "input_tokens": 405,
+  "output_tokens": 8,
+  "seconds": 0.147,
+  "text": "{\"category\": \"groceries\"}"
+ }
+}

@@ -6,13 +6,16 @@ The member-facing web client: React 19, TypeScript, Vite, Tailwind CSS 4 and sha
 
 | Screen | Route | State |
 | --- | --- | --- |
-| W1 Sign in | (shown without a token) | Development stand-in: sign in with an API token |
-| W3 Events | `/esemenyek` | Built: filters by month, member, category, source and merchant; table on desktop, cards below 768 px |
-| W4 Event detail | `/esemenyek/:id` | Built: source records, re-delivery count, raw record toggle, split with confirmation. Decision history waits for an API endpoint |
+| W1 Sign in | (shown when there is no session) | Built: e-mail address or member id and password, group picker for members of several groups; HttpOnly session cookie with CSRF token ([ADR 0010](../docs/architecture/decisions/0010-web-sign-in.md)) |
+| W2 Overview | `/` | Built: month totals per category and per member on deduplicated events, transfers within the group left out, items waiting for review and suggested-only categories flagged; month picker |
+| W3 Events | `/esemenyek` | Built: filters by month, member, category, source and merchant, "uncertain categories only"; one-tap category confirm or change; table on desktop, cards below 768 px |
+| W4 Event detail | `/esemenyek/:id` | Built: source records, raw record toggle, split with confirmation, decision history; category card (source and certainty, confirm or change, mixed flag, category lines, transfer mark, ask the model, change log) |
 | W5 Review queue | `/ellenorzes` | Built: score breakdown, identical manual entry, runner-up and contested notes; confirm (with undo by split) and reject |
 | W6 Add transaction | `/uj-tetel` | Built: manual entry with Hungarian validation, optional Budapest time (date only means a calendar day), the match outcome with a link to the event or the review queue |
-| W7 | `/importalas` | File import: CSV (UTF-8 or Windows-1250, decoded in the browser) or XLSX (sent as base64), column mapping remembered in the browser, preview with row errors, import with a summary per outcome |
-| W2, W8 | `/`, `/beallitasok` | Placeholders |
+| W7 File import | `/importalas` | Built: CSV (UTF-8 or Windows-1250, decoded in the browser) or XLSX (sent as base64), column mapping remembered in the browser, preview with row errors, import with a summary per outcome |
+| W8 Settings | `/beallitasok` | Built: members and roles, own API tokens (create, shown once, revoke), merchant → category rules, own accounts for transfers, the LLM setting with its monthly budget; members see group settings read-only |
+
+Screenshots of every screen on the demo data, desktop and mobile: [docs/design/ui/](../docs/design/ui/README.md).
 
 ## Run it
 

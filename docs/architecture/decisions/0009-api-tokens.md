@@ -1,6 +1,6 @@
 # 0009. API tokens: one member, one group, stored as a hash
 
-- Status: Proposed
+- Status: Accepted (proposed 2026-11-02; accepted by the supervisor on 2026-12-01 with the M2 closing package)
 - Date: 2026-11-02
 
 ## Context
@@ -29,3 +29,4 @@ SHA-256 instead of Argon2: a slow password hash protects low-entropy secrets tha
 - Each request updates the token's last use, one extra write per request; acceptable for the prototype.
 - The web app needs a second way in (password and session cookie with CSRF protection, M2); both resolve to the same member and group checks.
 - The tunnel may now be opened for tests and the demo, once request size limits are also in place (ADR 0007).
+- Outcome (2026-12-01): tokens are issued and revoked on W8 from a web session only ([ADR 0012](0012-no-multi-factor-authentication.md) point 6); the supervisor accepted the decision with the M2 closing package. Storing the token on the phone in Android's encrypted storage is planned for December (supervisor, 2026-12-01).

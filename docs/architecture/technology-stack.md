@@ -3,14 +3,14 @@
 - Status: **Proposed** ([ADR 0006](decisions/0006-framework-based-stack.md)); the current implementation still uses the standard-library prototype described in [overview.md](overview.md#1-current-architecture-implemented)
 - Date: 2026-10-09
 
-This is the stack FinSync is built on by the end of the semester, chosen from the current requirements: transaction matching across sources, review and correction, traceability, a web app and an Android app plus spreadsheet import (a Google Sheets script is optional this semester), token and password authentication, LLM categorization, measurable evaluation, and a setup someone else can run. A second goal is that the stack is current industry practice, for learning and for the author's portfolio.
+This is the stack FinSync is built on by the end of the semester, chosen from the current requirements: transaction matching across sources, review and correction, traceability, a web app and an Android app plus spreadsheet import (the optional Google Sheets script was dropped on 2026-12-01), token and password authentication, LLM categorization, measurable evaluation, and a setup someone else can run. A second goal is that the stack is current industry practice, for learning and for the author's portfolio.
 
 ## Summary
 
 ```text
 Browser ── React + TypeScript (Vite) ──┐
 Android ── Kotlin + Jetpack Compose ───┼── HTTPS / JSON ──> FastAPI (Python) ──> PostgreSQL
-Google Sheets (optional) ── Apps Script ┘     │  SQLAlchemy + Alembic
+Spreadsheet export ── file import (W7) ─┘     │  SQLAlchemy + Alembic
                                               ├── matching, ingestion, categorization (pure Python)
                                               └── LLM provider (categorization only)
 
@@ -27,7 +27,7 @@ Local and deployment: Docker Compose (api, web, db) · CI: GitHub Actions
 | Database access | **SQLAlchemy 2.0** (Core and ORM, typed) | Explicit transactions and row locks, which the matching step needs; the same models work against PostgreSQL in production and in tests. |
 | Migrations | **Alembic** | Replaces the hand-written schema versioning planned for Phase 1; every schema change is a reviewed, reversible file. |
 | Database | **PostgreSQL** (current stable major version) | Real concurrent writers (several members and clients), row-level locks and transaction-scoped advisory locks for "match one record per group at a time", `JSONB` for raw payloads, and the database used in industry. |
-| Authentication | **Random API tokens stored as SHA-256 hashes** for the Android app and Sheets script ([ADR 0009](decisions/0009-api-tokens.md): a 256-bit random token needs no slow hash; passwords use scrypt from the standard library, [ADR 0010](decisions/0010-web-sign-in.md)); **password login with an HttpOnly session cookie** for the web app | Clients cannot keep a password but can store a revocable token; browsers should not keep long-lived secrets in JavaScript-readable storage. Both resolve to the same user and group checks. The cookie is `Secure`, `HttpOnly`, `SameSite=Strict`; state-changing requests from the web app also need the session's CSRF token in a header, so a cross-site page cannot confirm, split or import on a member's behalf (ADR 0010; the planned `Origin` check was dropped as redundant). |
+| Authentication | **Random API tokens stored as SHA-256 hashes** for the Android app ([ADR 0009](decisions/0009-api-tokens.md): a 256-bit random token needs no slow hash; passwords use scrypt from the standard library, [ADR 0010](decisions/0010-web-sign-in.md)); **password login with an HttpOnly session cookie** for the web app | Clients cannot keep a password but can store a revocable token; browsers should not keep long-lived secrets in JavaScript-readable storage. Both resolve to the same user and group checks. The cookie is `Secure`, `HttpOnly`, `SameSite=Strict`; state-changing requests from the web app also need the session's CSRF token in a header, so a cross-site page cannot confirm, split or import on a member's behalf (ADR 0010; the planned `Origin` check was dropped as redundant). |
 | LLM | Official SDK of one provider, called only from `finsync.categorization` | Behind the categorizer interface, sends only description and merchant, output validated against the category list. Provider chosen in November. |
 | Server | **Uvicorn** | The standard ASGI server for FastAPI. |
 
@@ -61,7 +61,9 @@ Angular was considered: it is complete and opinionated, but heavier for eight sc
 
 Current state (2026-11-12, first M2 version): sending uses WorkManager as planned, but the queue is a JSON-lines file in app-private storage instead of Room, HTTP uses the platform `HttpURLConnection` instead of Retrofit (one request type), and the token sits in app-private `SharedPreferences`, not yet encrypted. The encrypted token is open; Room and Retrofit are adopted only if the app grows beyond one request.
 
-## Google Sheets (optional this semester)
+## Google Sheets (optional; dropped 2026-12-01)
+
+The script was dropped on the supervisor's advice on 2026-12-01 ([feedback](../planning/supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)); spreadsheet data comes in through the file import (W7). The plan below is kept as the record of what was considered.
 
 | Concern | Choice | Why |
 | --- | --- | --- |
@@ -91,7 +93,7 @@ migrations/         Alembic migrations
 tests/              pytest suite and labelled datasets (tests/data/)
 web/                React + TypeScript frontend (Vite)
 clients/android/    Kotlin app
-clients/google-sheets/  Apps Script (TypeScript, clasp)
+clients/google-sheets/  (dropped 2026-12-01, not built)
 docker-compose.yml  db, api, web
 ```
 

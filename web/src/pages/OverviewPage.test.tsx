@@ -16,6 +16,10 @@ const bucket = (overrides: Partial<OverviewBucket>): OverviewBucket => ({
   event_count: 1,
   review_count: 0,
   review_amount: '0',
+  uncertain_count: 0,
+  uncertain_amount: '0',
+  mixed_count: 0,
+  mixed_amount: '0',
   ...overrides,
 })
 
@@ -107,6 +111,30 @@ describe('OverviewPage', () => {
     expect(await screen.findByText('2026. október hónapban még nincs egy esemény sem.')).toBeInTheDocument()
     const urls = fetchMock.mock.calls.map(([request]) => new URL(request.url).search)
     expect(urls).toContain('?month=2026-10')
+  })
+
+  it('says how much of the category split is only a suggestion or mixed', async () => {
+    const totals = [bucket({ expense: '15490', uncertain_count: 2, uncertain_amount: '8480', mixed_count: 1, mixed_amount: '3490' })]
+    serve({ '2026-11': { ...november, totals } })
+    renderPage()
+
+    expect(
+      await screen.findByText(/2 esemény kategóriája csak javaslat \(8 480 Ft\), 1 vegyes vásárlás felosztás nélkül \(3 490 Ft\)/),
+    ).toBeInTheDocument()
+  })
+
+  it('links each category and member to the event list filtered to it and the month', async () => {
+    serve({ '2026-11': november })
+    renderPage()
+
+    const categories = (await screen.findByText('Kategóriák szerint')).closest('[data-slot="card"]') as HTMLElement
+    expect(within(categories).getByRole('link', { name: 'Élelmiszer' })).toHaveAttribute(
+      'href',
+      '/esemenyek?honap=2026-11&kategoria=groceries',
+    )
+    const members = screen.getByText('Tagok szerint').closest('[data-slot="card"]') as HTMLElement
+    expect(within(members).getByRole('link', { name: 'balint' })).toHaveAttribute('href', '/esemenyek?honap=2026-11&tag=balint')
+    expect(screen.getByRole('link', { name: 'A hónap összes eseménye' })).toHaveAttribute('href', '/esemenyek?honap=2026-11')
   })
 
   it('shows the backend error', async () => {
