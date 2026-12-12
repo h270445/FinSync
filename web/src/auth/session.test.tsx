@@ -96,6 +96,20 @@ describe('sign-in (W1)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Hibás e-mail-cím, azonosító vagy jelszó.')
   })
 
+  it('asks to wait after too many failed sign-ins', async () => {
+    serve({
+      'GET /v1/session': signedOut,
+      'POST /v1/session': () =>
+        Response.json(
+          { error: 'Too many failed sign-in attempts. Try again later.' },
+          { status: 429, headers: { 'Retry-After': '900' } },
+        ),
+    })
+    renderApp()
+    await fillIn('anna', 'rossz-jelszo')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Túl sok sikertelen próbálkozás.')
+  })
+
   it('asks for the group when the member belongs to several', async () => {
     const bodies: unknown[] = []
     serve({

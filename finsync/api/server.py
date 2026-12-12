@@ -42,6 +42,7 @@ from finsync.categorization import CATEGORIES
 from finsync.categorization.llm import LlmCategorizer
 from finsync.core.overview import Bucket, lines_add_up
 from finsync.core.sessions import SESSION_LIFETIME, csrf_token
+from finsync.core.sign_in_limits import SignInLimiter, TooManySignInAttempts
 from finsync.ingestion import ColumnMapping
 from finsync.storage import (
     ApiTokenRecord,
@@ -550,11 +551,16 @@ def _validation_message(error: RequestValidationError) -> str:
     return "; ".join(parts) or "Invalid request"
 
 
-def create_app(storage: FinSyncStorage, llm: LlmCategorizer | None = None) -> FastAPI:
-    """The /v1 API bound to one database; `llm` is the LLM layer when the server has a model configured."""
+def create_app(
+    storage: FinSyncStorage, llm: LlmCategorizer | None = None, limiter: SignInLimiter | None = None
+) -> FastAPI:
+    """The /v1 API bound to one database; `llm` is the LLM layer when the server has a model configured.
+
+    `limiter` counts failed sign-ins (ADR 0014); tests pass one with their own clock."""
     service = FinSyncService(storage, llm)
     tokens = TokenService(storage)
     sessions = SessionService(storage)
+    sign_in_limits = limiter or SignInLimiter()
     app = FastAPI(title="FinSync API", version="0.3.0-dev", responses=_ERRORS)
     app.add_middleware(BodySizeLimit)
 
@@ -587,6 +593,10 @@ def create_app(storage: FinSyncStorage, llm: LlmCategorizer | None = None) -> Fa
             {"error": str(error)}, status_code=401, headers={"WWW-Authenticate": 'Bearer realm="finsync"'}
         )
 
+    @app.exception_handler(TooManySignInAttempts)
+    async def too_many_attempts(_: Request, error: TooManySignInAttempts) -> JSONResponse:
+        return JSONResponse({"error": str(error)}, status_code=429, headers={"Retry-After": str(error.retry_after)})
+
     @app.exception_handler(AuthorizationError)
     async def forbidden(_: Request, error: AuthorizationError) -> JSONResponse:
         return JSONResponse({"error": str(error)}, status_code=403)
@@ -615,10 +625,24 @@ def create_app(storage: FinSyncStorage, llm: LlmCategorizer | None = None) -> Fa
     async def http_error(_: Request, error: StarletteHTTPException) -> JSONResponse:
         return JSONResponse({"error": str(error.detail)}, status_code=error.status_code, headers=error.headers)
 
-    @app.post("/v1/session", openapi_extra={"security": []})
-    def sign_in(body: SignInIn, response: Response) -> SessionOut:
-        """Sign in to the web app with e-mail address or member id and password; sets the HttpOnly session cookie."""
-        secret, record = sessions.sign_in(body.login, body.password, body.group_id)
+    @app.post(
+        "/v1/session",
+        openapi_extra={"security": []},
+        responses={429: {"model": ErrorOut, "description": "Too many failed sign-ins; see Retry-After"}},
+    )
+    def sign_in(body: SignInIn, request: Request, response: Response) -> SessionOut:
+        """Sign in to the web app with e-mail address or member id and password; sets the HttpOnly session cookie.
+
+        After repeated failures from the same address or for the same login the answer is `429` with
+        `Retry-After`, before the password is checked (ADR 0014)."""
+        address = request.client.host if request.client else "unknown"
+        sign_in_limits.check(body.login, address)
+        try:
+            secret, record = sessions.sign_in(body.login, body.password, body.group_id)
+        except AuthenticationError:
+            sign_in_limits.failed(body.login, address)
+            raise
+        sign_in_limits.succeeded(body.login, address)
         response.set_cookie(
             SESSION_COOKIE,
             secret,

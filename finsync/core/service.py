@@ -30,6 +30,7 @@ from finsync.categorization import (
 from finsync.categorization.dictionary import find_merchant
 from finsync.categorization.hybrid import HIGH, CategoryDecision
 from finsync.categorization.llm import LlmCategorizer, combine, cost_usd
+from finsync.categorization.masking import mask_names
 from finsync.core.llm_schedule import LLM_THRESHOLD, month_start, next_due, validate_settings
 from finsync.core.overview import Overview, build_overview, is_uncertain, lines_add_up, parse_month
 from finsync.ingestion import ColumnMapping, ImportRow, RowError, parse_export, parse_notification, parse_xlsx
@@ -753,7 +754,8 @@ class FinSyncService:
 
         The call runs outside any database transaction; the answer is written in a new one that reads the
         event again, so a member's decision made during the call wins. Only the primary record's merchant,
-        description and amount are sent (design, LLM rules). Every call is logged in llm_calls."""
+        description and amount are sent, with people's names masked (design, LLM rules; ADR 0015). Every call
+        is logged in llm_calls."""
         with self._storage.transaction() as session:
             event = _event_in_group(session, group_id, event_id)
         if self._llm is None:
@@ -770,7 +772,9 @@ class FinSyncService:
                 f"The group's monthly LLM budget (USD {status.settings.monthly_budget_usd}) is used up"
             )
         primary = next((tx for tx in event.transactions if tx.id == event.primary_transaction_id), event.transactions[0])
-        vote = self._llm.vote(primary.merchant, primary.description, str(abs(primary.amount)), primary.currency)
+        # People's names in the bank text are masked before it leaves the server (ADR 0015).
+        merchant, description = mask_names(primary.merchant).text, mask_names(primary.description).text
+        vote = self._llm.vote(merchant, description, str(abs(primary.amount)), primary.currency)
         share_new = vote.new_calls / len(vote.replies) if vote.replies else 0
         tokens_in = round(sum(r.input_tokens for r in vote.replies) * share_new)
         tokens_out = round(sum(r.output_tokens for r in vote.replies) * share_new)

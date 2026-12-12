@@ -5,7 +5,7 @@ description: Use after any change to the FinSync Android app (clients/android) o
 
 # Android emulator end-to-end test
 
-- Version: 1.2 (2026-11-24)
+- Version: 1.3 (2026-12-04)
 - Owner: Bence Varga
 - Why it exists: the Android app can only be built and run on the author's computer (Android SDK, emulator). The first M2 test on 2026-11-12 showed that a fixed sequence (build, emulator, local API, simulated notifications, checks through the API, the outbox and the screen) catches real bugs, including two that no unit test saw. Doing it by hand took several manual steps and one environment trap (a stale `JAVA_HOME`).
 
@@ -52,6 +52,7 @@ description: Use after any change to the FinSync Android app (clients/android) o
    | D reconnect | `disallow_listener`, then `allow_listener`; proof of the reconnect: `adb shell dumpsys notification` lists `SpikeListenerService} (user 0)` again | still 2 events, no new POST in the API log, dropped count unchanged |
    | E offline | stop the API, post `sim-otp-4`: `-2 500 Ft erteken vasarolt a MINTA PEKSEG uzleteben.` | one line in `run-as hu.finsync.spike cat files/outbox.jsonl`; after restarting the API on the same database, 3 events within 3 minutes and an empty outbox |
    | F status screen | with the app in the foreground since step 7 (`dumpsys activity activities` shows it as `topResumedActivity`), read the status lines from a UI dump, tap Refresh, read them again; `pidof hu.finsync.spike` is the same before and after | the second read shows `Waiting: 0, sent: 3, refused by server: 0`, `Last: ... sent (201)`, dropped 1 (the screen does not refresh by itself while the app is open) |
+   | G token at rest | after F: `adb shell run-as hu.finsync.spike cat shared_prefs/forwarder.xml`, keys only (never print values) | a `token_encrypted` key and no `token` key: the plain token pushed in step 7 was encrypted on first read (`TokenVault.kt`, since 2026-12-04) |
 
    Events: `curl -H "Authorization: Bearer <token>" http://127.0.0.1:8080/v1/events`.
 9. **Evidence.** Read the status lines from `adb shell uiautomator dump /sdcard/ui.xml` and `adb shell cat /sdcard/ui.xml` (`text="..."`), more reliable than reading a screenshot. Take the screenshot with `adb shell screencap -p /sdcard/shot.png`, `adb pull /sdcard/shot.png clients\android\m2-emulator-test.png`, `adb shell rm /sdcard/shot.png` (`adb exec-out ... >` in Windows PowerShell 5.1 writes a broken PNG). If a "System UI isn't responding" dialog appears, tap its "Wait" button (found in the UI dump) and take the screenshot again.
@@ -93,3 +94,4 @@ Before reporting PASS, each case has its evidence in the report: the event list 
 | 1.0 | 2026-11-12 | First version, from the first M2 emulator run (all cases passed; found the status screen not refreshing and dropped notifications counted again on reconnect). |
 | 1.1 | 2026-11-12 | After its first use: clean state before installing, counters read from the app's preferences, fixed waits for C and D, a real check of the refresh in F, screenshot through `adb pull`, paths from the repository root, token never echoed, no `cmd /c`, reconnect proof without touching `captures.jsonl`; free memory checked and reported, and the author asked to close memory-heavy programs; the emulator is stopped at the end. |
 | 1.2 | 2026-11-24 | After the M2 demo dry run and the real-phone run: a demo mode (seed with its token captured, web dev server, the other demo steps checked through the API, leaving it running with stop commands), a real-phone variant (`adb reverse`, no uninstall, outcome only), free memory read after the boot too, background start and stop of the API by its port, and what to do when the emulator window was closed already. |
+| 1.3 | 2026-12-04 | Case G: the token pushed in plain text in step 7 is encrypted by the app on first read (Keystore storage, supervisor's request of 2026-12-01). |
