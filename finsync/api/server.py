@@ -933,7 +933,9 @@ def _serve_web_app(app: FastAPI, web_dir: Path) -> None:
     if not index.is_file():
         raise ValueError(f"{web_dir} has no index.html; build the web app first (cd web && npm run build)")
 
-    @app.get("/{path:path}", include_in_schema=False)
+    # HEAD too: the hosting platform checks with `HEAD /` that the app is up, and a 405 there can keep a
+    # new deploy from taking the traffic.
+    @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def web_app(path: str) -> Response:
         if path == "v1" or path.startswith("v1/"):
             return JSONResponse({"error": "Not Found"}, status_code=404)

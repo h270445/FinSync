@@ -40,6 +40,11 @@ class WebAppServingTest(unittest.TestCase):
             self.assertIn("<title>FinSync</title>", response.text)
             self.assertEqual(response.headers["cache-control"], "no-cache")
 
+    def test_head_is_answered_like_get(self) -> None:
+        response = self.client().head("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.text, "")
+
     def test_the_api_keeps_its_answers(self) -> None:
         client = self.client()
         self.assertEqual(client.get("/v1/events").status_code, 401)
