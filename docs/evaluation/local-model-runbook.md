@@ -156,16 +156,30 @@ Also `--timeout` for slow machines, and `--reasoning-effort` (sent as `reasoning
 
 **Cost of a local model:** the runner prints `n/a` because there is no price per token. The comparison states the marginal API cost as zero and adds an energy estimate: total measured call time × the machine's power draw under load × the electricity price, with the assumed wattage and price written out. The hardware cost is named but not amortised, since the machine already exists.
 
-## 10. The comparison (after the run)
+## 10. The comparison (run on 2026-12-12)
 
-One table, cloud and local side by side, built from the two committed reports only:
+From the four committed reports only: cloud [2026-11-24-categorization-hybrid.md](results/2026-11-24-categorization-hybrid.md), local [gemma4:e2b](results/2026-12-12-categorization-hybrid-gemma4-e2b.md), [gemma3:4b](results/2026-12-12-categorization-hybrid-gemma3-4b.md), [ministral-3:3b](results/2026-12-12-categorization-hybrid-ministral-3-3b.md). Same dataset, dictionary, prompt `llm-1`, five samples and threshold rule; each threshold chosen on dev only. Test split shown.
 
-| Axis | Cloud (`claude-haiku-5-5`) | Local (`<model>`) | Source |
-| --- | --- | --- | --- |
-| Privacy | merchant, description and amount of 78 of 200 records leave the server (to Anthropic) | nothing leaves the machine | design, ADR 0011 |
-| Accuracy | test coverage 79.8 %, settled accuracy 93.7 %, 5 wrong settled | from the local report | section 2 of each report |
-| Accuracy, fair group | merchant not in dictionary: test coverage 74.4 %, 100 % | from the local report | section 4 |
-| Latency | median 0.98 s per call, worst 2.56 s | from the local report | section 5 |
-| Cost | USD 0.034 for 78 records (USD 0.017 per 100 records) | USD 0 API cost, energy estimate | section 5 of the report and section 9 of this runbook |
+| Axis | Cloud `claude-haiku-5-5` | `gemma4:e2b` (thinking off) | `gemma3:4b` | `ministral-3:3b` |
+| --- | --- | --- | --- | --- |
+| Privacy | merchant, description and amount of 78 of 200 records sent to Anthropic | nothing leaves the laptop | nothing leaves the laptop | nothing leaves the laptop |
+| Threshold chosen on dev | 0.40 (5 % target met) | 1.00 (target missed) | 1.00 (target missed) | 1.00 (target met) |
+| Coverage (settled) | 79.8 % | 88.9 % | 81.8 % | 64.6 % |
+| Accuracy of settled | 93.7 % | 80.7 % | 84.0 % | 100.0 % |
+| Wrong and settled | 5 | 17 | 13 | 0 |
+| Bizonytalan | 20 | 11 | 18 | 35 |
+| Merchant not in dictionary (fair group): coverage / accuracy | 74.4 % / 100 % | 87.2 % / 73.5 % | 69.2 % / 92.6 % | 64.1 % / 100 % |
+| Latency per call: median / worst | 0.98 s / 2.56 s | 0.10 s / 14.33 s | 0.27 s / 0.50 s | 0.17 s / 0.21 s |
+| Latency per record (5 calls): median | 5.11 s | 0.56 s | 1.48 s | 0.88 s |
+| Cost of the run | USD 0.034 | USD 0 API cost | USD 0 API cost | USD 0 API cost |
 
-The wrong settled answers of both models are compared by item id (section 6 of each report): the thesis already argues that mixed-assortment supermarkets cannot be settled from card text, and the local model either confirms that or adds new kinds of error.
+Dictionary alone on test: 63.6 % coverage, 100 % accuracy; rule-based baseline 13.1 %.
+
+**Reading (for the author to check before it is quoted):**
+
+- **Accuracy:** no local model matches the cloud model. The two Gemma models settle more records but wrongly: their errors are mostly mixed-assortment supermarkets settled into one category, usually groceries (8 for `gemma4:e2b`, 11 for `gemma3:4b`), and cryptic payment codes settled as `other` (7 for `gemma4:e2b`), which the cloud model left *Bizonytalan*. Neither reached the 5 % target on dev, so the rule took the highest threshold, and on dev a five-sample agreement still did not stop the errors.
+- **`ministral-3:3b`** makes no wrong settled answer but adds only two dev records over the dictionary (coverage 60.4 % against 58.4 %): it abstains on every mixed merchant and cryptic code and settles 81 % of the unfamiliar merchants, all correctly. Its default temperature is 0.15, so its five samples hardly vary and the share says little about confidence; the safety comes from the model answering `unknown`, not from the vote.
+- **Latency:** with the model loaded on the RTX 3050, a local call is 4–10 times faster than the cloud call (medians); one `gemma4:e2b` call took 14.3 s. The first load of a model takes 16–41 s and is not in the numbers (warm-up call).
+- **Cost:** zero API cost locally. Energy, as an assumption: the three runs took 60–112 s of compute; at about 120 W for the whole laptop under load that is at most about 4 Wh per run, a fraction of a forint at a household electricity price. The laptop itself is not amortised, since it already exists. The cloud run cost USD 0.034, about USD 0.017 per 100 records of this mix.
+- **Privacy:** the local run keeps all text on the machine; this is the main argument for a local model, and `ministral-3:3b` shows that a small local model can be safe (no wrong settled answer) at the price of coverage.
+- **The supervisor's mixed-supermarket point holds:** the cloud model's five errors and most of the Gemma models' errors are the same kind of record, where card text carries no basket information; a model that settles more of them is not better.
