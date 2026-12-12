@@ -53,6 +53,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-09 | 19:40–20:05 | 25 | Supervisor reply to the M2 closing note (M2 closed): summary, December actions in the roadmap, M3 checklist, UI and categorization designs and the thesis map; letter stored in the project files; then the three web UX points: mobile bottom navigation with a "Több" menu and a group chip, collapsible W8 sections, W2 drill-down to the filtered W3 list, with tests and retaken screenshots; PR | Project messages and commits |
 | 2026-12-12 | 14:40–15:40 | 60 | Local model measurement prepared: runner and OpenAI-compatible client reviewed, run steps on the author's machine and the comparison table in `docs/evaluation/local-model-runbook.md`; runner changes for a local server with tests (author's choice); local runtimes compared (Ollama chosen) and the models fixed for the author's laptop (Gemma 4 E2B and E4B); further candidate models and the author's fixed set; Ollama and three models installed on the author's laptop through Remote Control, preflights (two READY, `gemma4:e2b` thinks by default), `--reasoning-effort` option; the measurement with the three local models on the author's laptop (reports reproduced from the cache) and the comparison with the cloud model; PR #51 (the Dec 9 reply's intake was already in PR #50, so a duplicate written here was dropped) | Project messages and commits (end time estimated; to be corrected by the author) |
 | 2026-12-12 | 17:32–17:52, 17:52–17:56 | 24 | Receipt QR code assessed: what old online-register and new e-receipt codes hold, access to line items (NAV eNyugta app and its export), legality and privacy, effort; feasibility note for the thesis's future-work section, roadmap and design index; PR; added as a separate future-work item with the findings at the author's request | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
+| 2026-12-12 | 18:05–18:25 | 20 | Open PRs #41, #48–#52 made mergeable in one order (#48, #52, #50, #51, #41, #49): each branch merged with the previous ones, shared logs combined, weekly totals recomputed, stale "run pending" notes of the local-model measurement updated; Python and web suites re-run on the final state | Project messages and commits (end time estimated; to be corrected by the author) |
 
 ## Weekly totals
 
@@ -68,5 +69,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-16 – 11-22 | 166 | 2.8 |
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 126 | 2.1 |
-| 2026-12-07 – 12-13 | 109 | 1.8 |
-| **Total** | **1883** | **31.4** |
+| 2026-12-07 – 12-13 | 129 | 2.2 |
+| **Total** | **1903** | **31.7** |
