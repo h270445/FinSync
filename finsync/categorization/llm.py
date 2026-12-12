@@ -151,6 +151,12 @@ class OpenAICompatibleClient:
         self._http = httpx.Client(base_url=base_url.rstrip("/"), headers=headers, timeout=timeout,
                                   transport=transport)
 
+    def models(self) -> list[str]:
+        """The model ids the server lists at `/models` (for the preflight check)."""
+        response = self._http.get("/models")
+        response.raise_for_status()
+        return [str(entry.get("id")) for entry in response.json().get("data") or [] if isinstance(entry, dict)]
+
     def complete(self, system: str, user: str) -> LlmReply:
         started = time.perf_counter()
         response = self._http.post("/chat/completions", json={

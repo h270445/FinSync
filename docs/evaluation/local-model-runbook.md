@@ -44,57 +44,54 @@ ollama show <tag>                     # note the quantization, context length an
 
 Keep Ollama on `localhost` (its default): it has no authentication. Never expose the port to the internet.
 
-## 4. Smoke test and preflight (free, no dataset item)
+## 4. Preflight with smoke test (free, no dataset item)
 
 ```powershell
 cd C:\Users\User\StudioProjects\FinSync
 git pull; pip install -r requirements.txt
-curl http://localhost:11434/v1/models
-python -m finsync.evaluation.hybrid --base-url http://localhost:11434/v1 --model <tag> --cache <cache file> --preflight
+python -m finsync.evaluation.hybrid --base-url http://localhost:11434/v1 --model <tag> --preflight
 ```
 
-Before the run, send one made-up record (not from the dataset) through the client:
+With `--base-url` the preflight checks that the server answers `/models` and lists the model, then sends one made-up record (`PEKSEG KFT` / `kifli`, not from the dataset) and checks that the answer is JSON naming one allowed category. An empty, cut-off or `<think>` answer means the model's thinking mode is on or the model ignores the schema: switch it off or take the next candidate. A thinking model would also make the latency numbers incomparable. The call is free on a local server and is not cached.
 
-```powershell
-python -c "from finsync.categorization.llm import *; c = OpenAICompatibleClient('http://localhost:11434/v1', '<tag>'); r = c.complete(SYSTEM_PROMPT, user_prompt('PEKSEG KFT', 'kifli', '450', 'HUF')); print(repr(r.text), r.seconds)"
-```
-
-Check that the answer is JSON like `{"category": "groceries"}` with no thinking text and no empty content. An empty answer or a cut-off one means the model's thinking mode is on or the model ignores the schema: switch it off or use the next candidate. A thinking model would also make the latency numbers incomparable.
-
-Warm the model up once (`ollama run <tag> "hi"`) so the first measured call does not include loading the model into memory; otherwise the worst-case latency shows the load time.
-
-**Cache file name:** the default name contains the model name, and an Ollama tag contains `:`, which is not allowed in a Windows file name (NTFS would silently write an alternate data stream). Until the runner cleans the name (see section 7), always pass `--cache docs/evaluation/results/llm-cache/categorization-<tag with : replaced by -->-llm-1.json`.
+The default cache file name is made safe for Windows: `:`, `/` and `\` in the model name become `-` (an Ollama tag such as `gemma4:e4b` gives `categorization-gemma4-e4b-llm-1.json`).
 
 ## 5. Run
 
+Collect the setup first: Ollama version (`ollama --version`), model tag and digest (`ollama list`), quantization, context length and default temperature (`ollama show <tag>`), CPU, GPU and VRAM, RAM, and whether the model runs fully on the GPU (`ollama ps` during the warm-up). It goes into the report header through `--setup`, because a committed report is never edited.
+
 ```powershell
-python -m finsync.evaluation.hybrid --base-url http://localhost:11434/v1 --model <tag> --cache <cache file> --call-llm `
+python -m finsync.evaluation.hybrid --base-url http://localhost:11434/v1 --model <tag> --call-llm `
+    --setup "Ollama <version>, <tag> <digest>, <quantization>, ctx <n>, temperature <t>, <CPU>, <GPU> <VRAM>, <RAM>, 100% GPU" `
     --out docs/evaluation/results/<YYYY-MM-DD>-categorization-hybrid-<model>.md
 ```
 
-The runner categorizes dev, chooses the threshold from dev alone, then categorizes test once, exactly as in the cloud run. Every answer goes into the cache file as it arrives. Close heavy programs during the run and do not use the machine for other work, so the latency numbers are clean.
-
-Record next to the report (until the runner writes it into the header, section 7): Ollama version (`ollama --version`), model tag and digest, quantization, context length, the default temperature from `ollama show`, CPU, GPU and VRAM, RAM, and whether the model ran fully on the GPU (`ollama ps`).
+Before the first measured call the runner sends one uncached warm-up call, so loading the model into memory is not counted as latency (the report header says so). It then categorizes dev, chooses the threshold from dev alone, and categorizes test once, exactly as in the cloud run. Every answer goes into the cache file as it arrives. Close heavy programs during the run and do not use the machine for other work, so the latency numbers are clean. On a slow CPU, raise the per-call limit with `--timeout 180`.
 
 ## 6. Reproducibility check and commit
 
+The report's *Command* line is the cache-only command with every option that shapes the report (`--base-url`, `--model`, `--cache`, `--samples`, `--setup`). Run it again without `--call-llm`:
+
 ```powershell
-python -m finsync.evaluation.hybrid --model <tag> --cache <cache file> --out $env:TEMP\again.md   # cache only, no calls
+<the Command line of the report> --out $env:TEMP\again.md      # cache only, no calls
 python -m unittest discover -s tests
 ```
 
 The two reports must be equal apart from the date and the new-call count. The committed report comes from a clean tree (`git describe` without `-dirty`). Then add a row to [README.md](README.md) and let the author read the report before it is quoted (checkpoint 3 of the skill).
 
-## 7. Gaps in the runner found while preparing
+## 7. Runner changes made for this run (2026-12-12)
 
-The runner already supports a local server (`--base-url`, `OpenAICompatibleClient`, `FINSYNC_LLM_API_KEY`), records per-call latency and caches every answer. Before the run, these small changes would make the local report as defensible as the cloud one; each is a few lines with a test:
+The runner already supported a local server (`--base-url`, `OpenAICompatibleClient`, `FINSYNC_LLM_API_KEY`), per-call latency and the answer cache. Added at the author's request, with tests in `tests/test_llm_categorizer.py`:
 
-1. **Safe cache file name:** replace `:`, `/` and `\` in the model name in `default_cache()`.
-2. **Full command in the header:** the report's *Command* line leaves out `--base-url`, `--model` and `--cache`, so the local report would not say how to reproduce it.
-3. **Setup line in the header:** a `--setup "<runtime, version, quantization, hardware>"` option written into the report, because the report file is never edited after it is committed.
-4. **Warm-up call:** one uncached, unreported call before the first measured one, so model loading is not counted as latency.
-5. **Preflight for a local server:** check that `/models` answers and lists the model, and run the one-record smoke test of step 4 (free locally).
-6. **Cost of a local model:** the runner prints `n/a` because there is no price per token. The comparison states the marginal API cost as zero and adds an energy estimate: total measured call time × the machine's power draw under load × the electricity price, with the assumed wattage and price written out. The hardware cost is named but not amortised, since the machine already exists.
+1. **Safe cache file name** (`safe_name()`), unchanged for the cloud model.
+2. **Full command in the header** (`reproduce_command()`); the cloud report's command stays the same, so its cache-only re-run is still identical.
+3. **`--setup`** line in the header, and a provider line for a local server.
+4. **Warm-up call** (`warm_up()`), uncached and not counted, only when the run makes new calls.
+5. **Local preflight** (`check_local_server()`): model list and one schema answer.
+
+Also `--timeout` for slow machines.
+
+**Cost of a local model:** the runner prints `n/a` because there is no price per token. The comparison states the marginal API cost as zero and adds an energy estimate: total measured call time × the machine's power draw under load × the electricity price, with the assumed wattage and price written out. The hardware cost is named but not amortised, since the machine already exists.
 
 ## 8. The comparison (after the run)
 
@@ -106,6 +103,6 @@ One table, cloud and local side by side, built from the two committed reports on
 | Accuracy | test coverage 79.8 %, settled accuracy 93.7 %, 5 wrong settled | from the local report | section 2 of each report |
 | Accuracy, fair group | merchant not in dictionary: test coverage 74.4 %, 100 % | from the local report | section 4 |
 | Latency | median 0.98 s per call, worst 2.56 s | from the local report | section 5 |
-| Cost | USD 0.034 for 78 records (USD 0.017 per 100 records) | USD 0 API cost, energy estimate | section 5 and section 7 item 6 |
+| Cost | USD 0.034 for 78 records (USD 0.017 per 100 records) | USD 0 API cost, energy estimate | section 5 and section 7 of this runbook |
 
 The wrong settled answers of both models are compared by item id (section 6 of each report): the thesis already argues that mixed-assortment supermarkets cannot be settled from card text, and the local model either confirms that or adds new kinds of error.

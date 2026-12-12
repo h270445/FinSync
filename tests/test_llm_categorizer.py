@@ -239,5 +239,65 @@ class EvaluationRunTest(unittest.TestCase):
             self.assertFalse((Path(tmp) / "r.md").exists())
 
 
+class LocalServerTest(unittest.TestCase):
+    """The local-model additions: file name, reproduce command, header, preflight and warm-up."""
+
+    @staticmethod
+    def args(*extra: str):
+        return hybrid.build_parser().parse_args(list(extra))
+
+    def test_cache_name_is_safe_on_windows_and_unchanged_for_the_cloud_model(self) -> None:
+        self.assertEqual(hybrid.default_cache("claude-haiku-5-5").name, "categorization-claude-haiku-5-5-llm-1.json")
+        self.assertEqual(hybrid.default_cache("gemma4:e4b").name, "categorization-gemma4-e4b-llm-1.json")
+        self.assertEqual(hybrid.safe_name("qwen/qwen3.5-4b"), "qwen-qwen3.5-4b")
+
+    def test_command_and_header_name_every_option_and_the_cloud_command_is_unchanged(self) -> None:
+        self.assertEqual(hybrid.reproduce_command(self.args()), "python -m finsync.evaluation.hybrid")
+        self.assertEqual(hybrid.report_header(self.args()), [])
+        args = self.args("--base-url", "http://localhost:11434/v1", "--model", "gemma4:e4b",
+                         "--cache", "c.json", "--setup", "Ollama 0.9, Q4_K_M, RTX 3060 12 GB")
+        self.assertEqual(hybrid.reproduce_command(args),
+                         "python -m finsync.evaluation.hybrid --base-url http://localhost:11434/v1 "
+                         '--model gemma4:e4b --cache c.json --setup "Ollama 0.9, Q4_K_M, RTX 3060 12 GB"')
+        header = hybrid.report_header(args)
+        self.assertIn("warm-up", header[0])
+        self.assertEqual(header[1], "- Setup: Ollama 0.9, Q4_K_M, RTX 3060 12 GB")
+
+    def local_client(self, models: list[str], content: str):
+        import httpx
+        from finsync.categorization.llm import OpenAICompatibleClient
+        calls = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            calls.append(request.url.path)
+            if request.url.path.endswith("/models"):
+                return httpx.Response(200, json={"data": [{"id": m} for m in models]})
+            return httpx.Response(200, json={"choices": [{"message": {"content": content}}],
+                                             "usage": {"prompt_tokens": 870, "completion_tokens": 7}})
+
+        client = OpenAICompatibleClient("http://localhost:11434/v1", "gemma4:e4b",
+                                        transport=httpx.MockTransport(handler))
+        return client, calls
+
+    def test_preflight_checks_the_model_list_and_a_schema_answer(self) -> None:
+        args = self.args("--base-url", "http://localhost:11434/v1", "--model", "gemma4:e4b")
+        ok, calls = self.local_client(["gemma4:e4b"], '{"category": "groceries"}')
+        self.assertEqual(hybrid.check_local_server(args, ok), [])
+        self.assertEqual(calls, ["/v1/models", "/v1/chat/completions"])
+        missing, _ = self.local_client(["other:1b"], '{"category": "groceries"}')
+        self.assertIn("does not list", hybrid.check_local_server(args, missing)[0])
+        thinking, _ = self.local_client(["gemma4:e4b"], "<think>Let me see")
+        self.assertIn("not JSON", hybrid.check_local_server(args, thinking)[0])
+
+    def test_warm_up_is_not_cached_or_counted(self) -> None:
+        client = FakeClient(lambda user, n: '{"category": "groceries"}')
+        llm = LlmCategorizer(client, AnswerCache(), samples=2)
+        hybrid.warm_up(client)
+        self.assertEqual((client.calls, len(llm.cache.entries), llm.used), (1, 0, set()))
+        user = user_prompt(*hybrid.PROBE_RECORD)
+        self.assertNotIn(hybrid.PROBE_RECORD[0], {row.merchant for row in read_csv(DATASET)})
+        self.assertIn("PEKSEG", user)
+
+
 if __name__ == "__main__":
     unittest.main()
