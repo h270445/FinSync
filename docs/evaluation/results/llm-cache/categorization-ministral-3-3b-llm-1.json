@@ -1,0 +1,2192 @@
+{
+ "0029980e4b90388ed96d040b": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0046dcce154f6af9086a1ee5": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0397aaa52c397828582463b8": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "03d71131a674dd8adf42b2c5": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "04044308bd51d266f40df194": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "041c2a77b20dbf91ebe4eacc": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.183,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0535fb1e0649c7d1ce8640c3": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.189,
+  "text": "{\"category\": \"household\"}"
+ },
+ "0549be1478d4d00da4bcc0aa": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "067be90284e8fa827b8e4709": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "067e1ab71274df746dae1f8d": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.19,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "06bbd767e175d3eebce2d833": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.183,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "08525a90a24bd7b70f01392d": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "09db0f41c32fc2810dc89645": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0a06251031c3e8ea1378e01b": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0a79882077999a91ae9059bf": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0ad918ad590dcd034f1f32b8": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0b03dc7941a78c1f6528f9b5": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0c058d062903eebc7e77e81d": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.182,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0d09205c4db29a4b67ebd4a4": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0d28424d8268f44cefa2ef4a": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0e7922ef934ac75c5ed20b09": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.198,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0ed6be74081af2f223f6932f": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "0fbce80e3a1d3f6627d35863": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.182,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "10f13ce76e3458796345107f": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "11ab71e69392d045e485d267": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "11c9e5c399437a01bccd3262": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "124d1f41a18ad92401655f6f": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "13c8d3f360604d472cbb4658": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "158767b8dd95121a6df242b5": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1601f57770f455c667f6d9d5": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1657f7f37f2a3c4ffa17080f": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.191,
+  "text": "{\"category\": \"household\"}"
+ },
+ "16fb2706a0ff4dba7e5090e4": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.209,
+  "text": "{\"category\": \"household\"}"
+ },
+ "18033e2858f7dbbfd4b61e17": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.19,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "18115ce3b4d97351cc11840d": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1892495655079345073689cb": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "19b9412547b08838bc5af3c7": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.188,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1a16d8b8cf583656394703e9": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.189,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1a44402cca867001610aa039": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1aa22cbdcb51af8f24fb6329": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1b3751b3a0d3543894c9fb66": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.181,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1b71e5e69525bedd9b5fbffc": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1b7ef109c7d70e5be7b22367": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1c0d09e8d0ad89bbf2582574": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.184,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1c9b0e75c5d0c6b1b0155f81": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.182,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1e3951061f8cead369f28bcd": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1e4c19492d61930339ea1cfd": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1ed25afe50f2fe8e28f50c22": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1ef9ff093d7edf8a11d5b434": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "1fcdc1fbc8862d3fc509304f": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "20f7799ba4e3ac64c026d2b3": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.189,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "215341e5488f1710893319ac": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "21f86d7c0f2737afe9bf3be3": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "224bd4d92f7cf503739d1f5c": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.183,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "237d111f5070dd5ed45be115": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "26285cd99100f105130dbe53": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "26f8d38aa2a8e3f7cb7695da": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2735e87f20d3486966f60f94": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "29b83fb34a7d94751727794f": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.197,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "29f500359018dcfeac8f944d": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2acfb6b1d5d6cfe10181672e": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2b2263cb958e48d78b85784d": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2c899ac0bc3148f9e48e5bb0": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2dfd4c588456ae96abcb5464": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "2e4a719680dd65131f3f79d8": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "31b0c64e260c1437736e6ef7": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "32ba9058af66d43627ad162b": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.194,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "33a3fc6bee3a717d15ce16c8": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "35137ab2c23f4adba9bb69ba": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "353b9e1c43e6f26c0367cd23": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "355776096c37794d46c07f4a": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "357760139e52b4b3d9087e3b": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "36185b8aaa0d6cbed6fbdcef": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "36ea6b90655d79638b0d9246": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "371af9540765180d1de520a9": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "373984f77f603af52ec4166e": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "37d8d7efd862b0915ca1183d": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"transport\"}"
+ },
+ "3842eecfdd15c1ae88cd38a7": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "38ce040a9ebbe96da632186c": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3a24554b159a7ff764d731de": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3a420477512bf35037a0d0bf": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3a46960b629df3840062346c": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.181,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3a77083bff824c874c56e426": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3a92163eeb2474f8868197f5": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3bae9a838a199fdfd58ab9f0": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.189,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3c42ae81ce7b16882a7f2380": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3c5b3bd85a76c888ba0aab33": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3d5990cba2caa2f3163ec8f8": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3d5e6528f4cfe3949477258a": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3dfc5fdb861b0824fc25fc35": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.178,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "3f66ca6fc138fbcc2f6ee20f": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "410c50c1fac57e5918ae8c27": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "41a3010b2b3a9e8c9179e755": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "41d1a6735849ba4c480b6b1c": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "42726064c959d68dd3d1c088": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "42ca2986782bd69861cbd73d": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "434e3ee0ce2ff624200fc54a": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "44e1c2ebbda2227515121114": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "454354dfd03dd34862943979": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "460b1b6a2aa9cc776d5a2314": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.204,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "494707af2a91ea7f9e85d092": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "49dc9182cba0b34dffc515d4": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4a71d3f6a6c62646ed674c62": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4b004fbb1438c0b750d72cab": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4b3d84e0bb548765791d50b9": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.188,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4db9ee10c6130b92745effd6": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4e319a1d33344943e62ea874": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4e66c491cff8ee032fb8c60f": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4ebf16a517dc8e409f7b9772": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "4ff47d599fa256d494a71786": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.202,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "507ef714a11305da30c5fcdb": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "509582846ac1ca608e9af8a0": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "50ca8fe3adf6292d457ccddc": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "50cad14eb5ed9047aa8457d2": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "50cf2722f2f3a5a44e4cd8aa": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "51285fae4681d8c419e561ed": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "52cac3c3a0b464b49a168b5b": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.182,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "52eb8710961c8e7ae73e01aa": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "54869ab72e28e5a6ba52ed1a": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "54e8cf32f3f9abf66fc43746": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "55824975c92481f3b19f038c": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "55f6bdbdbc8c0fdb17fe423b": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.183,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "56542380df8327181db698a1": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.197,
+  "text": "{\"category\": \"household\"}"
+ },
+ "56a0268232a32854b0174475": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "57a0fc9952c872f400f80f89": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "57ac15366b6f0dafdf7aed8a": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.188,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "58f6edcb73a140d4f59f83fd": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "5a8d42c6a5ab1482c8aab0e4": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "5f40ee3f9082bb28623df373": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "5fea8b28c4481c75c031cd42": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "632e3b0d3b4b1299ed2d5a24": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.189,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "63569613b8f1b706eeb76ab6": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "63bc1100c818ecde4cd97421": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.19,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "64827f40847fc0144d4358eb": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "64dec516481670f570d33092": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "653b47797de656baa557634c": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "65b9ed3f7a4a9013dcc94396": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.191,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "65e648e58f7e51cb1ccd3939": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "66e22a8f9f2a3869760d3a98": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6809b53367a8b0cd1efa8d5a": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6955ae013267abf38cf5f508": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6a31e4e1506f30f03cadb265": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6a442fd2dd3096b727674541": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6b0a349e24fcf6cea2be90ca": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6b189d9b395ad6ad42a43871": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6b7132adcd0bc3f7265e1c9e": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6c09f02385c2e64543ef5a9e": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6c2d648d1666a9bc32a9abcc": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.197,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6cdb9dfd000e01271cdacb7f": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "6edf7f963aaefa913513c162": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7017f1f24468e013fab6b15b": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "70ea9a2417d3caf8bc45f025": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7197f3f5d96a7fd765ccef01": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "72d53bacffb576983bdc813f": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.181,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "74258b6e77070dc1604babce": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "751f00c7f1681f1122628e46": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "75a8ef865abb9aad9c0b6376": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.19,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "75d6f95ccf26b4afb4b35420": {
+  "input_tokens": 390,
+  "output_tokens": 7,
+  "seconds": 0.19,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "75dbc961119862bbecc5d8f4": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.193,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "76d485410a1268adec2109d8": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "776a29647d605a2f4c098b7b": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "77a919a4f9a18c9c5aac8d6e": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.191,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7826dc440b0fd17be09e06eb": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "78b010da14aa836ade0f2908": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7a76951864fb5e7f6598b19d": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7ac36cf994716b21cbfeb418": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7bd5999e2025fb1ae3ee0c77": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7c2dd6f8b256a539e427a694": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7c6ef96b659a0df4c5106e07": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7d4f718650282b037ecc3e07": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7ddc01ca47fb008ed30e0545": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7deeb34d82ea8bfc96d9967d": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7dfe2fe5caf4e29bbe6f3707": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7eaee1fb25b92028b22706c4": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.191,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "7f490fa9e7b8a5d85c84fcf4": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8096df189c875e3e0e322ebc": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"transport\"}"
+ },
+ "810f3e663914041a7bbf51d4": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "817cbbf25b22dfcf437d3388": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.184,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8194238376822cc1a5c96ea1": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "81f764e678de16ab44d98916": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.193,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "837b81d8c8d1be504a7f82d9": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "83aa7c381bd81fa5691b21e8": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "855485e22f700b596c039ef7": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"transport\"}"
+ },
+ "8694861fa2f5b20b11ada77e": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "86d3a2be21cfb628cb67a4cd": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "87636c32a1eef11ce3eeb6e3": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.188,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "87fc3411f0cb0ba5cdd22432": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "88c5b8670aca79af0a29ab4a": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "88de7101bfda4fcf0288d2ce": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8a269556a1d3197dd7c777cd": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8ab98cedbce5ff9d73a9073f": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8ae2bafa1e82b3fd41a17420": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8be8ec937d8a9e80eb052ba0": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8cec2b52ad5a05352e3ca142": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8d34eae288d73d587aec95c8": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8e783625495a19a86153b7a4": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "8ea1cbb7972cbd153b5c4c82": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "901000d9f7ccf25ea6d7a397": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.204,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "90e806516e7a7570ce49d036": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "91128bd88bc7677ef37f4c76": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9268acd7dcde3deab3cf4c9e": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.194,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9328552bfc75a93317bb83b9": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "939b39a4c8ec21a22b1e3c5a": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.184,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "940b665606d2e7cb195c62fc": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "95e3213e274eb1b84f6b9775": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.189,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "963f5bf4abfab67062c65443": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.189,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "96a6c71d0dc5402898ee5716": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "977d42131b20db7884b12c15": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "97e1dba34e49397618be6956": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "981e42be122582ac5d74bf95": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9820445dfd674fbe568ac20a": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "98fc1efad5b7a5b9f3eb9a75": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "999964cc2b79c3bbd2ad1298": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "99a5e0feb896725905578715": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9a547549e142090a6733e16a": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9ab8470b0373ad21b3666a72": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9bf979b0664e87ca5d7fe0eb": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9d5151839be26e57e5c957ea": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9d5ac95959a65d69620bb9c4": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9e59c46d93ae3a0737b05962": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.168,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9e67b471105a637b402902a5": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9e6d7cc989f474891c8ff912": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9e7d619081881b36fb8c5d83": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "9f54852f32c06f31524a3188": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a03006cfdf69f453e53df6ff": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a090b65a5cc6f1e9b2727640": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a0d67eec23663c7933b3cf92": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.205,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a15f26f024310f339a0b3f98": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a2b6cc7b23f26770c6954ee8": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a2baa0638303ec3c8252cf21": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a2dd94742546c27f6011004d": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a328d749c9d685e62cd56f28": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.194,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a37448376dcc6f8b2c18f5ba": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a44ce207db4010fc02e8bc16": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a4bcc791bc5220db720f6437": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a4ee10edf75e6ed651c04c59": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a5c4514e37e6d2cb54288af4": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a62b53e8120a47876c18dbbf": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a73a08e38d9ab4b944818a27": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a75e7a347fe1912da4d7fc24": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a76d8860d5e96c0334898e41": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a7c4b1c9b43c78d1bff36896": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.188,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a87f49787eafc54f11e64d46": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.186,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "a8907f63d13b29e21711f865": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "abb9f2630e91d062fd617c44": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ac9132fed8e3ade1fa6b3505": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ac9f8a5f866db3859e884def": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "acb2d33da2a42c27954f5592": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ad4b05c411d985f12ef5b3e3": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ad7a122fe0c8132751bb9d81": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.194,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ad85f2a70b422108c7d43260": {
+  "input_tokens": 392,
+  "output_tokens": 8,
+  "seconds": 0.199,
+  "text": "{\"category\": \"household\"}"
+ },
+ "aed0541daa123dbb99a47230": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "afb15186d36c94cdd5ad4d9e": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "afc83777f6b14360deabeca8": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.19,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "afda063f504b70e3a4ccbf8e": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b071135cd9e129d22dc287c6": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b0b6eeb5bc4d21b1e4978c67": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b1630351f701e7d6b8bb7074": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b17b0a79543abfbf302cf8dc": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b1cbccaaf643035eb11566f9": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b2096ae72984a0474e4d3177": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b2d72100bc6254603b50ce15": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.199,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b3826ded265e15ac22601008": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b3bb4cb7fdd5fef5f9024969": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b47a30797fc08b4dd0e5c593": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b47b3d8bb73bcdcb391bfdb5": {
+  "input_tokens": 405,
+  "output_tokens": 7,
+  "seconds": 0.201,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b5059ce653428b6b6e3e44eb": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.184,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b554cb3ba6b935ed2298073f": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"transport\"}"
+ },
+ "b6e4ef3aa571a2d1abf9652c": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.194,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b7ee7d732d5887efc8d4871a": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "b9ba2b767fa6b6e3d34ab2c9": {
+  "input_tokens": 410,
+  "output_tokens": 7,
+  "seconds": 0.178,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bbd46e6e5ca74d2c4e1bf398": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bbe646504ef7a5ba7619bc18": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bc7717603f32d6e123ebcbe9": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bccbfa098b97cdc9af4e64bb": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "bd7b47b24577625a2ed63485": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c1673cd2666bf790d4ad0d4a": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c1b016f3bb8946c136ebc0b6": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c28cca946f2323fede3be9ef": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c2ef6fe1ad848ffb76439883": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c333292e4dba4ac3a3cf15a9": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c488f54301e212c0242caf86": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c4c755285b972c9862373a29": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.188,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c5007576f3e40f865ca6867c": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c51e6106f2bf5b24e3f4fedb": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.197,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c5cd4c49db349870ff4bb5a8": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c6118ef7bed9a2aae94367c8": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c67df4510b28adf074add1e0": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c8369b722c08b66676b4a848": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c836f06f03ec50b98afb3c77": {
+  "input_tokens": 409,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c85a41d1b5949f16451ee2b0": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c97542f809c82e55ede5b8d6": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.181,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "c9d8e2dcac0672d95673d5b6": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "cb34b0ce8af83f7c74243264": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "cb4b95307de354df78b028d9": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "cc7f440451d68bc0218133ea": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.183,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "cf0464d3c2604867b4269e99": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "cfd849899bb806d1ab43d1f5": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d07bf9ea09a64530c2660b48": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.192,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d11003dac42d0ad5763c7f26": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.191,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d144e339f352a664b55d23b3": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d1653dd168c49f750c5d5ee3": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.176,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d173941ef485afa35dca1b1a": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.181,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d225841b9d74b10c757e19de": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d2e3f176d75ba2a6c8067b1e": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d2f1b6ebb833a29aa1db4500": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d39133eaea832753fe0602c9": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d3b7b16c85ed93bbca96de17": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d6147efefe841b47c8267e48": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d634b1852d7308b0c09f1a2e": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.198,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d8aa52bb484a0e39906b7cc5": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "d9ef52b9fb5759f6f3756d96": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.191,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "dc2ec69162659e0278637448": {
+  "input_tokens": 391,
+  "output_tokens": 7,
+  "seconds": 0.187,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "de3d65ff0b8fb64687dcf1d7": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.192,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "df607f0627c3a22a4f576eb2": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "df8d31d852cc1a0467085d5d": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e07043c849dcebdb737520ee": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e0d14e1df44bdacbd74292d2": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e1254a704fab3e569bcd7e06": {
+  "input_tokens": 390,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e15c189b51b40d4205e43e9a": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e1a6b99fbe0e0241614412cf": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.188,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e1b8c206b41458db706e1b15": {
+  "input_tokens": 412,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e243bce584975fba04c7394e": {
+  "input_tokens": 390,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e30db36b828a790d8247e22c": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e32afea1b9a49ba8e6e17586": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.167,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e43727a8e1476ac6a21e0579": {
+  "input_tokens": 390,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e46348551862090facf14aa6": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e4965909c26aec92fecf67be": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e49f3513708f53716c4e9af2": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e575e31a515f5d4dc80aa8a5": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"transport\"}"
+ },
+ "e64556e7e8dba8ad16f0aa1a": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e69660306b350971321bf1b1": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e83092add1c74b90eb5098a4": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e8c18d6c1275b1e1800a4402": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.181,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e905fffbf485635f9a4f0f64": {
+  "input_tokens": 388,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "e90775271597995cf3c51dfe": {
+  "input_tokens": 397,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ea8ad8c89a2843636a3f2848": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "eb5c7acfdbd6da4fe256cedb": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.178,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ecaa24b9be18857d6846758d": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.196,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ecdf5c774aefc46a9cb1a458": {
+  "input_tokens": 408,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ed739fd0841ccca4b92d91f7": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.179,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ed9ffd07623f86905fbb001f": {
+  "input_tokens": 413,
+  "output_tokens": 7,
+  "seconds": 0.183,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "edc574adf0eba3039afc636c": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "edc826187a5a61c3369737ce": {
+  "input_tokens": 404,
+  "output_tokens": 7,
+  "seconds": 0.175,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ee7c2285c04856eaa1e570c4": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ef7fb3236d6a441d64cd1823": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f1704b9f5f988d8e8100a361": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f253ded463157d6524461e97": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f2730ce17feeb576623a437f": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f2f4f63a0a97b20c43265b53": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f336372e3a5a35e9ab481348": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.173,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f3b7ee2add22b7d68858465d": {
+  "input_tokens": 400,
+  "output_tokens": 7,
+  "seconds": 0.172,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f418d3d223ed5ef2c184c5dd": {
+  "input_tokens": 399,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f60658c128663cd24b480a56": {
+  "input_tokens": 390,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f767c64c43783923f74d9bbf": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.177,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f7f2fcce53b21eaab9bc8cea": {
+  "input_tokens": 411,
+  "output_tokens": 7,
+  "seconds": 0.17,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f824b42e57df1ce6070da239": {
+  "input_tokens": 401,
+  "output_tokens": 7,
+  "seconds": 0.19,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "f86ea40e76a4aaee6fef1f98": {
+  "input_tokens": 392,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fa2872e50d87af4fc16eba54": {
+  "input_tokens": 414,
+  "output_tokens": 7,
+  "seconds": 0.185,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fa30952f69257036ba424fa2": {
+  "input_tokens": 398,
+  "output_tokens": 7,
+  "seconds": 0.189,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fc6af1c21018d95988cb1c10": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.174,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fca1f9054ca8615cd30aa0ef": {
+  "input_tokens": 395,
+  "output_tokens": 7,
+  "seconds": 0.169,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fd449563e9359bb8ce4dac77": {
+  "input_tokens": 396,
+  "output_tokens": 7,
+  "seconds": 0.196,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "fda930c81d9918af98649ba0": {
+  "input_tokens": 389,
+  "output_tokens": 7,
+  "seconds": 0.171,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ff66854a8edb79c3c2662c29": {
+  "input_tokens": 387,
+  "output_tokens": 7,
+  "seconds": 0.18,
+  "text": "{\"category\": \"unknown\"}"
+ },
+ "ffd729b27a2fedf0c10b25d1": {
+  "input_tokens": 402,
+  "output_tokens": 7,
+  "seconds": 0.194,
+  "text": "{\"category\": \"unknown\"}"
+ }
+}
