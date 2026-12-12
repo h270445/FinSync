@@ -1,6 +1,6 @@
 # Runbook: the local model measurement
 
-Prepared on 2026-12-12. The supervisor asked (2026-12-09, [feedback](../planning/supervisor-feedback.md)) for a small local OpenAI-compatible model on exactly the same 200-item categorization evaluation, compared with the cloud model on **privacy, accuracy, cost and latency**; results in the report around Dec 18. The cloud baseline is [2026-11-24-categorization-hybrid.md](results/2026-11-24-categorization-hybrid.md) (`claude-haiku-5-5`). Protocol: [dev-test-evaluation skill](../../.claude/skills/dev-test-evaluation/SKILL.md). Decisions behind the layer: [ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md).
+Prepared on 2026-12-12. The supervisor asked (2026-12-09, [feedback](../planning/supervisor-feedback.md#2026-12-09--reply-to-the-m2-closing-e-mail)) for a small local OpenAI-compatible model on exactly the same 200-item categorization evaluation, compared with the cloud model on **privacy, accuracy, cost and latency**; results in the report around Dec 18. The cloud baseline is [2026-11-24-categorization-hybrid.md](results/2026-11-24-categorization-hybrid.md) (`claude-haiku-5-5`). Protocol: [dev-test-evaluation skill](../../.claude/skills/dev-test-evaluation/SKILL.md). Decisions behind the layer: [ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md).
 
 ## 1. What is fixed (same as the cloud run)
 
@@ -12,39 +12,64 @@ Prepared on 2026-12-12. The supervisor asked (2026-12-09, [feedback](../planning
 | Samples | 5 per record, share of the top category as confidence | same confidence definition |
 | Threshold rule | highest dev coverage with at most 5 % wrong settled answers, ties to the higher threshold | ADR 0011; the local model gets **its own** threshold, chosen on dev only |
 | Output | JSON schema with the nine categories plus `unknown` (`response_format: json_schema`) | grammar-constrained decoding on Ollama, LM Studio and llama.cpp |
-| Sampling | the server's default for the model (it is recorded, see step 5) | the five samples must vary for the share to mean anything |
+| Sampling | the server's default for the model (it is recorded, see section 7) | the five samples must vary for the share to mean anything |
 
-**The models are chosen before any run.** If two local models are measured, both reports are published and quoted; the thesis does not pick the one that looks better on test.
+**The models are chosen before any run** (section 4). If two local models are measured, both reports are published and quoted; the thesis does not pick the one that looks better on test.
 
-## 2. Runtime and model candidates
+## 2. The author's machine
 
-**Runtime: Ollama** (Windows installer or `winget install Ollama.Ollama`). It serves an OpenAI-compatible API at `http://localhost:11434/v1`, supports `response_format` with a JSON schema, pins a model by tag and digest, and is scriptable, so a Remote Control session can drive it. LM Studio (`http://localhost:1234/v1`) works the same way with the runner and is the fallback if the author prefers a GUI.
+MSI Thin GF63 12UDX ([manufacturer's specification](https://www.msi.com/Laptop/Thin-GF63-12UX/Specification)): 12th-generation Intel Core i5 or i7 (H series), **NVIDIA GeForce RTX 3050 Laptop GPU with 6 GB GDDR6** (up to 45 W), DDR4-3200 in two slots (shipped with 8 or 16 GB depending on the configuration, up to 64 GB), NVMe SSD. The exact CPU and RAM are read on the machine (`nvidia-smi`, `systeminfo`) and written into `--setup`.
 
-Candidates (small, instruction-tuned, permissive licences; vendor-reported benchmarks only, so the measurement decides). Check the exact Ollama tag on [ollama.com/library](https://ollama.com/library) on the day and record it with its digest:
+What this means: a model up to about 4–5 GB (4-bit quantization, short context) runs fully on the GPU; a larger one is split between the GPU and RAM, which still works but is slower, and needs 16 GB RAM to be comfortable. One call needs about 870 input tokens, so a 4096-token context is plenty and keeps the cache small enough for the 6 GB card.
 
-| Role | Model | Size at 4-bit | Notes |
-| --- | --- | --- | --- |
-| Primary | Gemma 4 E4B | about 7–10 GB download, 12–16 GB RAM comfortable | good multilingual (Hungarian) text; no thinking mode to switch off |
-| Second (if time) | Qwen3.5 4B | about 3.5–4 GB | strong for its size; has a thinking mode, which must be off (step 4 smoke test) |
-| Low-memory fallback | Qwen3.5 2B or Phi-4 Mini 3.8B | about 2.5–3 GB | only if the primary does not fit; Phi-4 Mini is weaker in Hungarian |
-| Step-up (optional, GPU ≥ 8 GB) | Qwen3.5 9B | about 7 GB | shows whether size closes the gap; a separate report |
+## 3. Runtime comparison and choice
 
-Source for sizes: [PromptQuorum, small local LLM models](https://www.promptquorum.com/local-llms/small-local-llm-models) (updated 2026-10-18), [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility), [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs), [LM Studio structured output](https://www.lmstudio.ai/docs/developer/openai-compat/structured-output) (warns that some models under 7B do not follow a schema, hence the smoke test).
+Criteria from this measurement: an OpenAI-compatible endpoint (the runner's `OpenAICompatibleClient`), JSON-schema-constrained output (`response_format`), native Windows with CUDA on the RTX 3050, scriptable from the command line (so a Remote Control session can drive it), a model pinned by tag and digest (reproducibility), control over thinking mode and GPU offload, and an open licence.
 
-**Hardware.** A 4B model at 4-bit needs about 4–5 GB free memory plus the context. With an NVIDIA GPU of 6 GB or more it runs fully on the GPU; CPU-only with 16 GB RAM also works, only slower. One call is about 870 input tokens and a few output tokens (cloud run: 317,905 in, 4,394 out over 365 calls); the system prompt is the same in every call, so the server's prompt cache helps after the first call. 390 calls (78 records × 5) should take minutes on a GPU and well under an hour on a CPU.
+| Runtime | OpenAI-compatible API | JSON schema output | Windows + CUDA | Scripting | Model pinning | Licence | Verdict for this run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Ollama** | yes, `localhost:11434/v1` | yes (`response_format`, grammar-constrained) | native installer, automatic GPU/CPU split | full CLI (`pull`, `list`, `ps`, `show`) | tag + digest | MIT, open source | **chosen** |
+| **LM Studio** | yes, `localhost:1234/v1` | yes (llama.cpp grammar for GGUF); its docs warn some models under 7B do not follow a schema | native installer, GPU offload slider | `lms` CLI, mainly GUI | file name and quantization chosen in the GUI | proprietary, free | second choice: good for looking at the model by hand and for a cross-check |
+| **llama.cpp** (`llama-server`) | yes | yes (`json_schema`, GBNF grammar) | prebuilt CUDA binaries | full CLI, finest control (`-ngl` layers on GPU, `-c` context, `--reasoning-budget`) | GGUF file + hash | MIT, open source | fallback if Ollama's structured output or offload misbehaves; more manual (GGUF download by hand) |
+| **Jan** | yes, `localhost:1337/v1` | through its llama.cpp engine | native installer | mainly GUI | GUI model hub | open source | adds nothing over llama.cpp for a scripted run; a chat app first |
+| **GPT4All** | partial (limited server) | no JSON-schema support documented | native, CPU-oriented | mainly GUI | GUI | MIT, open source | excluded: the runner needs the schema |
+| **vLLM** | yes | yes | Linux only (WSL2 on Windows), built for multi-user GPU servers; preallocates most of the GPU memory | full CLI | Hugging Face revision | Apache-2.0 | excluded: server-grade, a poor fit for a 6 GB laptop GPU |
 
-## 3. Install and pull (author, on the Windows machine)
+Sources: [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility), [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs), [LM Studio structured output](https://www.lmstudio.ai/docs/developer/openai-compat/structured-output), [comparison of free local LLM tools, 2026](https://codersera.com/blog/best-free-local-llm-tools-2026/amp/), [Ollama vs llama.cpp vs vLLM](https://dev.to/thurmon_demich/ollama-vs-llamacpp-vs-vllm-which-should-you-use-in-2026-10gp).
+
+**Choice: Ollama.** It is the only option that is open source, scriptable end to end, pins the model by digest and needs no manual file handling, and it already has everything the runner needs. LM Studio stays as the GUI for looking at answers by hand; llama.cpp is the fallback.
+
+## 4. Model choice (fixed before the run)
+
+Both models are from one family, so the comparison isolates the effect of size; neither thinks unless the system prompt asks for it (`<|think|>`), which the `llm-1` prompt does not ([Ollama library: gemma4](https://ollama.com/library/gemma4)). Both are multimodal; only text is used.
+
+| Model | Ollama tag | Download (from the library page) | Fits the 6 GB GPU? | Why |
+| --- | --- | --- | --- | --- |
+| Gemma 4 E2B | `gemma4:e2b` | 4.6–7.5 GB | the 4-bit default should fit fully; `ollama ps` confirms | the "really small" local model: clean GPU latency |
+| Gemma 4 E4B | `gemma4:e4b` | 6.6–9.5 GB | no, split between GPU and RAM (needs 16 GB RAM) | the stronger small model: what quality costs in latency on this laptop |
+
+Both are run and both reports are published; neither is chosen on test. If the machine has only 8 GB RAM, only `gemma4:e2b` is run and the report says so.
+
+Not chosen: **Qwen3.5 4B** (`qwen3.5:4b`, about 4 GB, fits the GPU) has a thinking mode on by default, which the runner does not switch off over the OpenAI-compatible API; it would make the latency incomparable and can cut the JSON answer short. It can be a third report later if its thinking is verifiably off in the smoke test. **Phi-4 Mini** is weaker in Hungarian.
+
+## 5. Install and pull (author, on the Windows machine)
 
 ```powershell
-winget install Ollama.Ollama          # or the installer from ollama.com
-ollama pull <primary tag>             # for example the Gemma 4 E4B tag from the library page
-ollama list                           # note the tag and the ID (digest)
-ollama show <tag>                     # note the quantization, context length and parameters (temperature)
+nvidia-smi                                   # GPU, VRAM, driver: for --setup
+systeminfo | findstr /C:"Total Physical Memory" /C:"Processor"
+winget install Ollama.Ollama                 # or the installer from ollama.com
+[Environment]::SetEnvironmentVariable("OLLAMA_CONTEXT_LENGTH", "4096", "User")   # small cache for the 6 GB GPU; restart Ollama after
+ollama pull gemma4:e2b
+ollama pull gemma4:e4b                       # only with 16 GB RAM
+ollama list                                  # note the tag and the ID (digest)
+ollama show gemma4:e2b                       # note the quantization, context length and parameters (temperature)
 ```
+
+In the commands below `<tag>` is `gemma4:e2b`, then `gemma4:e4b`; each model gets its own cache file and report.
 
 Keep Ollama on `localhost` (its default): it has no authentication. Never expose the port to the internet.
 
-## 4. Preflight with smoke test (free, no dataset item)
+## 6. Preflight with smoke test (free, no dataset item)
 
 ```powershell
 cd C:\Users\User\StudioProjects\FinSync
@@ -56,7 +81,7 @@ With `--base-url` the preflight checks that the server answers `/models` and lis
 
 The default cache file name is made safe for Windows: `:`, `/` and `\` in the model name become `-` (an Ollama tag such as `gemma4:e4b` gives `categorization-gemma4-e4b-llm-1.json`).
 
-## 5. Run
+## 7. Run
 
 Collect the setup first: Ollama version (`ollama --version`), model tag and digest (`ollama list`), quantization, context length and default temperature (`ollama show <tag>`), CPU, GPU and VRAM, RAM, and whether the model runs fully on the GPU (`ollama ps` during the warm-up). It goes into the report header through `--setup`, because a committed report is never edited.
 
@@ -68,7 +93,7 @@ python -m finsync.evaluation.hybrid --base-url http://localhost:11434/v1 --model
 
 Before the first measured call the runner sends one uncached warm-up call, so loading the model into memory is not counted as latency (the report header says so). It then categorizes dev, chooses the threshold from dev alone, and categorizes test once, exactly as in the cloud run. Every answer goes into the cache file as it arrives. Close heavy programs during the run and do not use the machine for other work, so the latency numbers are clean. On a slow CPU, raise the per-call limit with `--timeout 180`.
 
-## 6. Reproducibility check and commit
+## 8. Reproducibility check and commit
 
 The report's *Command* line is the cache-only command with every option that shapes the report (`--base-url`, `--model`, `--cache`, `--samples`, `--setup`). Run it again without `--call-llm`:
 
@@ -79,7 +104,7 @@ python -m unittest discover -s tests
 
 The two reports must be equal apart from the date and the new-call count. The committed report comes from a clean tree (`git describe` without `-dirty`). Then add a row to [README.md](README.md) and let the author read the report before it is quoted (checkpoint 3 of the skill).
 
-## 7. Runner changes made for this run (2026-12-12)
+## 9. Runner changes made for this run (2026-12-12)
 
 The runner already supported a local server (`--base-url`, `OpenAICompatibleClient`, `FINSYNC_LLM_API_KEY`), per-call latency and the answer cache. Added at the author's request, with tests in `tests/test_llm_categorizer.py`:
 
@@ -93,7 +118,7 @@ Also `--timeout` for slow machines.
 
 **Cost of a local model:** the runner prints `n/a` because there is no price per token. The comparison states the marginal API cost as zero and adds an energy estimate: total measured call time × the machine's power draw under load × the electricity price, with the assumed wattage and price written out. The hardware cost is named but not amortised, since the machine already exists.
 
-## 8. The comparison (after the run)
+## 10. The comparison (after the run)
 
 One table, cloud and local side by side, built from the two committed reports only:
 
@@ -103,6 +128,6 @@ One table, cloud and local side by side, built from the two committed reports on
 | Accuracy | test coverage 79.8 %, settled accuracy 93.7 %, 5 wrong settled | from the local report | section 2 of each report |
 | Accuracy, fair group | merchant not in dictionary: test coverage 74.4 %, 100 % | from the local report | section 4 |
 | Latency | median 0.98 s per call, worst 2.56 s | from the local report | section 5 |
-| Cost | USD 0.034 for 78 records (USD 0.017 per 100 records) | USD 0 API cost, energy estimate | section 5 and section 7 of this runbook |
+| Cost | USD 0.034 for 78 records (USD 0.017 per 100 records) | USD 0 API cost, energy estimate | section 5 of the report and section 9 of this runbook |
 
 The wrong settled answers of both models are compared by item id (section 6 of each report): the thesis already argues that mixed-assortment supermarkets cannot be settled from card text, and the local model either confirms that or adds new kinds of error.

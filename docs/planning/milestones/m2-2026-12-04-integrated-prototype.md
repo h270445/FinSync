@@ -2,7 +2,7 @@
 
 - Deadline: 2026-12-04 23:59
 - Tag: `v0.3.0`
-- Status: closing package sent for review 2026-11-25 (gates and evidence in the [v0.3.0 notes](../../releases/v0.3.0.md)); **accepted by the supervisor on 2026-12-01** ([feedback](../supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)); **done**: tag `v0.3.0` set on 2026-12-01 on the merge of #46, after the screenshots in [docs/design/ui/](../../design/ui/README.md)
+- Status: closing package sent for review 2026-11-25 (gates and evidence in the [v0.3.0 notes](../../releases/v0.3.0.md)); **accepted by the supervisor on 2026-12-01** ([feedback](../supervisor-feedback.md#2026-12-01--reply-to-the-m2-closing-package)); **done**: tag `v0.3.0` set on 2026-12-01 on the merge of #46, after the screenshots in [docs/design/ui/](../../design/ui/README.md); **closed by the supervisor on 2026-12-09** ([feedback](../supervisor-feedback.md#2026-12-09--reply-to-the-m2-closing-e-mail))
 - Internal target: 2026-11-25, moved from 2026-11-27 by the author on 2026-11-24 (package sent to the supervisor that day; day plan in the [M2 closing schedule](../m2-closing-schedule.md))
 
 ## Expected result (course)
