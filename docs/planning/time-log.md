@@ -50,6 +50,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-25 | 09:54–10:16, 10:35–10:45 | 32 | M2 closing package: Python suite on SQLite and PostgreSQL 16, web lint, tests and build, docs checker, OpenAPI diff, both result files reproduced (the hybrid one from the cache, no new calls); M2 criteria ticked with evidence; overview, security audit trail, getting-started and ADR index updated; v0.3.0 release notes; Hungarian closing-package e-mail draft; supervisor actions, roadmap, schedule; a row of Nov 24 that sat below the weekly totals moved into the log; PR #43; whether to build the Google Sheets script now (advised against before the freeze); the e-mail recorded as sent | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
 | 2026-12-01 | 22:28–00:10 | 102 | Supervisor reply to the M2 closing package (M2 accepted): summary and December follow-ups in the plan, view 6 least-privilege box, ADRs 0005 and 0009 accepted, Google Sheets script dropped, `web/README.md` status, web screenshots W1–W8 (desktop and mobile) with a capture script, Android screenshots on the emulator through Remote Control (the author freed memory and approved the push), a date-dependent test fixed; PR #41's time and decisions carried over; final v0.3.0 notes (#46), tag set by the author; M2 closing e-mail draft | Project messages and commits |
 | 2026-12-04 | 16:36–17:00 | 24 | Hungarian manuscript skeleton v0.2: Bevezetés and chapters 1–3 drafted from the repository, closing chapter in the outline, figures, sources for chapter 1; thesis-manuscript skill 1.1 | Project messages and commits (end estimated; to be corrected by the author) |
+| 2026-12-09 | 19:40–20:05 | 25 | Supervisor reply to the M2 closing note (M2 closed): summary, December actions in the roadmap, M3 checklist, UI and categorization designs and the thesis map; letter stored in the project files; then the three web UX points: mobile bottom navigation with a "Több" menu and a group chip, collapsible W8 sections, W2 drill-down to the filtered W3 list, with tests and retaken screenshots; PR | Project messages and commits |
 | 2026-12-12 | 17:32–17:52, 17:52–17:56 | 24 | Receipt QR code assessed: what old online-register and new e-receipt codes hold, access to line items (NAV eNyugta app and its export), legality and privacy, effort; feasibility note for the thesis's future-work section, roadmap and design index; PR; added as a separate future-work item with the findings at the author's request | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
 
 ## Weekly totals
@@ -66,5 +67,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-16 – 11-22 | 166 | 2.8 |
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 126 | 2.1 |
-| 2026-12-07 – 12-13 | 24 | 0.4 |
-| **Total** | **1798** | **30.0** |
+| 2026-12-07 – 12-13 | 49 | 0.8 |
+| **Total** | **1823** | **30.4** |

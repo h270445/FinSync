@@ -41,7 +41,14 @@ async function run(name, device, { previewOnly = false, doImport = false } = {})
   const shot = async (id) => {
     await page.waitForLoadState('networkidle')
     await page.waitForTimeout(600)
+    // The phone's bottom bar is sticky to the viewport: grow the viewport to the page height, so the
+    // full-page capture shows it once, after the content, instead of in the middle of the page.
+    const viewport = page.viewportSize()
+    const height = await page.evaluate(() => document.documentElement.scrollHeight)
+    await page.setViewportSize({ width: viewport.width, height: Math.max(height, viewport.height) })
+    await page.waitForTimeout(200)
     await page.screenshot({ path: `${out}/${id}-${name}.png`, fullPage: true })
+    await page.setViewportSize(viewport)
     console.log(`${id}-${name}.png`)
   }
 

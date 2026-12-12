@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 
 import type { FinSyncEvent } from '@/api/client'
 import { useEvents } from '@/api/queries'
@@ -29,32 +29,61 @@ function unique(values: string[]): string[] {
   return [...new Set(values)].sort()
 }
 
+/**
+ * Category filter, counted the way the W2 overview counts (finsync/core/overview.py): an event split into
+ * category lines that add up belongs to each line's category, and a transfer within the group belongs to none.
+ */
+function inCategory(event: FinSyncEvent, category: string): boolean {
+  if (event.direction === 'transfer') return false
+  if (event.lines.length > 0 && event.lines_match_amount) return event.lines.some((line) => line.category === category)
+  return event.category === category
+}
+
 function matches(event: FinSyncEvent, filters: Filters): boolean {
   const search = filters.search.trim().toLocaleLowerCase('hu')
   return (
     (filters.month === ALL || monthOf(event) === filters.month) &&
-    (filters.member === ALL || event.transactions.some((record) => record.user_id === filters.member)) &&
-    (filters.category === ALL || event.category === filters.category) &&
+    // The member of the event's primary record, as in the "Tag" column and on the W2 overview.
+    (filters.member === ALL || primaryRecord(event)?.user_id === filters.member) &&
+    (filters.category === ALL || inCategory(event, filters.category)) &&
     (filters.source === ALL || event.transactions.some((record) => record.source === filters.source)) &&
     (!filters.uncertain || event.uncertain) &&
     (event.merchant ?? '').toLocaleLowerCase('hu').includes(search)
   )
 }
 
-/** W3: the group's deduplicated events, newest first. */
+/** Filters kept in the address (`?honap=2026-11&kategoria=groceries&tag=anna`), so the W2 overview can link here. */
+const URL_FILTERS = { month: 'honap', member: 'tag', category: 'kategoria' } as const
+type UrlFilter = keyof typeof URL_FILTERS
+
+/**
+ * W3: the group's deduplicated events, newest first. Month, member and category come from the address,
+ * so a click on the overview opens the list already filtered (supervisor, 2026-12-09) and Back returns.
+ */
 export function EventsPage() {
   const events = useEvents()
   const navigate = useNavigate()
-  const [filters, setFilters] = useState<Filters>({
-    month: ALL,
-    member: ALL,
-    category: ALL,
-    source: ALL,
-    search: '',
-    uncertain: false,
-  })
-  const set = (key: keyof Filters) => (change: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    setFilters({ ...filters, [key]: change.target.value })
+  const [params, setParams] = useSearchParams()
+  const [local, setLocal] = useState({ source: ALL, search: '', uncertain: false })
+  const filters: Filters = {
+    month: params.get(URL_FILTERS.month) ?? ALL,
+    member: params.get(URL_FILTERS.member) ?? ALL,
+    category: params.get(URL_FILTERS.category) ?? ALL,
+    ...local,
+  }
+  const set = (key: 'source' | 'search' | UrlFilter) => (change: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const value = change.target.value
+    if (key === 'source' || key === 'search') return setLocal({ ...local, [key]: value })
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        if (value === ALL) next.delete(URL_FILTERS[key])
+        else next.set(URL_FILTERS[key], value)
+        return next
+      },
+      { replace: true },
+    )
+  }
 
   const all = useMemo(
     () => [...(events.data ?? [])].sort((a, b) => b.happened_at.localeCompare(a.happened_at)),
@@ -64,7 +93,7 @@ export function EventsPage() {
     () => ({
       months: unique(all.map(monthOf)).reverse(),
       members: unique(all.flatMap((event) => event.transactions.map((record) => record.user_id))),
-      categories: unique(all.map((event) => event.category)),
+      categories: unique(all.flatMap((event) => [event.category, ...event.lines.map((line) => line.category)])),
       sources: unique(all.flatMap((event) => event.transactions.map((record) => record.source))),
     }),
     [all],
@@ -128,7 +157,7 @@ export function EventsPage() {
           <input
             type="checkbox"
             checked={filters.uncertain}
-            onChange={(change) => setFilters({ ...filters, uncertain: change.target.checked })}
+            onChange={(change) => setLocal({ ...local, uncertain: change.target.checked })}
           />
           Csak bizonytalan kategóriák ({all.filter((event) => event.uncertain).length})
         </label>

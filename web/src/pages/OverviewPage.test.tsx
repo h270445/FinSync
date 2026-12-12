@@ -123,6 +123,20 @@ describe('OverviewPage', () => {
     ).toBeInTheDocument()
   })
 
+  it('links each category and member to the event list filtered to it and the month', async () => {
+    serve({ '2026-11': november })
+    renderPage()
+
+    const categories = (await screen.findByText('Kategóriák szerint')).closest('[data-slot="card"]') as HTMLElement
+    expect(within(categories).getByRole('link', { name: 'Élelmiszer' })).toHaveAttribute(
+      'href',
+      '/esemenyek?honap=2026-11&kategoria=groceries',
+    )
+    const members = screen.getByText('Tagok szerint').closest('[data-slot="card"]') as HTMLElement
+    expect(within(members).getByRole('link', { name: 'balint' })).toHaveAttribute('href', '/esemenyek?honap=2026-11&tag=balint')
+    expect(screen.getByRole('link', { name: 'A hónap összes eseménye' })).toHaveAttribute('href', '/esemenyek?honap=2026-11')
+  })
+
   it('shows the backend error', async () => {
     vi.stubGlobal(
       'fetch',

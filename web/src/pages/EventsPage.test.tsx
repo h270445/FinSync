@@ -29,11 +29,11 @@ function serve(events: FinSyncEvent[], answer: (request: Request) => Response | 
   return fetchMock
 }
 
-function renderPage() {
+function renderPage(address = '/esemenyek') {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   render(
     <QueryClientProvider client={client}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[address]}>
         <EventsPage />
         <Toaster />
       </MemoryRouter>
@@ -105,5 +105,56 @@ describe('EventsPage category correction', () => {
     const table = await screen.findByRole('table')
     await userEvent.click(within(table).getByRole('button', { name: /Javaslat elfogadása/ }))
     expect(await screen.findByText('The event is a transfer; unmark it as a transfer first')).toBeInTheDocument()
+  })
+})
+
+describe('EventsPage filters from the address (W2 drill-down)', () => {
+  const october = event({
+    id: 3,
+    merchant: 'MINTA PEKSEG',
+    happened_at: '2026-10-05T09:00:00+00:00',
+    transactions: [record({ id: 3, event_id: 3, merchant: 'MINTA PEKSEG', happened_at: '2026-10-05T09:00:00+00:00' })],
+  })
+  // Split into lines that add up: it belongs to both line categories, as on the overview.
+  const split = event({
+    id: 4,
+    merchant: 'MINTA ARUHAZ',
+    category: 'groceries',
+    lines: [
+      { category: 'groceries', amount: '-8000', created_by: 'anna', created_at: '2026-11-11T10:00:00+00:00' },
+      { category: 'household', amount: '-4000', created_by: 'anna', created_at: '2026-11-11T10:00:00+00:00' },
+    ],
+    lines_match_amount: true,
+    transactions: [record({ id: 4, event_id: 4, merchant: 'MINTA ARUHAZ', user_id: 'balint' })],
+  })
+  const transfer = event({
+    id: 5,
+    merchant: 'SAJAT SZAMLA',
+    direction: 'transfer',
+    category: 'household',
+    transactions: [record({ id: 5, event_id: 5, merchant: 'SAJAT SZAMLA' })],
+  })
+
+  it('opens filtered to the month and the category, counting category lines and leaving out transfers', async () => {
+    serve([event(), settled, october, split, transfer])
+    renderPage('/esemenyek?honap=2026-11&kategoria=household')
+
+    expect(await screen.findByText('1 esemény')).toBeInTheDocument()
+    expect(screen.getByLabelText('Hónap')).toHaveValue('2026-11')
+    expect(screen.getByLabelText('Kategória')).toHaveValue('household')
+    const table = screen.getByRole('table')
+    expect(within(table).getByText('MINTA ARUHAZ')).toBeInTheDocument()
+    expect(within(table).queryByText('SAJAT SZAMLA')).not.toBeInTheDocument()
+  })
+
+  it('filters a member by the primary record, as the overview counts', async () => {
+    serve([event(), settled, october, split])
+    renderPage('/esemenyek?honap=2026-11&tag=balint')
+
+    expect(await screen.findByText('1 esemény')).toBeInTheDocument()
+    expect(within(screen.getByRole('table')).getByText('MINTA ARUHAZ')).toBeInTheDocument()
+
+    await userEvent.selectOptions(screen.getByLabelText('Tag'), '')
+    expect(screen.getByText('3 esemény')).toBeInTheDocument()
   })
 })
