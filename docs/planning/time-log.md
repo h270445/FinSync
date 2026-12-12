@@ -49,6 +49,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-24 | 16:47–16:55 | 8 | M2 closing package moved from Fri Nov 27 to Wed Nov 25 at the author's request: schedule, roadmap, M2 milestone and milestone index updated, buffer Nov 26 – Dec 2 | Project messages and commits |
 | 2026-11-25 | 09:54–10:16, 10:35–10:45 | 32 | M2 closing package: Python suite on SQLite and PostgreSQL 16, web lint, tests and build, docs checker, OpenAPI diff, both result files reproduced (the hybrid one from the cache, no new calls); M2 criteria ticked with evidence; overview, security audit trail, getting-started and ADR index updated; v0.3.0 release notes; Hungarian closing-package e-mail draft; supervisor actions, roadmap, schedule; a row of Nov 24 that sat below the weekly totals moved into the log; PR #43; whether to build the Google Sheets script now (advised against before the freeze); the e-mail recorded as sent | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
 | 2026-12-01 | 22:28–00:10 | 102 | Supervisor reply to the M2 closing package (M2 accepted): summary and December follow-ups in the plan, view 6 least-privilege box, ADRs 0005 and 0009 accepted, Google Sheets script dropped, `web/README.md` status, web screenshots W1–W8 (desktop and mobile) with a capture script, Android screenshots on the emulator through Remote Control (the author freed memory and approved the push), a date-dependent test fixed; PR #41's time and decisions carried over; final v0.3.0 notes (#46), tag set by the author; M2 closing e-mail draft | Project messages and commits |
+| 2026-12-12 | 14:40–14:55 | 15 | Local model measurement prepared: runner and OpenAI-compatible client reviewed, runtime and model candidates, hardware needs, run steps on the author's machine, runner gaps and the comparison table in `docs/evaluation/local-model-runbook.md` | Project messages and commits (end time estimated; to be corrected by the author) |
 
 ## Weekly totals
 
@@ -64,4 +65,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-16 – 11-22 | 166 | 2.8 |
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 102 | 1.7 |
-| **Total** | **1750** | **29.2** |
+| 2026-12-07 – 12-13 | 15 | 0.25 |
+| **Total** | **1765** | **29.4** |

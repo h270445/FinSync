@@ -43,6 +43,8 @@ The committed report must come from a clean tree (`git describe` without `-dirty
 
 ## A self-hosted model instead (optional)
 
+The full preparation for the supervisor's local-model comparison (Dec 2026) is in [local-model-runbook.md](local-model-runbook.md).
+
 Any server with the OpenAI chat-completions API works, for example LM Studio:
 
 ```bash
