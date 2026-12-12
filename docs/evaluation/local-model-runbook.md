@@ -1,6 +1,6 @@
 # Runbook: the local model measurement
 
-Prepared on 2026-12-12. The supervisor asked (2026-12-09, [feedback](../planning/supervisor-feedback.md#2026-12-09--reply-to-the-m2-closing-e-mail)) for a small local OpenAI-compatible model on exactly the same 200-item categorization evaluation, compared with the cloud model on **privacy, accuracy, cost and latency**; results in the report around Dec 18. The cloud baseline is [2026-11-24-categorization-hybrid.md](results/2026-11-24-categorization-hybrid.md) (`claude-haiku-5-5`). Protocol: [dev-test-evaluation skill](../../.claude/skills/dev-test-evaluation/SKILL.md). Decisions behind the layer: [ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md).
+Prepared on 2026-12-12. The supervisor asked (2026-12-09, [feedback](../planning/supervisor-feedback.md)) for a small local OpenAI-compatible model on exactly the same 200-item categorization evaluation, compared with the cloud model on **privacy, accuracy, cost and latency**; results in the report around Dec 18. The cloud baseline is [2026-11-24-categorization-hybrid.md](results/2026-11-24-categorization-hybrid.md) (`claude-haiku-5-5`). Protocol: [dev-test-evaluation skill](../../.claude/skills/dev-test-evaluation/SKILL.md). Decisions behind the layer: [ADR 0011](../architecture/decisions/0011-llm-categorization-layer.md).
 
 ## 1. What is fixed (same as the cloud run)
 

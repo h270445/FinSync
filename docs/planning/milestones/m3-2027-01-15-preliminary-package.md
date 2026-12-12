@@ -23,9 +23,8 @@ Runnable system, test and measurement results, a short professional report, know
 ## Checklist
 
 - [ ] Full matching dataset, thresholds tuned on the development split, results on the test split.
-- [ ] LLM vs rule categorization measured on the same dataset (accuracy, error patterns, latency, cost); a small local model compared with the cloud model on privacy, accuracy, cost and latency (supervisor, 2026-12-09; [runbook](../../evaluation/local-model-runbook.md)).
+- [ ] LLM vs rule categorization measured on the same dataset (accuracy, error patterns, latency, cost).
 - [ ] Security and privacy evaluation results.
-- [ ] Python suite run again on PostgreSQL after the December security changes, so both supported engines have fresh evidence (supervisor, 2026-12-09).
 - [ ] Edge-case tests (late manual entries, rounded amounts, time zones).
 - [ ] Clean-machine setup test.
 - [ ] Short professional report (`docs/report.md` or PDF linked from `docs/README.md`).

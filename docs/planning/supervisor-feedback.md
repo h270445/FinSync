@@ -4,31 +4,6 @@ Summary of each letter from the thesis supervisor (Dr. Bilicki Vilmos) and what 
 
 Each entry lists the points as actions; ticked actions link to where they were done.
 
-## 2026-12-09 — Reply to the M2 closing e-mail
-
-**Assessment**
-
-- The supervisor reviewed the M2 close (`v0.3.0`, `4221d69`, [e-mail](../releases/status-emails/2026-12-02-m2-lezaras.md)): the completed Dec 4 points (view 6, the Google Sheets script dropped, ADRs 0005 and 0009 accepted, the `web/README.md` status table, the note on mixed chains) and, by eye, the W1–W8 desktop and mobile screenshots and the Android screenshots.
-- The desktop web UI is judged clean, logical and consistent; singled out: the highlighted effect of the item waiting for review on the Overview, the score breakdown bar on the review view, and the layout of sources and decision history on the event details.
-- The Dec 7–13 security round (failed sign-in limit, Keystore-encrypted Android token, a decision on masking sole-trader names before the outbound model call) is "exactly the right direction" and closes the security arc.
-- The local model on the same 200-item evaluation, with the privacy–accuracy–cost–latency comparison against the cloud model, is expected to be one of the strongest professional results of the thesis.
-
-**Decisions**
-
-- **M2 closed.** The supervisor considers the M2 milestone closed.
-
-**Actions (December, before M3; the next report around Dec 18 covers the security fixes, the local model measurement, the live demo link and the first manuscript skeleton)**
-
-- [ ] **Live demo in the browser, Dec 14–18,** on the synthetic data, with clear demo sign-in details and an easily restorable starting state. (Refines the live-demo action of 2026-12-01.) (2026-12-12: [roadmap](roadmap.md), Dec 14–18.)
-- [ ] **Overview drill-through:** from the monthly Overview, a direct click on a category or a member opens the event list filtered to it. (2026-12-12: [user interface](../design/user-interface.md#open-questions); [roadmap](roadmap.md), Dec 14–18 if it fits before the freeze, else Szakdolgozat II.; order to be confirmed by the author.)
-- [ ] **Known mixed chains steer to the line split** (a later iteration): known mixed-assortment supermarket chains are never settled into one category automatically but lead the member to the category lines. (Refines the last action of 2026-12-01.) (2026-12-12: roadmap "Future work"; [categorization design](../design/categorization.md#mixed-baskets).)
-- [ ] **Mobile navigation (390 px):** the top navigation is cut off after the Ellenőrzés tab with no scroll cue (on the Settings screen the active item is outside the visible strip), so Új tétel, Importálás and Beállítások stay hidden; the signed-in member and group disappear from the header on mobile. A clear mobile navigation pattern (for example a bottom bar with an overflow menu, or a visible drawer) and a compact group indicator. (2026-12-12: [user interface](../design/user-interface.md#open-questions); [roadmap](roadmap.md), Dec 14–18 if it fits, else Szakdolgozat II.; order to be confirmed by the author.)
-- [ ] **Settings and Android layout:** the five Settings blocks are all open at once, which makes a very long scroll on mobile; tabs or collapsible sections. In the Android app, separate the everyday settings and status view from the developer diagnostic log. (2026-12-12: as above.)
-- [ ] **Security round Dec 7–13** continues as planned (confirms the three security actions of 2026-12-01). (2026-12-12: [roadmap](roadmap.md), Dec 7–13.)
-- [ ] **Local model on the same 200-item evaluation** (confirms the action of 2026-12-01). (2026-12-12: prepared, [local-model runbook](../evaluation/local-model-runbook.md); the run on the author's computer, results for the Dec 18 report.)
-- [ ] **PostgreSQL suite again after the security changes,** before M3 closes, so both supported database engines have fresh evidence. (2026-12-12: [M3 checklist](milestones/m3-2027-01-15-preliminary-package.md); [roadmap](roadmap.md), Jan 4–8.)
-- [ ] **Manuscript chapters 1–3 skeleton, Dec 14–18,** ending with the compulsory closing chapter (Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek); the text should stress the reasoning next to the description: why these thresholds, why a stronger model is not enough for mixed supermarkets, how the own skills grew out of real experience. (Refines the closing-chapter action of 2026-12-01.) (2026-12-12: [thesis map](../thesis-map.md); [roadmap](roadmap.md), Dec 14–18.)
-
 ## 2026-12-01 — Reply to the M2 closing package
 
 **Assessment**
@@ -56,13 +31,13 @@ Each entry lists the points as actions; ticked actions link to where they were d
 
 **Actions (December, in parallel with the skeleton of manuscript chapters 1–3)**
 
-- [ ] **Live demo in the browser** on the synthetic demo data, after the screenshots; in December or at the start of Szakdolgozat II. (2026-12-01: [roadmap](roadmap.md), Dec 14–20.) (2026-12-12: refined on 2026-12-09: Dec 14–18, with demo sign-in details and a restorable state.)
+- [ ] **Live demo in the browser** on the synthetic demo data, after the screenshots; in December or at the start of Szakdolgozat II. (2026-12-01: [roadmap](roadmap.md), Dec 14–20.)
 - [ ] **Failed sign-in limit** (already named in [ADR 0012](../architecture/decisions/0012-no-multi-factor-authentication.md) as the proportionate answer). (2026-12-01: [roadmap](roadmap.md), Dec 7–13; [security and privacy](../architecture/security-and-privacy.md).)
 - [ ] **Android API token in secure storage** (Keystore-encrypted, as planned in the [technology stack](../architecture/technology-stack.md)). (2026-12-01: [roadmap](roadmap.md), Dec 7–13; [ADR 0009](../architecture/decisions/0009-api-tokens.md).)
 - [ ] **Think through masking sole-trader names before the outbound model call** (a sole trader's business name can be a person's name). Recorded as something to consider, not yet a requirement. (2026-12-01: [roadmap](roadmap.md), Dec 7–13; [security and privacy](../architecture/security-and-privacy.md).)
 - [ ] **Local OpenAI-compatible model on the same 200-item evaluation:** the privacy–accuracy–cost–latency comparison. (Refines the local-model action of 2026-11-23.) (2026-12-01: [roadmap](roadmap.md), Dec 7–13; [thesis map](../thesis-map.md).) (2026-12-12: prepared, run pending on the author's computer: [local-model runbook](../evaluation/local-model-runbook.md) with runtime, model candidates and steps; runner made ready for a local server.)
-- [ ] **Closing chapter in the outline:** when chapters 1–3 start, put the three parts of the compulsory closing chapter (Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek) at the end of the full chapter outline. (2026-12-01: [thesis map](../thesis-map.md), [roadmap](roadmap.md).) (2026-12-12: refined on 2026-12-09: chapters 1–3 skeleton on Dec 14–18, with the stress on reasoning.)
-- [ ] **Known mixed chains never settle into one category automatically** (a further-development idea, "worth thinking through"), and the five mixed-supermarket errors stressed in the thesis evaluation. (2026-12-01: roadmap "Future work"; [categorization design](../design/categorization.md); [thesis map](../thesis-map.md).) (2026-12-12: refined on 2026-12-09: lead the member to the line split, in a later iteration.)
+- [ ] **Closing chapter in the outline:** when chapters 1–3 start, put the three parts of the compulsory closing chapter (Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek) at the end of the full chapter outline. (2026-12-01: [thesis map](../thesis-map.md), [roadmap](roadmap.md).)
+- [ ] **Known mixed chains never settle into one category automatically** (a further-development idea, "worth thinking through"), and the five mixed-supermarket errors stressed in the thesis evaluation. (2026-12-01: roadmap "Future work"; [categorization design](../design/categorization.md); [thesis map](../thesis-map.md).)
 
 ## 2026-11-23 — Reply to the weekly report of Nov 16–22
 

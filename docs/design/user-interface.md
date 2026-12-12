@@ -112,8 +112,3 @@ Figma keeps the design in its cloud, so there is usually nothing local to ignore
 ## Open questions
 
 - Is Hungarian-only UI enough, or does the thesis demo need English labels too?
-- **Supervisor's UX points from the screenshots (2026-12-09, [feedback](../planning/supervisor-feedback.md#2026-12-09--reply-to-the-m2-closing-e-mail)), not yet designed:**
-  - Overview drill-through: a category or a member on the monthly Overview opens the event list filtered to it.
-  - Mobile (390 px): the top navigation is cut off after Ellenőrzés with no scroll cue, and the signed-in member and group disappear from the header. A clear mobile pattern (a bottom bar with an overflow menu, or a visible drawer) and a compact group indicator.
-  - Settings: tabs or collapsible sections instead of five open blocks.
-  - Android: the everyday settings and status view apart from the developer diagnostic log.
