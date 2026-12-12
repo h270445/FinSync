@@ -9,6 +9,9 @@ The Hungarian word the manuscript uses for each FinSync concept, the same as the
 | notification | értesítés | – | the bank's push notification on the phone; UI source "Értesítés" |
 | bank export, file import | banki export, fájlimport | – | UI: "Importálás" (W7), source "Fájl" |
 | manual entry | kézi rögzítés | – | UI source "Kézi" |
+| exact re-delivery | ismételt beküldés | – | UI: "Ismételt beküldés"; the same notification or row sent again |
+| fingerprint | ujjlenyomat | – | the key that recognises an exact re-delivery |
+| outbox | kimenő sor | – | the Android app's queue of notifications still to send |
 | matching | egyeztetés, tranzakció-egyeztetés | párosítás, összefésülés | the matching engine: egyeztető algoritmus |
 | duplicate | duplikátum | másolat | the same purchase from two records |
 | automatic link | automatikus összekapcsolás | – | UI: "Automatikusan összekapcsolva" |
@@ -29,6 +32,9 @@ The Hungarian word the manuscript uses for each FinSync concept, the same as the
 | group, member, admin | csoport, tag, adminisztrátor | háztartás-fiók | |
 | API token | API-token | API-kulcs | the phone's long-lived credential |
 | web session | webes munkamenet | – | |
+| session cookie | munkamenet-süti | – | HttpOnly cookie of the web session |
+| least privilege | legkisebb jogosultság elve | – | actions that widen access only from a web session |
+| append-only log | csak hozzáfűzhető napló | – | match decisions, category changes |
 | group isolation | csoportok elszigetelése | – | |
 | large language model (LLM) | nagy nyelvi modell (LLM) | MI-modell | first use spelled out |
 | self-consistency, samples | önkonzisztencia, minták | – | five answers per question |

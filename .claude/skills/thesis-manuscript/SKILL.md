@@ -5,7 +5,7 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 
 # Thesis manuscript
 
-- Version: 1.0 (2026-11-24)
+- Version: 1.1 (2026-12-04)
 - Owner: Bence Varga
 - Why it exists: the BSc thesis is written in Hungarian in Word, from the English evidence in `docs/` (the [thesis map](../../../docs/thesis-map.md)). The supervisor asked for the skeleton of the first chapters in December (2026-11-16). The author decided on 2026-11-24: Word as the tool; Claude Code writes Hungarian draft text and the author rewrites and checks it, which chapter 9 says openly; the December skeleton is the Bevezetés and chapters 1–3. Without fixed rules a draft could carry numbers from memory, invented sources or terms that differ from the UI.
 
@@ -31,7 +31,7 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 - References: a numbered list, cited as [n] in the text; a web source with its URL and "Utolsó megtekintés: ÉÉÉÉ. HH. NN.".
 - Electronic appendix: the GitHub repository, the branch, the release tag and the full commit hash.
 - The author's details: Varga Bence, gazdaságinformatikus BSc, nappali tagozat (TTIK); supervisor Dr. Bilicki Vilmos (position to be filled in by the author).
-- The working outline: Bevezetés; 1. A probléma és a meglévő megoldások; 2. Követelmények, szerepkörök és használati esetek; 3. Architektúra és technológiák; 4. Tranzakció-egyeztetés; 5. Hibrid kategorizálás és nyelvi modell; 6. Biztonság és adatvédelem; 7. Kliensek és adatforrások; 8. Tesztelés és kiértékelés; 9. MI-támogatott fejlesztési módszertan (endpoint-and-screen-checklist and dev-test-evaluation in depth, author's choice of 2026-11-24); 10. Korlátok és továbbfejlesztés.
+- The working outline: Bevezetés; 1. A probléma és a meglévő megoldások; 2. Követelmények, szerepkörök és használati esetek; 3. Architektúra és technológiák; 4. Tranzakció-egyeztetés; 5. Hibrid kategorizálás és nyelvi modell; 6. Biztonság és adatvédelem; 7. Kliensek és adatforrások; 8. Tesztelés és kiértékelés (with the known limits as its last section); 9. MI-támogatott fejlesztési módszertan (endpoint-and-screen-checklist and dev-test-evaluation in depth, author's choice of 2026-11-24); 10. Összefoglalás, the compulsory closing chapter with three sections: Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek (supervisor, 2026-12-01).
 
 ## Prohibitions
 
@@ -49,7 +49,7 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 
 1. **Scope.** Which part, which version of the manuscript, which evidence (thesis map row). Read the evidence files, not summaries of them.
 2. **Outline first.** For a new chapter: section headings with one line each and the evidence per section. The author confirms the outline before the prose (checkpoint 1).
-3. **Draft.** Hungarian, plain academic register, first person plural avoided where the sample's practice is impersonal; short paragraphs; terms from the terminology; each claim with its "Repó:" note; figures from the design views rendered to PNG (Mermaid, the render step of the [docs-and-comments](../docs-and-comments/SKILL.md) skill) and numbered per chapter.
+3. **Draft.** Hungarian, plain academic register, first person plural avoided where the sample's practice is impersonal; short paragraphs; terms from the terminology; each claim with its "Repó:" note; figures from the design views rendered to PNG (Mermaid, the render step of the [docs-and-comments](../docs-and-comments/SKILL.md) skill) and numbered per chapter. The design views are labelled in English, so a figure for the manuscript is a Hungarian-labelled copy of the view (same nodes and arrows, terms from the terminology), kept with its PNG in `/mnt/project-files/thesis/abrak-v<k>/` (sources in `forras/`), never in the repository; the "Repó:" note names the view it was copied from.
 4. **Build, check and look.** Run the generator, then `check_manuscript.py` on the file (OK required), convert the file to PDF and look at the pages (headers, page numbers, headings, captions); fix and rebuild.
 5. **Log.** Thesis map row, `ai-usage.md` log row ("Hungarian draft of chapter N, checked against ..."), time log through the [session-wrap-up](../session-wrap-up/SKILL.md) skill.
 
@@ -72,3 +72,4 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-11-24 | First version, from the sample SZTE thesis the author provided (format only) and the author's decisions of 2026-11-24: Word, AI drafts that the author rewrites, the December skeleton of the Bevezetés and chapters 1–3. The checker `check_manuscript.py` (standard library only) taken from the parallel Remote Control draft at the author's choice, reading the Avoid column of the terminology. |
+| 1.1 | 2026-12-04 | Skeleton v0.2 (Bevezetés and chapters 1–3 drafted): the working outline ends with the compulsory closing chapter (Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek, supervisor 2026-12-01) and the known limits move to the end of chapter 8; figures are Hungarian-labelled copies of the design views, kept in the project files. |
