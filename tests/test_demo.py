@@ -5,6 +5,7 @@ from __future__ import annotations
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, datetime
 import io
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -68,8 +69,15 @@ class DemoSeedTest(unittest.TestCase):
         self.assertTrue((Path(self.tempdir.name) / demo.EXPORT_NAME).read_text(encoding="utf-8").startswith("date,"))
 
 
+@unittest.skipIf(
+    os.environ.get("FINSYNC_TEST_DATABASE_URL"), "replaces the SQLite demo file; the live demo runs on SQLite (ADR 0016)"
+)
 class LiveDemoTest(unittest.TestCase):
-    """`--live` (the public demo, ADR 0016): reseeds an earlier demo file and sends the phone notification."""
+    """`--live` (the public demo, ADR 0016): reseeds an earlier demo file and sends the phone notification.
+
+    SQLite only: `--live` checks for and deletes the demo database file, and the PostgreSQL test runner maps
+    each file path to a schema, so the file never exists there.
+    """
 
     def setUp(self) -> None:
         self.tempdir = tempfile.TemporaryDirectory()
