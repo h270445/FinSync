@@ -20,7 +20,7 @@ Prepared on 2026-12-12. The supervisor asked (2026-12-09, [feedback](../planning
 
 MSI Thin GF63 12UDX ([manufacturer's specification](https://www.msi.com/Laptop/Thin-GF63-12UX/Specification)): 12th-generation Intel Core i5 or i7 (H series), **NVIDIA GeForce RTX 3050 Laptop GPU with 6 GB GDDR6** (up to 45 W), DDR4-3200 in two slots (shipped with 8 or 16 GB depending on the configuration, up to 64 GB), NVMe SSD. The exact CPU and RAM are read on the machine (`nvidia-smi`, `systeminfo`) and written into `--setup`. **The author's machine has 8 GB RAM** (author, 2026-12-12), so only `gemma4:e2b` is run (section 4).
 
-Disk: about 2 GB for Ollama and 4.6–7.5 GB for `gemma4:e2b`; 10 GB free is enough, 12–15 GB comfortable. The models can live on another drive with the `OLLAMA_MODELS` environment variable (restart Ollama after setting it).
+Disk: about 2 GB for Ollama and about 13 GB for the three models of the fixed set; 16 GB free is enough, 20 GB comfortable. The models can live on another drive with the `OLLAMA_MODELS` environment variable (restart Ollama after setting it).
 
 What this means: a model up to about 4–5 GB (4-bit quantization, short context) runs fully on the GPU; a larger one is split between the GPU and RAM, which still works but is slower, and needs 16 GB RAM to be comfortable. One call needs about 870 input tokens, so a 4096-token context is plenty and keeps the cache small enough for the 6 GB card.
 
@@ -50,7 +50,9 @@ Both models are from one family, so the comparison isolates the effect of size; 
 | Gemma 4 E2B | `gemma4:e2b` | 4.6–7.5 GB | the 4-bit default should fit fully; `ollama ps` confirms | the "really small" local model: clean GPU latency |
 | Gemma 4 E4B | `gemma4:e4b` | 6.6–9.5 GB | no, split between GPU and RAM (needs 16 GB RAM) | the stronger small model: what quality costs in latency on this laptop |
 
-Both are run and both reports are published; neither is chosen on test. With the author's 8 GB RAM only `gemma4:e2b` is run, and its report says so; `gemma4:e4b` stays a candidate for a machine with 16 GB RAM.
+Both are run and both reports are published; neither is chosen on test. With the author's 8 GB RAM `gemma4:e4b` is not run; it stays a candidate for a machine with 16 GB RAM.
+
+**Fixed set (author, 2026-12-12, before any run):** `gemma4:e2b`, `gemma3:4b` and `ministral-3:3b`, each with its own cache and report; all three are published and none is chosen on test. `llama3.2:3b` and `granite4.1:3b` stay plan B only if a model of the set fails the schema in the preflight, and the report says so.
 
 ### Further candidates (comparison and plan B, 2026-12-12)
 
@@ -81,11 +83,13 @@ systeminfo | findstr /C:"Total Physical Memory" /C:"Processor"
 winget install Ollama.Ollama                 # or the installer from ollama.com
 [Environment]::SetEnvironmentVariable("OLLAMA_CONTEXT_LENGTH", "4096", "User")   # small cache for the 6 GB GPU; restart Ollama after
 ollama pull gemma4:e2b
+ollama pull gemma3:4b
+ollama pull ministral-3:3b                  # needs Ollama 0.13.1 or newer
 ollama list                                  # note the tag and the ID (digest)
 ollama show gemma4:e2b                       # note the quantization, context length and parameters (temperature)
 ```
 
-In the commands below `<tag>` is `gemma4:e2b`. Close the browser and heavy programs before the run: 8 GB RAM is shared by Windows, Python and Ollama.
+In the commands below `<tag>` is `gemma4:e2b`, then `gemma3:4b`, then `ministral-3:3b`; each gets its own cache file and report. Close the browser and heavy programs before the run: 8 GB RAM is shared by Windows, Python and Ollama.
 
 Keep Ollama on `localhost` (its default): it has no authentication. Never expose the port to the internet.
 

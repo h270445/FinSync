@@ -110,6 +110,7 @@ Decisions made by the author, as opposed to suggested by an AI tool. Filled in b
 | 2026-12-01 | The Android screenshots are pushed from the author's computer to the PR branch | Claude asked on a decision card after the computer's permission check refused the push | The emulator runs only on that computer; the images show only demo data |
 | 2026-12-12 | All five runner changes for the local model run are made before the run | Claude's list of runner gaps found while preparing the local model measurement | Chosen from the options offered |
 | 2026-12-12 | Only `gemma4:e2b` is measured locally | Claude's choice of two Gemma 4 models for the local run | The author's laptop has 8 GB RAM, too little for `gemma4:e4b` split between GPU and RAM |
+| 2026-12-12 | The local measurement runs `gemma4:e2b`, `gemma3:4b` and `ministral-3:3b`, fixed before any run | Claude's list of further candidate models | Chosen from the options offered |
 
 ## Skill usage
 
