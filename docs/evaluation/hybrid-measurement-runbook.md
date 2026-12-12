@@ -43,12 +43,14 @@ The committed report must come from a clean tree (`git describe` without `-dirty
 
 ## A self-hosted model instead (optional)
 
+The full preparation for the supervisor's local-model comparison (Dec 2026) is in [local-model-runbook.md](local-model-runbook.md).
+
 Any server with the OpenAI chat-completions API works, for example LM Studio:
 
 ```bash
 python -m finsync.evaluation.hybrid --base-url http://localhost:1234/v1 --model <model name> --preflight
 python -m finsync.evaluation.hybrid --base-url http://localhost:1234/v1 --model <model name> --call-llm \
-    --out docs/evaluation/results/<date>-categorization-hybrid-<model>.md
+    --setup "<runtime, model, quantization, hardware>" --out docs/evaluation/results/<date>-categorization-hybrid-<model>.md
 ```
 
 It gets its own cache file and its own report. Keep the LM Studio port on `localhost` or the home network: it has no authentication by default. `FINSYNC_LLM_API_KEY` is sent as a bearer token if the server needs one.

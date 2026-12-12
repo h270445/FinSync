@@ -14,12 +14,19 @@ Protocol ([dev-test-evaluation skill](../../.claude/skills/dev-test-evaluation/S
 
 Without `--call-llm` the runner uses cached answers only and stops if one is missing, so no run spends
 money by accident. `--estimate` prints how many calls are missing and what they would cost.
+
+A local OpenAI-compatible server (`--base-url`, [runbook](../../docs/evaluation/local-model-runbook.md)) gets
+one uncached warm-up call before the first measured call, so loading the model is not counted as latency;
+its `--preflight` checks that the server lists the model and sends one made-up record (free locally).
+`--setup` writes the runtime, quantization and hardware into the report header.
 """
 
 from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+import json
+import re
 from datetime import date
 from pathlib import Path
 import statistics
@@ -30,9 +37,10 @@ from finsync.categorization import categorize_record
 from finsync.categorization.dictionary import DICTIONARY_VERSION, find_merchant
 from finsync.categorization.hybrid import HIGH, CategoryDecision
 from finsync.categorization.llm import (
-    DEFAULT_MODEL, DEFAULT_SAMPLES, PRICES_PER_MTOK, PROMPT_VERSION, AnswerCache, LlmCategorizer, LlmClient,
-    LlmVote, MissingAnswer, combine, cost_usd, needs_llm,
+    DEFAULT_MODEL, DEFAULT_SAMPLES, PRICES_PER_MTOK, PROMPT_VERSION, SYSTEM_PROMPT, UNKNOWN, AnswerCache,
+    LlmCategorizer, LlmClient, LlmVote, MissingAnswer, combine, cost_usd, needs_llm, user_prompt,
 )
+from finsync.categorization.merchant_rules import CATEGORIES
 from finsync.evaluation.categories import DATASET, _commit, _pct, _sha256, rules_categorizer
 from finsync.evaluation.generate_categories import SCENARIOS, Item, read_csv
 
@@ -41,6 +49,8 @@ CACHE_DIR = Path("docs/evaluation/results/llm-cache")
 # Rough tokens per call for --estimate before any answer is cached: system prompt plus one record, and a
 # short JSON answer. The report itself uses the provider's counted tokens.
 ESTIMATE_TOKENS = (700, 40)
+# A made-up record, not from the dataset: the warm-up call and the local preflight's smoke test.
+PROBE_RECORD = ("PEKSEG KFT", "kifli", "450", "HUF")
 
 
 @dataclass(frozen=True)
@@ -143,8 +153,11 @@ def in_dictionary(item: Item) -> bool:
     return find_merchant(item.merchant or item.description) is not None
 
 
-def evaluate(items: Sequence[Item], dataset: Path, llm: LlmCategorizer, command: str) -> str:
-    """The whole report as Markdown. Test items are categorized only after the threshold is chosen."""
+def evaluate(items: Sequence[Item], dataset: Path, llm: LlmCategorizer, command: str,
+             header: Sequence[str] = ()) -> str:
+    """The whole report as Markdown. Test items are categorized only after the threshold is chosen.
+
+    `header` adds lines to the report header (provider and setup of a local server)."""
     dev_items = [item for item in items if item.split == "dev"]
     test_items = [item for item in items if item.split == "test"]
 
@@ -199,6 +212,7 @@ def evaluate(items: Sequence[Item], dataset: Path, llm: LlmCategorizer, command:
         f"sampling); answers cached in "
         f"`{llm.cache.path.as_posix() if llm.cache.path else '(memory)'}`; "
         f"{new_calls} new calls in this run; report date {date.today().isoformat()}",
+        *header,
         "- Group merchant rules: none (the dataset has no group), so the deterministic layer is the "
         "built-in dictionary.",
         "",
@@ -314,6 +328,7 @@ def preflight(args: argparse.Namespace, items: Sequence[Item], llm: LlmCategoriz
     problems = []
     if args.base_url:
         print(f"provider: OpenAI-compatible server at {args.base_url}, model {args.model}")
+        problems += check_local_server(args)
     else:
         print(f"provider: Anthropic API, model {args.model}")
         if importlib.util.find_spec("anthropic") is None:
@@ -336,11 +351,94 @@ def preflight(args: argparse.Namespace, items: Sequence[Item], llm: LlmCategoriz
     return 1 if problems else 0
 
 
-def default_cache(model: str) -> Path:
-    return CACHE_DIR / f"categorization-{model}-{PROMPT_VERSION}.json"
+def make_local_client(args: argparse.Namespace):
+    import os
+    from finsync.categorization.llm import OpenAICompatibleClient
+    return OpenAICompatibleClient(args.base_url, args.model, os.environ.get("FINSYNC_LLM_API_KEY"),
+                                  timeout=args.timeout, reasoning_effort=args.reasoning_effort)
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def check_local_server(args: argparse.Namespace, client=None) -> list[str]:
+    """The local server lists the model and answers one made-up record with the JSON schema; free locally.
+
+    Returns the problems found (empty when the run can start) and prints what it saw."""
+    client = client or make_local_client(args)
+    try:
+        listed = client.models()
+    except Exception as error:  # any connection or HTTP error means the server is not ready
+        return [f"the server at {args.base_url} does not answer /models ({error.__class__.__name__}: {error})"]
+    print(f"server models: {', '.join(listed) or '(none)'}")
+    if args.model not in listed:
+        return [f"the server does not list the model {args.model!r}"]
+    try:
+        reply = client.complete(SYSTEM_PROMPT, user_prompt(*PROBE_RECORD))
+    except Exception as error:
+        return [f"the smoke-test call failed ({error.__class__.__name__}: {error})"]
+    print(f"smoke test (made-up record {PROBE_RECORD[0]} / {PROBE_RECORD[1]}): {reply.text!r} in "
+          f"{reply.seconds:.2f} s, {reply.input_tokens} tokens in, {reply.output_tokens} out")
+    try:
+        data = json.loads(reply.text)
+    except (TypeError, ValueError):
+        data = None
+    if not isinstance(data, dict) or data.get("category") not in (*CATEGORIES, UNKNOWN):
+        return ["the smoke-test answer is not JSON naming one allowed category: the model ignores the schema "
+                "or a thinking mode is on (see the runbook)"]
+    return []
+
+
+def warm_up(client) -> float:
+    """One uncached call with a made-up record, so the first measured call does not include model loading."""
+    return client.complete(SYSTEM_PROMPT, user_prompt(*PROBE_RECORD)).seconds
+
+
+def safe_name(model: str) -> str:
+    """The model name usable in a file name: an Ollama tag has `:`, which Windows does not allow, and a
+    LM Studio name can have `/`."""
+    return re.sub(r'[:/\\<>"|?*\s]+', "-", model)
+
+
+def default_cache(model: str, reasoning_effort: str | None = None) -> Path:
+    """One cache file per model, prompt version and reasoning setting, so answers given with thinking on
+    and off are never mixed (the request key does not contain the setting)."""
+    setting = f"-reasoning-{safe_name(reasoning_effort)}" if reasoning_effort else ""
+    return CACHE_DIR / f"categorization-{safe_name(model)}{setting}-{PROMPT_VERSION}.json"
+
+
+def reproduce_command(args: argparse.Namespace) -> str:
+    """The cache-only command that reproduces the report, with every option that changes it."""
+    parts = ["python -m finsync.evaluation.hybrid"]
+    if args.dataset != DATASET:
+        parts.append(f"--dataset {args.dataset.as_posix()}")
+    if args.base_url:
+        parts.append(f"--base-url {args.base_url}")
+    if args.model != DEFAULT_MODEL:
+        parts.append(f"--model {args.model}")
+    if args.samples != DEFAULT_SAMPLES:
+        parts.append(f"--samples {args.samples}")
+    if args.reasoning_effort:
+        parts.append(f"--reasoning-effort {args.reasoning_effort}")
+    if args.cache:
+        parts.append(f"--cache {args.cache.as_posix()}")
+    if args.setup:
+        parts.append(f'--setup "{args.setup}"')
+    return " ".join(parts)
+
+
+def report_header(args: argparse.Namespace) -> list[str]:
+    """Extra header lines for a local server: where it ran, the setup, and the warm-up rule."""
+    lines = []
+    if args.base_url:
+        lines.append(f"- Provider: OpenAI-compatible server at `{args.base_url}`; before the first measured call "
+                     "of a run with new calls, one uncached warm-up call with a made-up record (not counted), so "
+                     "loading the model is not measured as latency")
+    if args.reasoning_effort:
+        lines.append(f"- Reasoning: `reasoning_effort: {args.reasoning_effort}` sent with every call")
+    if args.setup:
+        lines.append(f"- Setup: {args.setup}")
+    return lines
+
+
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Evaluate the hybrid categorizer on the labelled dataset.")
     parser.add_argument("--dataset", type=Path, default=DATASET)
     parser.add_argument("--model", default=DEFAULT_MODEL)
@@ -349,21 +447,33 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--samples", type=int, default=DEFAULT_SAMPLES)
     parser.add_argument("--cache", type=Path, help="answer cache (default: per model and prompt version)")
     parser.add_argument("--out", type=Path, help="write the report here instead of printing it")
+    parser.add_argument("--setup", help="runtime, version, model digest, quantization and hardware, written into "
+                        "the report header (for a local server)")
+    parser.add_argument("--timeout", type=float, default=60.0, help="seconds per call to a local server")
+    parser.add_argument("--reasoning-effort", help="sent as reasoning_effort to a local server; 'none' switches "
+                        "off the thinking mode of a model that thinks by default (not sent when omitted)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--estimate", action="store_true", help="print missing calls and their cost, call nothing")
     mode.add_argument("--preflight", action="store_true",
-                      help="check the SDK, the credential and the cache before a paid run, call nothing")
+                      help="check the SDK, the credential and the cache before a paid run, call nothing; "
+                      "with --base-url, also the server's model list and one made-up record (free locally)")
     mode.add_argument("--call-llm", action="store_true", help="call the provider for missing answers (costs money)")
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
 
     items = read_csv(args.dataset)
-    cache = AnswerCache(args.cache or default_cache(args.model))
+    if args.reasoning_effort and not args.base_url:
+        parser_error = "--reasoning-effort needs --base-url (the Anthropic client uses its own effort setting)"
+        print(parser_error, file=sys.stderr)
+        return 2
+    cache = AnswerCache(args.cache or default_cache(args.model, args.reasoning_effort))
     client: LlmClient | None = None
     if args.call_llm:
         if args.base_url:
-            import os
-            from finsync.categorization.llm import OpenAICompatibleClient
-            client = OpenAICompatibleClient(args.base_url, args.model, os.environ.get("FINSYNC_LLM_API_KEY"))
+            client = make_local_client(args)
         else:
             from finsync.categorization.llm import AnthropicClient
             client = AnthropicClient(args.model)
@@ -378,10 +488,10 @@ def main(argv: Sequence[str] | None = None) -> int:
               f"estimated cost {_usd(estimate_cost(args.model, calls))}")
         return 0
 
-    command = "python -m finsync.evaluation.hybrid" + (f" --dataset {args.dataset.as_posix()}"
-                                                      if args.dataset != DATASET else "")
+    if client is not None and args.base_url and missing_calls(items, llm):
+        print(f"warm-up call: {warm_up(client):.2f} s (not counted)")
     try:
-        report = evaluate(items, args.dataset, llm, command)
+        report = evaluate(items, args.dataset, llm, reproduce_command(args), report_header(args))
     except MissingAnswer as error:
         print(f"{error}. Run with --estimate to see the cost, then --call-llm to fetch the answers.",
               file=sys.stderr)
