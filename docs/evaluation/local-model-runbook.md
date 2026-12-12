@@ -43,7 +43,7 @@ Sources: [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compat
 
 ## 4. Model choice (fixed before the run)
 
-Both models are from one family, so the comparison isolates the effect of size; neither thinks unless the system prompt asks for it (`<|think|>`), which the `llm-1` prompt does not ([Ollama library: gemma4](https://ollama.com/library/gemma4)). Both are multimodal; only text is used.
+Both models are from one family, so the comparison isolates the effect of size. The library page says Gemma 4 thinks only when the system prompt asks for it (`<|think|>`) ([Ollama library: gemma4](https://ollama.com/library/gemma4)), **but on the author's machine (Ollama 0.40.21, 2026-12-12) `gemma4:e2b` thinks by default**: the preflight's smoke test spent all 256 output tokens on thinking and returned an empty answer (see section 6). Both are multimodal; only text is used.
 
 | Model | Ollama tag | Download (from the library page) | Fits the 6 GB GPU? | Why |
 | --- | --- | --- | --- | --- |
@@ -104,6 +104,18 @@ python -m finsync.evaluation.hybrid --base-url http://localhost:11434/v1 --model
 With `--base-url` the preflight checks that the server answers `/models` and lists the model, then sends one made-up record (`PEKSEG KFT` / `kifli`, not from the dataset) and checks that the answer is JSON naming one allowed category. An empty, cut-off or `<think>` answer means the model's thinking mode is on or the model ignores the schema: switch it off or take the next candidate. A thinking model would also make the latency numbers incomparable. The call is free on a local server and is not cached.
 
 The default cache file name is made safe for Windows: `:`, `/` and `\` in the model name become `-` (an Ollama tag such as `gemma4:e4b` gives `categorization-gemma4-e4b-llm-1.json`).
+
+### Preflight on the author's machine (2026-12-12)
+
+Ollama 0.40.21 (winget), listening on `127.0.0.1:11434` only, `OLLAMA_CONTEXT_LENGTH=4096`; i5-12450H, RTX 3050 Laptop 6 GB, 7.9 GB RAM. All three models Q4_K_M, 100 % on the GPU.
+
+| Model | ID | Size | Default temperature | Preflight | Smoke test |
+| --- | --- | --- | --- | --- | --- |
+| `gemma3:4b` | `68ceab7e468a` | 3.4 GB | 1 | READY | `{"category": "groceries"}` in 9.69 s |
+| `ministral-3:3b` | `f04aa1c738f6` | 3.0 GB | 0.15 | READY | `{"category": "groceries"}` in 10.81 s |
+| `gemma4:e2b` | `b37049369adf` | 4.6 GB | 1 | NOT READY | empty: 256 tokens of thinking in 48 s |
+
+Lessons: on 8 GB RAM the first load of a model can take longer than the 60 s default timeout (`ReadTimeout` in the preflight), so load the model first (`ollama run <tag> ""`) or pass `--timeout 180`; close Steam, Discord and the browser, because the Ollama server stopped once with `cannot allocate memory` at 0.8 GB free RAM. `gemma4:e2b` needs its thinking switched off before it can be measured (a runner option, not built yet). `ministral-3:3b`'s default temperature of 0.15 makes its five samples vary less than the Gemma models' (temperature 1); the report names it, since the protocol keeps each server's default sampling.
 
 ## 7. Run
 
