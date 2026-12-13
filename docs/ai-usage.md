@@ -130,6 +130,7 @@ Decisions made by the author, as opposed to suggested by an AI tool. Filled in b
 | 2026-12-12 | The emulator test skill also checks the web app automatically in every run | – (the author's own request, after noticing that the PR #49 run opened only the phone app) | The phone's events matter only if the household sees them in the web app |
 | 2026-12-12 | The live demo runs on Render's free tier (Frankfurt) | Claude's comparison of Render free, a Hetzner VPS, HUN-REN Cloud and a tunnel, recommending Render free | Chosen from the options offered |
 | 2026-12-14 | Manuscript: impersonal text with first person singular for the author's own decisions and in Tapasztalatok; the matching, the hybrid categorizer and the cloud–local model comparison as the highlighted results; the family pilot in the thesis only if it runs, in aggregate and without personal data; Hungarian-labelled design views in the text and screenshots in the appendix; Claude keeps drafting new versions and the author rewrites at the end | Claude's recommendations on the open manuscript questions (2026-12-12) | Accepted as recommended ("javasolt OK") |
+| 2026-12-14 | Manuscript: the specifics of the AI tools' cost and of data-security compliance go into chapter 9 (9.1), and Tapasztalatok only refers to them | Claude's suggestion to move them out of 10.2 | Accepted as suggested ("mozgasd át 9-be a javasoltakat") |
 
 ## Skill usage
 
