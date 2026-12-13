@@ -61,6 +61,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-12 | 20:10–20:22 | 12 | Python test suite re-run on PostgreSQL 16 and SQLite after the security changes (supervisor, Dec 9): PostgreSQL started in the cloud container, both engines on `main` at `723aa8c`, the two live-demo reseed tests skipped on PostgreSQL as SQLite-only, evidence in the M3 checklist and supervisor actions; PR #57 | Project messages and commits (end time estimated at the pull request; to be corrected by the author) (started 20:07; 20:07–20:10 overlaps the live-demo session above and is counted there) |
 | 2026-12-12 | 20:31–20:58 | 27 | Manuscript v0.3: questions for the author (length, tone, Tapasztalatok, results, pilot, figures), chapters 1–3 brought up to date with the security round, live demo and test runs, chapter 10 drafted except Tapasztalatok | Project messages and commits (end time 20:58 from the closing of the day's work; to be corrected by the author) |
 | 2026-12-12 | 20:58–21:08 | 10 | Closing the day: open PRs #56, #57 and #58 made mergeable in that order (each branch merged with the ones before it), shared logs combined, weekly totals recomputed | Project messages and commits (end time estimated; to be corrected by the author) |
+| 2026-12-14 | 00:39–00:55 | 16 | Manuscript v0.4: the Informatikai Intézet's thesis rules and the SZTE AI guide looked up (length 25–50 pages, layout, evaluation criteria, AI disclosure), the layout and the plan changed to match, the author's answers built in; thesis-manuscript skill 1.2 | Project messages and commits (end estimated; to be corrected by the author) |
 
 ## Weekly totals
 
@@ -77,4 +78,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
 | 2026-12-07 – 12-13 | 281 | 4.7 |
-| **Total** | **2060** | **34.3** |
+| 2026-12-14 – 12-20 | 16 | 0.3 |
+| **Total** | **2076** | **34.6** |

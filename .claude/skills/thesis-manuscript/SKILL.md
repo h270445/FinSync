@@ -5,7 +5,7 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 
 # Thesis manuscript
 
-- Version: 1.1 (2026-12-04)
+- Version: 1.2 (2026-12-14)
 - Owner: Bence Varga
 - Why it exists: the BSc thesis is written in Hungarian in Word, from the English evidence in `docs/` (the [thesis map](../../../docs/thesis-map.md)). The supervisor asked for the skeleton of the first chapters in December (2026-11-16). The author decided on 2026-11-24: Word as the tool; Claude Code writes Hungarian draft text and the author rewrites and checks it, which chapter 9 says openly; the December skeleton is the Bevezetés and chapters 1–3. Without fixed rules a draft could carry numbers from memory, invented sources or terms that differ from the UI.
 
@@ -23,13 +23,18 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 4. `python .claude/skills/thesis-manuscript/check_manuscript.py <file.docx>` prints OK on every delivered file (layout, part order, summary labels, captions, reference format and citations, avoided words of the terminology); before submission the author runs it with `--final`, which also refuses placeholders, AI-draft markers, "Repó:" notes, tracked changes and a missing commit id.
 5. A short report: what was drafted, the open `[KITÖLTENDŐ]` and `[ELLENŐRIZENDŐ]` points, and questions for the author.
 
-## Format (SZTE practice, from the sample the author provided)
+## Format (Informatikai Intézet rules, checked 2026-12-14)
 
-- Word, A4, Times New Roman 12 pt, about 25 mm margins, the thesis title in every header, page numbers from the Feladatkiírás (starting at 1).
-- Order: cover, title page (title, Készítette / Témavezető with position, major, Szeged, year), Feladatkiírás, Tartalmi összefoglaló with the fixed subheadings (A téma megnevezése, A megadott feladat megfogalmazása, A megoldási mód, Alkalmazott eszközök, módszerek, Elért eredmények, Kulcsszavak), Tartalomjegyzék, Bevezetés (unnumbered), numbered chapters, Irodalomjegyzék, Nyilatkozat, Köszönetnyilvánítás, Elektronikus mellékletek, Mellékletek.
+The binding rules are the institute's thesis regulation ([Diplomamunka, szakdolgozat szabályzat](https://www.inf.u-szeged.hu/hallgatoknak/diplomamunka-szakdolgozat), accepted 2019-11-14) and its annexes: [2. structure and format](https://www.inf.u-szeged.hu/hallgatoknak/diplomamunka-szakdolgozat/szerkezeti-es-formai-kovetelmenyek), [3. evaluation criteria](https://www.inf.u-szeged.hu/hallgatoknak/diplomamunka-szakdolgozat/a-dolgozat-elbiralasi-szempontjai). They replace what was first taken from the sample thesis where the two differ. AI use: the [SZTE student guide](https://u-szeged.hu/oktig/mesterseges/mi-tmutato-szte-hallgato) asks that the thesis state which tool was used, where and for what (in the introduction or a footnote); the supervisor's own rule comes first.
+
+- **Length:** 25–50 pages on BSc, without the appendices; the summary, contents, main part and references count.
+- **Content (gazdaságinformatikus BSc):** known algorithms implemented, tested and analysed on an economic task, with examples of the economic benefit and the limits of applicability.
+- **Layout:** A4 portrait, Times New Roman 12 pt, justified, 1.5 line spacing; 2.5 cm margins with about 1 cm binding margin; Heading 1 14 pt bold, other headings 12 pt bold, an empty line before and after; headings numbered in Arabic numerals, contents at most three levels; a new paragraph indented without an empty line, except right after a heading; page numbers bottom right from page 2; printed single-sided.
+- **Order:** title page, Feladatkiírás (from the supervisor), Tartalmi összefoglaló (at most one page: topic, task, method, tools, results, 4–6 keywords; the fixed subheadings A téma megnevezése, A megadott feladat megfogalmazása, A megoldási mód, Alkalmazott eszközök, módszerek, Elért eredmények, Kulcsszavak), Tartalomjegyzék, main part (Bevezetés and the chapters), Irodalomjegyzék, Nyilatkozat (the institute's text; uploading accepts it, signing is optional), Köszönetnyilvánítás (optional), Mellékletek (optional), Elektronikus melléklet. No compulsory part may be empty.
+- **Electronic appendix:** the PDF, and the source code and other material in one zip of at most 5 MB on CooSpace; what does not fit stays reachable (the repository) until the end of the exam period; the text names the GitHub repository, the branch, the release tag and the full commit hash.
+- **Evaluation (100 points):** results 20, effort and independence 20, correctness 20, nature of the solution 15, structure, style and presentation 15, literature 10.
 - Figures numbered per chapter ("3.1. ábra"), with a caption under each; tables likewise ("3.1. táblázat").
-- References: a numbered list, cited as [n] in the text; a web source with its URL and "Utolsó megtekintés: ÉÉÉÉ. HH. NN.".
-- Electronic appendix: the GitHub repository, the branch, the release tag and the full commit hash.
+- References: a numbered list in 10 pt with an empty line between entries, cited as [n] in the text; a web source with its author where there is one, its title, URL and "Utolsó megtekintés: ÉÉÉÉ. HH. NN.". A quotation is marked and cited; unmarked copying is plagiarism.
 - The author's details: Varga Bence, gazdaságinformatikus BSc, nappali tagozat (TTIK); supervisor Dr. Bilicki Vilmos (position to be filled in by the author).
 - The working outline: Bevezetés; 1. A probléma és a meglévő megoldások; 2. Követelmények, szerepkörök és használati esetek; 3. Architektúra és technológiák; 4. Tranzakció-egyeztetés; 5. Hibrid kategorizálás és nyelvi modell; 6. Biztonság és adatvédelem; 7. Kliensek és adatforrások; 8. Tesztelés és kiértékelés (with the known limits as its last section); 9. MI-támogatott fejlesztési módszertan (endpoint-and-screen-checklist and dev-test-evaluation in depth, author's choice of 2026-11-24); 10. Összefoglalás, the compulsory closing chapter with three sections: Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek (supervisor, 2026-12-01).
 
@@ -73,3 +78,4 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 | --- | --- | --- |
 | 1.0 | 2026-11-24 | First version, from the sample SZTE thesis the author provided (format only) and the author's decisions of 2026-11-24: Word, AI drafts that the author rewrites, the December skeleton of the Bevezetés and chapters 1–3. The checker `check_manuscript.py` (standard library only) taken from the parallel Remote Control draft at the author's choice, reading the Avoid column of the terminology. |
 | 1.1 | 2026-12-04 | Skeleton v0.2 (Bevezetés and chapters 1–3 drafted): the working outline ends with the compulsory closing chapter (Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek, supervisor 2026-12-01) and the known limits move to the end of chapter 8; figures are Hungarian-labelled copies of the design views, kept in the project files. |
+| 1.2 | 2026-12-14 | The format section rewritten from the Informatikai Intézet's official rules (length 25–50 pages, headings 14/12 pt, indented paragraphs, page numbers bottom right from page 2, binding margin, references 10 pt, electronic appendix last, evaluation criteria, the gazdaságinformatikus content requirement) and the SZTE student guide on AI use, after the author found no separate information on the minimum length. |
