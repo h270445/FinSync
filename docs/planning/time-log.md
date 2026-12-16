@@ -62,6 +62,8 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-12 | 20:31–20:58 | 27 | Manuscript v0.3: questions for the author (length, tone, Tapasztalatok, results, pilot, figures), chapters 1–3 brought up to date with the security round, live demo and test runs, chapter 10 drafted except Tapasztalatok | Project messages and commits (end time 20:58 from the closing of the day's work; to be corrected by the author) |
 | 2026-12-12 | 20:58–21:08 | 10 | Closing the day: open PRs #56, #57 and #58 made mergeable in that order (each branch merged with the ones before it), shared logs combined, weekly totals recomputed | Project messages and commits (end time estimated; to be corrected by the author) |
 | 2026-12-14 | 00:39–01:05 | 26 | Manuscript v0.4 (with Tapasztalatok from the author's points, the AI cost and data-security specifics moved to chapter 9, and the comparison table of OTP, K&H and Revolut in 1.2): the Informatikai Intézet's thesis rules and the SZTE AI guide looked up (length 25–50 pages, layout, evaluation criteria, AI disclosure), the layout and the plan changed to match, the author's answers built in; thesis-manuscript skill 1.2 | Project messages and commits (end estimated; to be corrected by the author) |
+| 2026-12-16 | 17:32–17:40 | 8 | Manuscript v0.4: the five further Tapasztalatok points the author approved added to 10.2 | Project messages and commits |
+| 2026-12-16 | 19:56–20:20 | 24 | Report to the supervisor around Dec 18 (Hungarian draft): evidence for the security round, the local-model comparison, the live demo, the PostgreSQL re-run, the UX points and manuscript v0.4 collected from the PRs and result files; Revolut account linking for Hungarian banks looked up for the manuscript's comparison table; a log row of Dec 16 that sat in the weekly totals moved into the log | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
 
 ## Weekly totals
 
@@ -78,6 +80,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
 | 2026-12-07 – 12-13 | 281 | 4.7 |
-| 2026-12-14 – 12-20 | 34 | 0.6 |
-| 2026-12-16 | 17:32–17:40 | 8 | Manuscript v0.4: the five further Tapasztalatok points the author approved added to 10.2 | Project messages and commits |
-| **Total** | **2094** | **34.9** |
+| 2026-12-14 – 12-20 | 58 | 1.0 |
+| **Total** | **2118** | **35.3** |

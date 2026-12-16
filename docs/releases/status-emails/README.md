@@ -22,6 +22,7 @@ The text of every progress e-mail sent to the thesis supervisor, one file per e-
 | 2026-11-21 | [Heti jelentés (november 16–22.)](2026-11-21-heti-jelentes.md) | – | Draft |
 | 2026-11-25 | [M2 zárócsomag, előzetes](2026-11-25-m2-zarocsomag-elozetes.md) | `v0.3.0` (tagged 2026-12-01) | Sent on 2026-11-25 |
 | 2026-12-02 | [M2 lezárás](2026-12-02-m2-lezaras.md) | `v0.3.0` | Sent on 2026-12-02 |
+| 2026-12-18 | [Decemberi beszámoló](2026-12-18-decemberi-beszamolo.md) (security, local model, live demo, manuscript) | – | Draft |
 
 ## Template
 
