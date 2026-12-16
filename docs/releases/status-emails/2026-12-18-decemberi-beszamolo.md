@@ -1,7 +1,7 @@
 # 2026-12-18 — Decemberi beszámoló (biztonság, lokális modell, élő demó, kézirat)
 
 - Címzett: Dr. Bilicki Vilmos (válasz a 2026-12-09-i levélre)
-- Tag: – (commit: `<a #56, #57, #58 és a beszámoló PR-jének beolvasztása utáni main commit>`)
+- Tag: – (commit, a #60 beolvasztása: `0de369991b0093723a139d06390769ab5751d404`)
 - Státusz: vázlat
 
 ---
@@ -39,8 +39,8 @@ Köszönöm a december 9-i visszajelzését és az M2 lezárását. A levelében
 
 **Következő lépések** (január 15., M3)
 - A kézirat 1–3. fejezetének átírása saját szavaimmal, a mérési eredmények beépítése a kiértékelő fejezetbe, majd az M3 előzetes zárócsomag (futtatható rendszer, teszt- és mérési eredmények, ismert korlátok, Szakdolgozat II. terv).
-- December 7. óta kb. 5,7 órát dolgoztam a projekten; a részletes időnapló: docs/planning/time-log.md.
-- A repository: https://github.com/h270445/FinSync (commit: https://github.com/h270445/FinSync/commit/<teljes commit azonosító>)
+- December 7. óta kb. 5,9 órát dolgoztam a projekten; a részletes időnapló: docs/planning/time-log.md.
+- A repository: https://github.com/h270445/FinSync (commit: https://github.com/h270445/FinSync/commit/0de369991b0093723a139d06390769ab5751d404)
 
 **Üdvözlettel:**  
 **Varga Bence Tamás**  
