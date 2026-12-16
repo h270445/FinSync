@@ -78,5 +78,6 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
 | 2026-12-07 – 12-13 | 281 | 4.7 |
-| 2026-12-14 – 12-20 | 26 | 0.4 |
-| **Total** | **2086** | **34.8** |
+| 2026-12-14 – 12-20 | 34 | 0.6 |
+| 2026-12-16 | 17:32–17:40 | 8 | Manuscript v0.4: the five further Tapasztalatok points the author approved added to 10.2 | Project messages and commits |
+| **Total** | **2094** | **34.9** |
