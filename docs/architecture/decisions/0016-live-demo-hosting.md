@@ -39,6 +39,8 @@ Option A, chosen by the author on 2026-12-12 from the options offered. The demo 
 
 ## Consequences
 
+- **Deployed on 2026-12-12** at <https://finsync-nv5v.onrender.com>, a web service created by hand with the settings of `render.yaml` ([live-demo guide](../../guides/live-demo.md)). Render checks a new deploy with `HEAD /`; the web app route answered only `GET`, and the address kept answering from the previous instance until it answered `HEAD` too (PR #55).
+
 - The supervisor and the committee can try FinSync from a link, without installing anything; the first page load after a quiet period takes about a minute (said next to the link in the report).
 - Visitors who are there at the same time see each other's changes until the next reset; the sign-in page says so.
 - SQLite in the demo, PostgreSQL in the test suite and later in the pilot: both engines stay supported ([ADR 0006](0006-framework-based-stack.md)); the demo does not exercise PostgreSQL.
