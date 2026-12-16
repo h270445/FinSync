@@ -1,11 +1,11 @@
 ---
 name: session-wrap-up
-description: Use at the end of every FinSync working session, before the pull request. Logs the session time, ticks the roadmap, milestone and supervisor actions, records AI use and the author's decisions, runs the checks and opens the one pull request of the session.
+description: Use at the end of every FinSync working session, before the pull request. Logs the session time, ticks the roadmap, milestone and supervisor actions, records AI use and the author's decisions, runs the checks, opens the one pull request of the session and deletes merged branches through Remote Control.
 ---
 
 # Session wrap-up
 
-- Version: 1.2 (2026-11-24)
+- Version: 1.3 (2026-12-16)
 - Owner: Bence Varga
 - Why it exists: every session ends with the same bookkeeping (time log, roadmap, milestone checklist, AI-usage log, one pull request). Done from memory, totals drifted and decisions were missed. This skill makes the closing steps the same every time and checks the arithmetic.
 
@@ -19,7 +19,8 @@ description: Use at the end of every FinSync working session, before the pull re
 
 1. Updated `docs/planning/time-log.md`, `docs/planning/roadmap.md`, the current milestone file in `docs/planning/milestones/`, `docs/planning/supervisor-feedback.md` (action boxes) and `docs/ai-usage.md`, as far as the session changed them.
 2. One pull request for the whole session, from the session's branch to `main`.
-3. A short report in the reply: the time-log row, what was ticked, the author decisions recorded, the gate results and the pull request link.
+3. Merged branches deleted from GitHub (and from the author's local clone) through a Remote Control session on the author's computer.
+4. A short report in the reply: the time-log row, what was ticked, the author decisions recorded, the gate results, the pull request link and the branches deleted or kept.
 
 ## Prohibitions
 
@@ -97,11 +98,46 @@ A hit is checked by hand; synthetic test tokens and `noreply@anthropic.com` in a
 - Assign the author (`h270445`). Do not request reviews.
 - Watch the pull request's checks until they pass or report the failure.
 
+### 6. Branch cleanup (Remote Control)
+
+Every session leaves a `claude/...` branch behind after its pull request merges. The cloud container cannot delete them (its GitHub access only pushes to the session's own branch; both the API call and `git push --delete` are refused), so the deletion runs on the author's computer, with the author's own git credentials, in a Remote Control session. The author asked for this on 2026-12-16.
+
+1. **List the candidates in the container** (read-only):
+
+   ```bash
+   gh api 'repos/h270445/FinSync/branches?per_page=100' --jq '.[].name' | grep -v '^main$' | while read b; do
+     echo "$b ahead=$(gh api "repos/h270445/FinSync/compare/main...$b" --jq .ahead_by)"
+   done
+   ```
+
+   A branch is a candidate only if `ahead=0` (every commit is in `main`). Keep, and name in the report:
+   - `main`, and the branch of this session (its pull request is still open);
+   - every branch with an open pull request;
+   - the branches of project threads that are still open (they may push again; ask the coordinator or read the thread list if unsure);
+   - every branch with `ahead>0`, for example one whose pull request was closed without merging. Say what its unmerged commits are; the author decides.
+2. **Start Remote Control** with `start_remote_control` on the approved folder of the repository (`C:\Users\User\StudioProjects\FinSync`, as `list_devices` lists it), with the exact candidate list in the instructions. The session there runs, in PowerShell:
+
+   ```powershell
+   git fetch --prune origin
+   foreach ($b in @(<candidates>)) {
+     git merge-base --is-ancestor "origin/$b" origin/main
+     if ($LASTEXITCODE -eq 0) { git push origin --delete $b } else { "kept $b: not in main" }
+   }
+   git branch --merged origin/main | % { $_.Trim() } | ? { $_ -notmatch '^\*|^main$' } | % { git branch -d $_ }
+   git fetch --prune origin
+   ```
+
+   The `merge-base` check repeats the container's check on the author's machine, so a branch that received a push in between is not lost. Local branches are deleted only with `git branch -d` (never `-D`), so git refuses any branch with unmerged work. The Remote Control session must not switch the author's checked-out branch or touch uncommitted files.
+3. **Check** from the container that the deleted branches are gone (the branch list again) and put the deleted and kept branches in the report. A deleted branch of a merged pull request can be restored from the pull request page on GitHub.
+
+If the author does not approve the Remote Control prompt, or the computer is offline, give the PowerShell block above with the candidate list filled in, and go on.
+
 ## Human checkpoints
 
 1. **Before** recording an author decision whose wording is not clear from the session: ask the author to confirm the wording, or leave the row out and say so in the report.
 2. **Before** writing an estimated start time: none needed, but the report says that it is estimated so the author can correct it.
-3. **After**: the author reads and merges the pull request. Nothing is merged by the agent.
+3. **Branch cleanup**: the author approves the Remote Control prompt on the computer. Branches with unmerged commits are never deleted by the agent.
+4. **After**: the author reads and merges the pull request. Nothing is merged by the agent.
 
 ## Change log
 
@@ -110,3 +146,4 @@ A hit is checked by hand; synthetic test tokens and `noreply@anthropic.com` in a
 | 1.0 | 2026-11-12 | First version, from the closing steps of the sessions between 2026-10-17 and 2026-11-12, with a checker for the weekly totals. |
 | 1.1 | 2026-11-12 | The documentation checker of the docs-and-comments skill joins the self-check. |
 | 1.2 | 2026-11-24 | Step 0: after a merge, both sides' log rows are kept and the line counts and checkers are run before the merge commit, after a merge emptied `ai-usage.md` on 2026-11-24. |
+| 1.3 | 2026-12-16 | Step 6: merged branches are deleted through Remote Control on the author's computer, because the cloud container's GitHub access cannot delete branches; open threads' branches and branches with unmerged commits are kept (author's request, 2026-12-16). |
