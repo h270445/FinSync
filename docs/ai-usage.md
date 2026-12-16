@@ -137,6 +137,7 @@ Decisions made by the author, as opposed to suggested by an AI tool. Filled in b
 | 2026-12-14 | Manuscript: the specifics of the AI tools' cost and of data-security compliance go into chapter 9 (9.1), and Tapasztalatok only refers to them | Claude's suggestion to move them out of 10.2 | Accepted as suggested ("mozgasd át 9-be a javasoltakat") |
 | 2026-12-16 | Manuscript: related literature is researched for record linkage and duplicate detection, selective classification, LLM self-consistency, evaluation leakage and AI-assisted development; household finance and open banking are kept as possible extensions in case the supervisor asks for more | Claude's list of seven literature topics | Chosen from the options offered |
 | 2026-12-16 | Manuscript: the AI-use section states that the supervisor set no rule beyond the SZTE guide, that the author is responsible for and must understand all generated content, and that GitHub Copilot code review was used for a while and stopped because of its cost | Claude's open question on the AI-use section of the Bevezetés | The author's answer; the Copilot cost details go into 9.1 |
+| 2026-12-16 | Manuscript: the economic example of chapter 8 counts manual entry at 1 minute per transaction | Claude's open point on the time saved against manual entry | The author's estimate |
 
 ## Skill usage
 
