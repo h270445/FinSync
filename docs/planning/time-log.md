@@ -65,6 +65,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-16 | 17:32–17:40 | 8 | Manuscript v0.4: the five further Tapasztalatok points the author approved added to 10.2 | Project messages and commits |
 | 2026-12-16 | 19:56–20:01 | 5 | Manuscript v0.4: the Revolut and K&H points of table 1.1 closed (Revolut help pages searched, the author's check in the apps); the Dec 18 report passed on to a separate thread | Project messages and commits (end estimated; to be corrected by the author) |
 | 2026-12-16 | 20:02–20:12 | 10 | Manuscript v0.4: related literature for the author (topics proposed, five chosen by the author); section 1.4 with six sources opened in the session (record linkage, duplicate detection, selective classification, self-consistency, leakage, Copilot experiment); two further topics noted as possible extensions | Project messages and commits |
+| 2026-12-16 | 20:21–20:27 | 6 | Manuscript v0.4: list of the points awaiting checks; two closed from the author's answers (professional motivation in the Bevezetés, kept out of the repository; AI-use section with the supervisor's rules and the stopped Copilot code review) | Project messages and commits |
 
 ## Weekly totals
 
@@ -81,5 +82,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
 | 2026-12-07 – 12-13 | 281 | 4.7 |
-| 2026-12-14 – 12-20 | 49 | 0.8 |
-| **Total** | **2109** | **35.2** |
+| 2026-12-14 – 12-20 | 55 | 0.9 |
+| **Total** | **2115** | **35.3** |
