@@ -58,6 +58,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-12 | 18:25–18:30 | 5 | Emulator test of PR #49 on the author's computer through Remote Control (the author closed programs for memory; Python suite, Android build and unit tests, cases A–G passed); supervisor actions and roadmap updated | Project messages and commits (the run itself 18:14–18:26 overlaps the merge-preparation session above and is counted there) |
 | 2026-12-12 | 18:32–18:55 | 23 | Sign-in limit of PR #49 checked live in the browser on the demo data (401 five times, then 429 with the Hungarian message, another member still signs in); android-emulator-e2e 1.4 at the author's request: case H checks the web app in every run with a Playwright script, tried against a local API with the cases' notifications | Project messages and commits (end time estimated at the pull request; to be corrected by the author) |
 | 2026-12-12 | 18:50–20:10 | 75 | Live browser demo (supervisor, Dec 9): what it needs, hosting options with cost (Render free chosen by the author), then the demo image (web app served by the API), reset at every start and every night, the phone notification sent at seed time, demo sign-in notice on W1 and export link on W7, client address behind the proxy, noindex; tests, local Docker and browser run, ADR 0016, live-demo guide; PR; Render deploy settings with the author and PR #54 merged with main; `HEAD /` fix (PR #55); live check of the deployed demo; local LLM in the demo assessed; docs updated with the live address | Project messages and commits (end time estimated at the pull request; to be corrected by the author) (18:50–18:55 overlaps the sign-in check session above and is counted there; 80 minutes in all) |
+| 2026-12-12 | 20:10–20:22 | 12 | Python test suite re-run on PostgreSQL 16 and SQLite after the security changes (supervisor, Dec 9): PostgreSQL started in the cloud container, both engines on `main` at `723aa8c`, the two live-demo reseed tests skipped on PostgreSQL as SQLite-only, evidence in the M3 checklist and supervisor actions; PR #57 | Project messages and commits (end time estimated at the pull request; to be corrected by the author) (started 20:07; 20:07–20:10 overlaps the live-demo session above and is counted there) |
 
 ## Weekly totals
 
@@ -73,5 +74,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-16 – 11-22 | 166 | 2.8 |
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
-| 2026-12-07 – 12-13 | 232 | 3.9 |
-| **Total** | **2011** | **33.5** |
+| 2026-12-07 – 12-13 | 244 | 4.1 |
+| **Total** | **2023** | **33.7** |

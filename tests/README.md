@@ -31,6 +31,6 @@ python -m unittest discover -s tests
 
 - One file per package or behaviour: `test_<area>.py`.
 - Each test uses its own temporary SQLite file; tests never touch `finsync.db`.
-- **On PostgreSQL:** `python tests/run_on_postgres.py postgresql+psycopg://user:password@localhost/finsync_test` runs the same suite with one PostgreSQL schema per test database (about a minute) and drops the schemas at the end. Tests that open the SQLite file directly (the pre-Alembic migrations, the raw-file checks for hashes) are skipped there with `FINSYNC_TEST_DATABASE_URL` set.
+- **On PostgreSQL:** `python tests/run_on_postgres.py postgresql+psycopg://user:password@localhost/finsync_test` runs the same suite with one PostgreSQL schema per test database (about two minutes) and drops the schemas at the end. Tests that open the SQLite file directly (the pre-Alembic migrations, the raw-file checks for hashes, the live demo's `--live` reseed of its SQLite file) are skipped there with `FINSYNC_TEST_DATABASE_URL` set.
 - Only synthetic data. No real bank notifications or personal data.
 - `tests/data/` holds the labelled evaluation datasets, described in [docs/evaluation/datasets.md](../docs/evaluation/datasets.md).
