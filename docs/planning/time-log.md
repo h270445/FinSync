@@ -66,6 +66,8 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-16 | 19:56–20:01 | 5 | Manuscript v0.4: the Revolut and K&H points of table 1.1 closed (Revolut help pages searched, the author's check in the apps); the Dec 18 report passed on to a separate thread | Project messages and commits (end estimated; to be corrected by the author) |
 | 2026-12-16 | 20:02–20:12 | 10 | Manuscript v0.4: related literature for the author (topics proposed, five chosen by the author); section 1.4 with six sources opened in the session (record linkage, duplicate detection, selective classification, self-consistency, leakage, Copilot experiment); two further topics noted as possible extensions | Project messages and commits |
 | 2026-12-16 | 20:21–20:27 | 6 | Manuscript v0.4: list of the points awaiting checks; two closed from the author's answers (professional motivation in the Bevezetés, kept out of the repository; AI-use section with the supervisor's rules and the stopped Copilot code review) | Project messages and commits |
+| 2026-12-16 | 20:28–20:34 | 6 | Manuscript v0.4: points awaiting checks closed (PostgreSQL run after PR 57 merged; e-nyugta dates and the customer app checked in the decree and a NAV news item; three possible further sources found and opened) | Project messages and commits |
+| 2026-12-16 | 20:39–20:43 | 4 | Manuscript v0.4: the economic example of chapter 8 with the author's estimate of 1 minute per manual entry | Project messages and commits |
 
 ## Weekly totals
 
@@ -82,5 +84,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
 | 2026-12-07 – 12-13 | 281 | 4.7 |
-| 2026-12-14 – 12-20 | 55 | 0.9 |
-| **Total** | **2115** | **35.3** |
+| 2026-12-14 – 12-20 | 65 | 1.1 |
+| **Total** | **2125** | **35.4** |
