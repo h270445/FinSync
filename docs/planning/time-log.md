@@ -62,6 +62,9 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-12 | 20:31–20:58 | 27 | Manuscript v0.3: questions for the author (length, tone, Tapasztalatok, results, pilot, figures), chapters 1–3 brought up to date with the security round, live demo and test runs, chapter 10 drafted except Tapasztalatok | Project messages and commits (end time 20:58 from the closing of the day's work; to be corrected by the author) |
 | 2026-12-12 | 20:58–21:08 | 10 | Closing the day: open PRs #56, #57 and #58 made mergeable in that order (each branch merged with the ones before it), shared logs combined, weekly totals recomputed | Project messages and commits (end time estimated; to be corrected by the author) |
 | 2026-12-14 | 00:39–01:05 | 26 | Manuscript v0.4 (with Tapasztalatok from the author's points, the AI cost and data-security specifics moved to chapter 9, and the comparison table of OTP, K&H and Revolut in 1.2): the Informatikai Intézet's thesis rules and the SZTE AI guide looked up (length 25–50 pages, layout, evaluation criteria, AI disclosure), the layout and the plan changed to match, the author's answers built in; thesis-manuscript skill 1.2 | Project messages and commits (end estimated; to be corrected by the author) |
+| 2026-12-16 | 17:32–17:40 | 8 | Manuscript v0.4: the five further Tapasztalatok points the author approved added to 10.2 | Project messages and commits |
+| 2026-12-16 | 19:56–20:01 | 5 | Manuscript v0.4: the Revolut and K&H points of table 1.1 closed (Revolut help pages searched, the author's check in the apps); the Dec 18 report passed on to a separate thread | Project messages and commits (end estimated; to be corrected by the author) |
+| 2026-12-16 | 20:02–20:12 | 10 | Manuscript v0.4: related literature for the author (topics proposed, five chosen by the author); section 1.4 with six sources opened in the session (record linkage, duplicate detection, selective classification, self-consistency, leakage, Copilot experiment); two further topics noted as possible extensions | Project messages and commits |
 
 ## Weekly totals
 
@@ -78,7 +81,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
 | 2026-12-07 – 12-13 | 281 | 4.7 |
-| 2026-12-14 – 12-20 | 48 | 0.8 |
-| 2026-12-16 | 17:32–17:40 | 8 | Manuscript v0.4: the five further Tapasztalatok points the author approved added to 10.2 | Project messages and commits |
-| 2026-12-16 | 19:56–20:10 | 14 | Manuscript v0.4: the Revolut and K&H points of table 1.1 closed (Revolut help pages searched, the author's check in the apps); the Dec 18 report passed on to a separate thread | Project messages and commits (end estimated; to be corrected by the author) |
-| **Total** | **2108** | **35.1** |
+| 2026-12-14 – 12-20 | 49 | 0.8 |
+| **Total** | **2109** | **35.2** |
