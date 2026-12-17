@@ -70,6 +70,7 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-12-16 | 20:39–20:43 | 4 | Manuscript v0.4: the economic example of chapter 8 with the author's estimate of 1 minute per manual entry | Project messages and commits |
 | 2026-12-16 | 20:42–20:50 | 8 | Report to the supervisor around Dec 18 (Hungarian draft): evidence for the security round, the local-model comparison, the live demo, the PostgreSQL re-run, the UX points and manuscript v0.4 collected from the PRs and result files; Revolut account linking looked up; then PR #59 merged with main and the final commit link put into the draft | Project messages and commits (the drafting itself, 19:56–19:59, overlaps the manuscript session above and is counted there; end time estimated) |
 | 2026-12-16 | 20:53–21:00 | 7 | Session wrap-up: PRs #56–#60 checked as merged, the local-model actions ticked, roadmap, M3 checklist and supervisor actions brought up to date, gates, session PR | Project messages and commits (end estimated; to be corrected by the author) |
+| 2026-12-17 | 22:56–23:08 | 12 | Supervisor's reply to the December report: intake (summary, decisions, actions in four directions), carried into the roadmap, M3, designs and thesis map; title page of skeleton v0.4 | Project messages and commits (end estimated; to be corrected by the author) |
 
 ## Weekly totals
 
@@ -86,5 +87,5 @@ Time spent on the project, for the weekly-effort figure the supervisor asked for
 | 2026-11-23 – 11-29 | 248 | 4.1 |
 | 2026-11-30 – 12-06 | 131 | 2.2 |
 | 2026-12-07 – 12-13 | 281 | 4.7 |
-| 2026-12-14 – 12-20 | 80 | 1.3 |
-| **Total** | **2140** | **35.7** |
+| 2026-12-14 – 12-20 | 92 | 1.5 |
+| **Total** | **2152** | **35.9** |

@@ -5,7 +5,7 @@ description: Use when working on the Hungarian FinSync thesis manuscript (Word),
 
 # Thesis manuscript
 
-- Version: 1.2 (2026-12-14)
+- Version: 1.3 (2026-12-17)
 - Owner: Bence Varga
 - Why it exists: the BSc thesis is written in Hungarian in Word, from the English evidence in `docs/` (the [thesis map](../../../docs/thesis-map.md)). The supervisor asked for the skeleton of the first chapters in December (2026-11-16). The author decided on 2026-11-24: Word as the tool; Claude Code writes Hungarian draft text and the author rewrites and checks it, which chapter 9 says openly; the December skeleton is the Bevezetés and chapters 1–3. Without fixed rules a draft could carry numbers from memory, invented sources or terms that differ from the UI.
 
@@ -35,7 +35,7 @@ The binding rules are the institute's thesis regulation ([Diplomamunka, szakdolg
 - **Evaluation (100 points):** results 20, effort and independence 20, correctness 20, nature of the solution 15, structure, style and presentation 15, literature 10.
 - Figures numbered per chapter ("3.1. ábra"), with a caption under each; tables likewise ("3.1. táblázat").
 - References: a numbered list in 10 pt with an empty line between entries, cited as [n] in the text; a web source with its author where there is one, its title, URL and "Utolsó megtekintés: ÉÉÉÉ. HH. NN.". A quotation is marked and cited; unmarked copying is plagiarism.
-- The author's details: Varga Bence, gazdaságinformatikus BSc, nappali tagozat (TTIK); supervisor Dr. Bilicki Vilmos (position to be filled in by the author).
+- The author's details: Varga Bence, gazdaságinformatikus BSc, nappali tagozat (TTIK); supervisor Dr. Bilicki Vilmos, egyetemi docens (the position the supervisor asked for on the title page on 2026-12-17).
 - The working outline: Bevezetés; 1. A probléma és a meglévő megoldások; 2. Követelmények, szerepkörök és használati esetek; 3. Architektúra és technológiák; 4. Tranzakció-egyeztetés; 5. Hibrid kategorizálás és nyelvi modell; 6. Biztonság és adatvédelem; 7. Kliensek és adatforrások; 8. Tesztelés és kiértékelés (with the known limits as its last section); 9. MI-támogatott fejlesztési módszertan (endpoint-and-screen-checklist and dev-test-evaluation in depth, author's choice of 2026-11-24); 10. Összefoglalás, the compulsory closing chapter with three sections: Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek (supervisor, 2026-12-01).
 
 ## Prohibitions
@@ -79,3 +79,4 @@ The binding rules are the institute's thesis regulation ([Diplomamunka, szakdolg
 | 1.0 | 2026-11-24 | First version, from the sample SZTE thesis the author provided (format only) and the author's decisions of 2026-11-24: Word, AI drafts that the author rewrites, the December skeleton of the Bevezetés and chapters 1–3. The checker `check_manuscript.py` (standard library only) taken from the parallel Remote Control draft at the author's choice, reading the Avoid column of the terminology. |
 | 1.1 | 2026-12-04 | Skeleton v0.2 (Bevezetés and chapters 1–3 drafted): the working outline ends with the compulsory closing chapter (Összefoglalás, Tapasztalatok, Továbbfejlesztési lehetőségek, supervisor 2026-12-01) and the known limits move to the end of chapter 8; figures are Hungarian-labelled copies of the design views, kept in the project files. |
 | 1.2 | 2026-12-14 | The format section rewritten from the Informatikai Intézet's official rules (length 25–50 pages, headings 14/12 pt, indented paragraphs, page numbers bottom right from page 2, binding margin, references 10 pt, electronic appendix last, evaluation criteria, the gazdaságinformatikus content requirement) and the SZTE student guide on AI use, after the author found no separate information on the minimum length. |
+| 1.3 | 2026-12-17 | The supervisor's position on the title page is "egyetemi docens" (supervisor, 2026-12-17). |
