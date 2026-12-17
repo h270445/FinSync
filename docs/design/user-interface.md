@@ -81,7 +81,7 @@ Two levels. A member changes their own settings; group settings are changed only
 | A1 | Setup | Server URL, API token, notification-access permission, supported bank apps |
 | A2 | Status | Last notifications sent, waiting queue, errors, a test-send button |
 
-Planned (supervisor, 2026-11-23 and 2026-12-09, a later step): the everyday settings and status view kept apart from the developer diagnostic log, which today shares the main screen.
+Planned (supervisor, 2026-11-23 and 2026-12-09, a later step; on 2026-12-17 named the next GUI step, after the mixed-chain work): the everyday settings and status view kept apart from the developer diagnostic log, which today shares the main screen.
 
 ## Design principles
 
@@ -90,6 +90,7 @@ Planned (supervisor, 2026-11-23 and 2026-12-09, a later step): the everyday sett
 - **Every correction is reversible** and shows who did it and when.
 - **Plain, accessible layout:** one accent colour, readable tables, keyboard-usable, WCAG AA contrast, works from 360 px width.
 - **Every screen reachable on a phone at first sight** (supervisor, 2026-12-09): at 390 px the top navigation strip is cut after "Ellenőrzés" with no scroll hint, hiding "Új tétel", "Importálás" and "Beállítások", and the signed-in member and group disappear from the header. Built 2026-12-09: below 768 px a bottom bar with the four everyday screens (Áttekintés, Események, Ellenőrzés with the waiting count, Új tétel) and "Több" for Importálás and Beállítások, marked active when one of them is open; the member and group stay in the header as a chip. The desktop keeps the side navigation.
+- **A mixed item points to its split** (supervisor, 2026-12-17, planned): an event at a known mixed-assortment store shows the split suggestion prominently on the list and the detail, instead of a settled single category ([categorization](categorization.md#mixed-baskets)).
 - **Data minimization:** the UI shows only the group's own data; raw payloads are behind an explicit "show raw" toggle.
 
 ## Design workflow

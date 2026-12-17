@@ -115,6 +115,8 @@ Totals: category totals sum the lines of split events and the whole amount of th
 
 **Built 2026-11-24.** `PUT /v1/events/{id}/mixed` and `PUT /v1/events/{id}/category-lines` ([API](../guides/api.md#put-v1eventsevent_idcategory-lines)): two to 20 lines, each category once, exact sum, the event's sign; the event's `category` becomes the largest line's (as the member's decision) so the list shows the main category. Two decisions the design left open, taken as the safer reading: lines that no longer add up after a split are ignored by the overview (the whole amount counts under `category`) and flagged on the event (`lines_match_amount: false`) until a member fixes them; a transfer cannot be mixed or split, and an event with lines cannot be marked a transfer before its lines are removed. The overview reports `mixed_amount` (mixed without lines) and `uncertain_amount` (suggested categories) on the month total.
 
+**Planned (supervisor, 2026-12-01, 2026-12-09 and 2026-12-17, the primary next step):** a merchant known as mixed-assortment (the `mixed` entries of the dictionary in `finsync/categorization/dictionary.py`) is never settled into one category automatically, by any layer; the member is led to the line split from the start, and the web app highlights the split suggestion. Its effect, the drop in wrong settlements, is measured on the same 200-item set against the hybrid baseline, where all five wrongly settled test items were mixed supermarkets. Built on Jan 4–8, before M3 (author's decision, 2026-12-17).
+
 Automatic splitting from receipts (photo, e-receipt) is out of scope.
 
 ## Money transfers
