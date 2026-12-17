@@ -141,6 +141,7 @@ Decisions made by the author, as opposed to suggested by an AI tool. Filled in b
 | 2026-12-16 | Manuscript: the AI-use section states that the supervisor set no rule beyond the SZTE guide, that the author is responsible for and must understand all generated content, and that GitHub Copilot code review was used for a while and stopped because of its cost | Claude's open question on the AI-use section of the Bevezetés | The author's answer; the Copilot cost details go into 9.1 |
 | 2026-12-16 | Manuscript: the economic example of chapter 8 counts manual entry at 1 minute per transaction | Claude's open point on the time saved against manual entry | The author's estimate |
 | 2026-12-16 | Merged branches are cleaned up at every session close, through Remote Control on the author's computer (session-wrap-up 1.3) | – (the author's own request, after Claude reported that the container cannot delete branches) | The container's GitHub access cannot delete branches, the author's computer can |
+| 2026-12-17 | The mixed-chain step (steering known mixed chains to category lines, the web split suggestion, the measurement) is built on Jan 4–8, before M3 | Claude recommended Jan 4–8 over starting now or after M3 | The supervisor named it the primary next step and the measurement strengthens M3; the holidays stay for rewriting chapters 1–3 |
 
 ## Skill usage
 
