@@ -2,7 +2,7 @@
 
 - Címzett: Dr. Bilicki Vilmos (válasz a 2026-12-09-i levélre)
 - Tag: – (commit, a #60 beolvasztása: `0de369991b0093723a139d06390769ab5751d404`)
-- Státusz: vázlat
+- Státusz: elküldve (2026-12-16); a küldött levélben a szerző a Gmail jelzései alapján apró nyelvtani javításokat tett és beírta a Neptun-kódot, a szöveg egyébként változatlan
 
 ---
 
